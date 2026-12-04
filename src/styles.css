@@ -145,14 +145,17 @@ section[id] { scroll-margin-top: 8rem; }
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
-  padding-bottom: 0.16em;
-  margin-bottom: -0.16em;
-  padding-top: 0.08em;
-  margin-top: -0.08em;
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
+  padding-top: 0.36em;
+  margin-top: -0.36em;
 }
 .split-char {
   display: inline-block;
-  will-change: transform, opacity;
+  padding-top: 0.28em;
+  margin-top: -0.28em;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 @media (prefers-reduced-motion: no-preference) {
   .split-char {

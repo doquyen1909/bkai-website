@@ -1,6 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import homeVideo from "@/assets/videos/home-video.mp4";
+import homeVideo from "@/assets/videos/home-video-lastest-final.mp4";
+import {
+  AiAgentsMeshStage,
+  IotCircuitStage,
+  OrbitalProcessStage,
+  VisionHudStage,
+} from "@/components/site/HeroPillarStages";
 import { OrbitalNetworkCanvas } from "@/components/site/OrbitalNetworkCanvas";
 import { SplitText } from "@/components/site/SplitText";
 import { useI18n } from "@/lib/i18n";
@@ -13,11 +19,12 @@ const bell = (v: number, center: number, halfWidth: number) => {
 };
 
 /**
- * Scrollytelling 3 cảnh cho Hero trang chủ:
- * - Video nền từ `src/assets/videos/home-video.mp4` phát chậm 0.6x, kết hợp zoom + pan + depth theo cuộn.
- * - Chuyển cảnh 01 -> 02 -> 03 nội suy liên tục theo tiến độ cuộn (camera push-through, light-sweep,
- *   vòng tròn kỹ thuật xoay theo cuộn, quả cầu 3D phóng mở mượt, chữ tách ký tự SplitText).
- * - Chỉ báo 01 / 02 / 03 dạng thanh hairline tối giản tự chạy tiến độ theo cuộn (không dùng card/pill).
+ * Scrollytelling 5 cảnh cho Hero trang chủ:
+ * - Video nền từ `src/assets/videos/home-video-lastest-final.mp4` phát chậm 0.6x, kết hợp zoom + pan + depth theo cuộn.
+ * - Cảnh 01: Tổng quan ("Xây dựng nền tảng vận hành thông minh").
+ * - Cảnh 02 -> 04: 3 tiêu đề lớn lần lượt hiện ra theo cuộn (AI-VISION QC -> Nền tảng thiết bị & IoT -> AI-System & AI Agents).
+ * - Cảnh 05: Tinh gọn – Trí tuệ – Bứt phá cùng quả cầu 3D phóng mở.
+ * - Chỉ báo 01..05 dạng thanh hairline tối giản tự chạy tiến độ theo cuộn.
  */
 export function HeroScrollytelling() {
   const { t } = useI18n();
@@ -80,28 +87,43 @@ export function HeroScrollytelling() {
     };
   }, [reduced]);
 
-  // Theo dõi tiến độ cuộn 0 -> 1 trong track 310svh (rAF, passive, nội suy mượt)
+  // Theo dõi tiến độ cuộn 0 -> 1 trong track (rAF, passive, tạm dừng khi Hero rời màn hình)
   useEffect(() => {
     const track = trackRef.current;
     if (!track || reduced) return;
 
     let raf = 0;
+    let active = true;
+    let lastProgress = -1;
+
     const update = () => {
       raf = 0;
       const rect = track.getBoundingClientRect();
       const scrollable = Math.max(1, rect.height - window.innerHeight);
       const raw = clamp01(-rect.top / scrollable);
+      if (Math.abs(raw - lastProgress) < 0.0005) return;
+      lastProgress = raw;
       setProgress(raw);
     };
 
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
+      if (active && !raf) raf = requestAnimationFrame(update);
     };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        active = Boolean(entry?.isIntersecting);
+        if (active && !raf) raf = requestAnimationFrame(update);
+      },
+      { rootMargin: "200px 0px 200px 0px" },
+    );
+    io.observe(track);
 
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
+      io.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
@@ -127,7 +149,7 @@ export function HeroScrollytelling() {
     if (!track) return;
     const top = track.offsetTop;
     const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-    const targets = [0, 0.5, 0.9];
+    const targets = [0, 0.29, 0.49, 0.69, 0.96];
     const targetY = top + scrollable * (targets[actIndex] ?? 0);
     window.scrollTo({ top: targetY, behavior: reduced ? "auto" : "smooth" });
   };
@@ -139,76 +161,90 @@ export function HeroScrollytelling() {
     });
   };
 
-  // Xác định cảnh hiện tại cho SplitText & indicator
-  const act = reduced ? 0 : progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
+  // Xác định cảnh hiện tại (0..4) cho SplitText & indicator
+  const act = reduced
+    ? 0
+    : progress < 0.2
+      ? 0
+      : progress < 0.4
+        ? 1
+        : progress < 0.6
+          ? 2
+          : progress < 0.8
+            ? 3
+            : 4;
   const act0State = !mounted ? "enter" : act === 0 ? "enter" : "exit";
-  const act1State = act === 1 ? "enter" : act > 1 ? "exit" : "hidden";
-  const act2State = act === 2 ? "enter" : "hidden";
+  const actLastState = act === 4 ? "enter" : "hidden";
 
-  // ===== Nội suy liên tục cho chuyển cảnh 01 -> 02 -> 03 =====
-  // 01 rời đi (0.20 -> 0.38): camera đẩy tới (scale lên, trôi lên, mờ dần)
-  const act0Out = reduced ? 0 : range(progress, 0.2, 0.36);
+  // ===== Nội suy liên tục cho chuyển cảnh 01 -> 02 -> 03 -> 04 -> 05 =====
+  // 01 rời đi (0.12 -> 0.22): camera đẩy tới (scale lên, trôi lên, mờ dần)
+  const act0Out = reduced ? 0 : range(progress, 0.12, 0.22);
   const act0Opacity = 1 - act0Out;
   const act0Scale = 1 + act0Out * 0.08;
   const act0Y = -act0Out * 56;
   const act0Blur = act0Out * 8;
 
-  // 02 đi vào (0.30 -> 0.42) và rời đi (0.58 -> 0.72)
-  const act1In = reduced ? 0 : range(progress, 0.3, 0.42);
-  const act1Out = reduced ? 0 : range(progress, 0.58, 0.7);
-  const act1Opacity = act1In * (1 - act1Out);
-  const act1Scale = 0.94 + act1In * 0.06 - act1Out * 0.08;
-  const act1Y = (1 - act1In) * 52 - act1Out * 52;
-  const act1Blur = (1 - act1In) * 6 + act1Out * 8;
+  // 3 cảnh tiêu đề giải pháp (02, 03, 04): bay xuyên chiều sâu 3D (0.72 -> 1.0 -> 1.42) + hậu cảnh sống riêng
+  const pillarWindows = [
+    { inA: 0.17, inB: 0.25, outA: 0.34, outB: 0.42 },
+    { inA: 0.37, inB: 0.45, outA: 0.54, outB: 0.62 },
+    { inA: 0.57, inB: 0.65, outA: 0.74, outB: 0.82 },
+  ] as const;
 
-  // 03 đi vào (0.64 -> 0.78)
-  const act2In = reduced ? 0 : range(progress, 0.64, 0.78);
-  const act2Opacity = act2In;
-  const act2Scale = 0.92 + act2In * 0.08;
-  const act2Y = (1 - act2In) * 56;
-  const act2Blur = (1 - act2In) * 6;
+  const pillarMotion = pillarWindows.map((w, idx) => {
+    const stepAct = idx + 1;
+    const pIn = reduced ? 0 : range(progress, w.inA, w.inB);
+    const pOut = reduced ? 0 : range(progress, w.outA, w.outB);
+    const localP = reduced ? 0 : range(progress, w.inA, w.outA);
+    return {
+      state: (act === stepAct ? "enter" : act > stepAct ? "exit" : "hidden") as "enter" | "exit" | "hidden",
+      opacity: pIn * (1 - pOut),
+      scale: 0.72 + pIn * 0.28 + pOut * 0.42,
+      y: (1 - pIn) * 28 - pOut * 16,
+      watermarkScale: 0.84 + localP * 0.16 + pOut * 0.22,
+      localP,
+      pOut,
+    };
+  });
 
-  // Luồng sáng quét chuyển cảnh tại mốc giao nhau 01->02 (0.33) và 02->03 (0.67)
-  const flash01 = reduced ? 0 : bell(progress, 0.33, 0.14);
-  const flash12 = reduced ? 0 : bell(progress, 0.67, 0.14);
-  const sweepOpacity = Math.max(flash01, flash12);
+  // 05 đi vào (0.77 -> 0.87) + luồng năng lượng thắp sáng 3 bước CĐS (0.81 -> 0.96)
+  const actLastIn = reduced ? 0 : range(progress, 0.77, 0.87);
+  const actLastOpacity = actLastIn;
+  const actLastScale = 0.86 + actLastIn * 0.14;
+  const actLastY = (1 - actLastIn) * 36;
+  const actLastStepProgress = reduced ? 1 : range(progress, 0.81, 0.96);
+
+  // Luồng sáng quét chuyển cảnh tại các mốc giao nhau (0.20, 0.40, 0.60, 0.80)
+  const sweepOpacity = reduced
+    ? 0
+    : Math.max(
+        bell(progress, 0.2, 0.08),
+        bell(progress, 0.4, 0.08),
+        bell(progress, 0.6, 0.08),
+        bell(progress, 0.8, 0.08),
+      );
 
   // Chuyển động video nền liên tục theo cuộn (zoom + pan ngang nhẹ + đổi độ tối)
   const videoScale = reduced ? 1.02 : 1.02 + progress * 0.18;
   const videoPanX = reduced ? 0 : -progress * 28;
   const videoDim = reduced ? 0.5 : 0.44 + progress * 0.38;
 
-  // Vòng tròn đồng tâm Cảnh 2: phóng lên + xoay liên tục theo cuộn, rồi thu vào tâm khi sang Cảnh 3
-  const ringOpacity = reduced ? 0 : act1In * (1 - act1Out * 0.75);
-  const ringScale = 0.55 + act1In * 0.45 - act1Out * 0.35;
-  const ringRot = progress * 220;
-
-  // Quả cầu 3D Cảnh 3: bung mở liên tục theo cuộn từ 0.60 -> 0.84
-  const globeIn = reduced ? 0 : range(progress, 0.6, 0.84);
+  // Quả cầu 3D Cảnh 05: bung mở liên tục theo cuộn từ 0.75 -> 0.90
+  const globeIn = reduced ? 0 : range(progress, 0.75, 0.9);
   const globeScale = 0.52 + globeIn * 0.48;
   const globeY = (1 - globeIn) * 64;
-
-  // Tiến độ đường kẻ nối 3 bước ở Cảnh 2 (0 -> 1 trong khoảng 0.36 -> 0.62)
-  const stepLineProgress = reduced ? 1 : range(progress, 0.36, 0.62);
-
-  // Tiến độ riêng từng đoạn trên thanh chapter 01 / 02 / 03
-  const chapterFill = [
-    reduced ? 1 : range(progress, 0, 0.34),
-    reduced ? 0 : range(progress, 0.34, 0.68),
-    reduced ? 0 : range(progress, 0.68, 1),
-  ];
 
   return (
     <section
       id="tong-quan"
       ref={trackRef}
-      className={reduced ? "relative bg-navy-deep text-on-navy" : "relative h-[310svh] bg-navy-deep text-on-navy"}
+      className={reduced ? "relative bg-navy-deep text-on-navy" : "relative h-[480svh] bg-navy-deep text-on-navy"}
     >
       <div
         className={
           reduced
             ? "relative flex min-h-[calc(100svh-120px)] items-center overflow-hidden"
-            : "sticky top-0 flex h-[100svh] w-full items-center overflow-hidden"
+            : "sticky top-0 flex h-[100svh] w-full items-center overflow-hidden [contain:layout_style]"
         }
       >
         {/* Lớp 1: Video nền (0.6x) zoom + pan mượt theo cuộn */}
@@ -248,7 +284,7 @@ export function HeroScrollytelling() {
           style={{ opacity: videoDim }}
         />
 
-        {/* Lớp 2.5: Luồng sáng chuyển cảnh (light flare) bùng lên đúng điểm giao 01->02 và 02->03 */}
+        {/* Lớp 2.5: Luồng sáng chuyển cảnh (light flare) bùng lên tại các điểm giao giữa các cảnh */}
         {!reduced && sweepOpacity > 0.01 && (
           <div
             aria-hidden="true"
@@ -256,36 +292,34 @@ export function HeroScrollytelling() {
             style={{ opacity: sweepOpacity * 0.85 }}
           >
             <div
-              className="h-[520px] w-[920px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.38)_0%,rgba(31,91,255,0.22)_42%,transparent_72%)] blur-2xl"
+              className="h-[520px] w-[920px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.34)_0%,rgba(31,91,255,0.18)_38%,transparent_72%)] will-change-transform"
               style={{ transform: `scale(${(0.75 + sweepOpacity * 0.65).toFixed(3)})` }}
             />
           </div>
         )}
 
-        {/* Lớp 3: Vòng tròn kỹ thuật đồng tâm xoay theo cuộn (Cảnh 2) */}
-        {!reduced && ringOpacity > 0.01 && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 flex items-center justify-center will-change-transform"
-            style={{
-              opacity: ringOpacity,
-              transform: `scale(${ringScale.toFixed(3)})`,
-            }}
-          >
-            <div className="absolute size-[560px] rounded-full bg-[radial-gradient(circle,rgba(31,91,255,0.26)_0%,rgba(14,165,233,0.08)_48%,transparent_70%)] md:size-[760px]" />
-            <div
-              className="absolute size-[420px] rounded-full border border-dashed border-[#60a5fa]/30 md:size-[580px]"
-              style={{ transform: `rotate(${ringRot.toFixed(1)}deg)` }}
+        {/* Lớp 3: 3 hậu cảnh sống riêng biệt cho từng tầng giải pháp (Vision HUD -> Mạch IoT -> Mạng AI Agents) */}
+        {!reduced && (
+          <>
+            <VisionHudStage
+              opacity={pillarMotion[0]!.opacity}
+              progress={pillarMotion[0]!.localP}
+              exit={pillarMotion[0]!.pOut}
             />
-            <div
-              className="absolute size-[300px] rounded-full border border-[#38bdf8]/25 md:size-[420px]"
-              style={{ transform: `rotate(${(-ringRot * 1.4).toFixed(1)}deg)` }}
+            <IotCircuitStage
+              opacity={pillarMotion[1]!.opacity}
+              progress={pillarMotion[1]!.localP}
+              exit={pillarMotion[1]!.pOut}
             />
-            <div className="absolute size-[190px] rounded-full border border-white/12 md:size-[270px]" />
-          </div>
+            <AiAgentsMeshStage
+              opacity={pillarMotion[2]!.opacity}
+              progress={pillarMotion[2]!.localP}
+              exit={pillarMotion[2]!.pOut}
+            />
+          </>
         )}
 
-        {/* Lớp 4: Quả cầu mạng lưới dữ liệu 3D phóng mở liên tục theo cuộn (Cảnh 3) */}
+        {/* Lớp 4: Quả cầu mạng lưới dữ liệu 3D + Quỹ đạo 3 bước CĐS xoay quanh tâm (Cảnh 5) */}
         {!reduced && globeIn > 0.01 && (
           <div
             aria-hidden="true"
@@ -297,6 +331,13 @@ export function HeroScrollytelling() {
           >
             <OrbitalNetworkCanvas active={globeIn > 0.05} />
           </div>
+        )}
+        {!reduced && (
+          <OrbitalProcessStage
+            opacity={actLastOpacity}
+            progress={actLastStepProgress}
+            steps={t.hero.act2Steps}
+          />
         )}
 
         {/* ================= CẢNH 1: TỔNG QUAN ================= */}
@@ -345,115 +386,127 @@ export function HeroScrollytelling() {
           </div>
         </div>
 
-        {/* ================= CẢNH 2: CHUẨN HÓA TRƯỚC, SỐ HÓA SAU ================= */}
-        {!reduced && (
-          <div
-            className={`container-bk absolute inset-x-0 z-10 flex flex-col items-center text-center will-change-transform ${
-              act1Opacity > 0.05 ? "pointer-events-auto" : "pointer-events-none"
-            }`}
-            style={{
-              opacity: act1Opacity,
-              transform: `translate3d(0, ${act1Y.toFixed(1)}px, 0) scale(${act1Scale.toFixed(4)})`,
-              filter: act1Blur > 0.1 ? `blur(${act1Blur.toFixed(1)}px)` : undefined,
-            }}
-          >
-            <p className="mb-4 text-[12px] font-medium uppercase tracking-[0.18em] text-[#7dd3fc]">
-              {t.hero.act1Eyebrow}
-            </p>
-            <h2 className="max-w-[820px] text-[36px] font-semibold leading-[1.12] tracking-[-0.03em] sm:text-[48px] md:text-[64px]">
-              <span className="block">
-                <SplitText text={t.hero.act1Line1} state={act1State} staggerMs={20} />
-              </span>
-              <span className="block">
-                <SplitText
-                  text={t.hero.act1Line2}
-                  state={act1State}
-                  staggerMs={24}
-                  baseDelayMs={160}
-                  charClassName="gradient-ramp"
-                />
-              </span>
-            </h2>
-            <p className="mt-6 max-w-[600px] text-[16px] leading-[1.68] text-on-navy-soft md:min-h-[60px] md:text-[18px]">
-              {t.hero.act1Desc}
-            </p>
-
-            {/* Lộ trình 3 bước tối giản dạng đường kẻ ngang (không dùng card/pill) */}
-            <div className="relative mt-11 w-full max-w-[760px] pt-5">
-              <div aria-hidden="true" className="absolute left-[10%] right-[10%] top-[6px] h-px bg-white/15" />
+        {/* ================= CẢNH 2, 3, 4: 3 TITLE GIẢI PHÁP BAY XUYÊN CHIỀU SÂU 3D ================= */}
+        {!reduced &&
+          t.hero.pillarSteps.map((step, idx) => {
+            const m = pillarMotion[idx]!;
+            if (m.opacity <= 0.005) return null;
+            return (
               <div
-                aria-hidden="true"
-                className="absolute left-[10%] top-[6px] h-px origin-left bg-[linear-gradient(90deg,#38bdf8,#60a5fa,#818cf8)] shadow-[0_0_12px_rgba(56,189,248,0.8)]"
-                style={{ width: `${(80 * stepLineProgress).toFixed(1)}%` }}
-              />
-              <div className="grid grid-cols-3 gap-4">
-                {t.hero.processSteps.map((step, idx) => {
-                  const threshold = idx * 0.42;
-                  const lit = stepLineProgress >= threshold;
-                  return (
-                    <div key={step.code} className="relative flex flex-col items-center">
-                      <span
-                        className={`-mt-[19px] mb-4 block size-2.5 rounded-full transition-all duration-500 ${
-                          lit
-                            ? "scale-110 bg-[#7dd3fc] shadow-[0_0_14px_rgba(125,211,252,0.95)]"
-                            : "bg-white/25"
-                        }`}
-                      />
-                      <span
-                        className={`text-[11px] font-semibold tracking-[0.18em] transition-colors duration-500 ${
-                          lit ? "text-[#7dd3fc]" : "text-white/35"
-                        }`}
-                      >
-                        {step.code}
-                      </span>
-                      <span
-                        className={`mt-1.5 min-h-[42px] max-w-[200px] text-[13px] leading-[1.45] transition-colors duration-500 md:text-[14px] ${
-                          lit ? "text-white" : "text-on-navy-soft/50"
-                        }`}
-                      >
-                        {step.label}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        )}
+                key={step.code}
+                className={`container-bk absolute inset-x-0 z-10 flex flex-col items-center text-center will-change-transform ${
+                  m.opacity > 0.05 ? "pointer-events-auto" : "pointer-events-none"
+                }`}
+                style={{
+                  opacity: m.opacity,
+                  transform: `translate3d(0, ${m.y.toFixed(1)}px, 0) scale(${m.scale.toFixed(4)})`,
+                }}
+              >
+                {/* Số nền khổng lồ tạo chiều sâu parallax phía sau tiêu đề */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-1/2 top-1/2 -z-10 select-none font-mono text-[190px] font-bold leading-none tracking-[-0.06em] text-transparent sm:text-[260px] md:text-[340px]"
+                  style={{
+                    WebkitTextStroke: "1px rgba(125, 211, 252, 0.11)",
+                    transform: `translate3d(-50%, -50%, 0) scale(${m.watermarkScale.toFixed(4)})`,
+                  }}
+                >
+                  {step.code}
+                </span>
 
-        {/* ================= CẢNH 3: TINH GỌN – TRÍ TUỆ – BỨT PHÁ ================= */}
-        {!reduced && (
+                <h2 className="max-w-[1120px] text-[30px] font-semibold leading-[1.22] tracking-[-0.025em] sm:text-[42px] md:text-[50px] lg:text-[58px]">
+                  <span className="block md:whitespace-nowrap">
+                    <SplitText text={step.line1} state={m.state} staggerMs={12} />
+                  </span>
+                  {step.line2 && (
+                    <span className="block md:whitespace-nowrap">
+                      <SplitText
+                        text={step.line2}
+                        state={m.state}
+                        staggerMs={14}
+                        baseDelayMs={110}
+                        charClassName="gradient-ramp"
+                      />
+                    </span>
+                  )}
+                </h2>
+                {step.subtitle && (
+                  <p className="mt-5 max-w-[620px] text-balance text-[16px] font-medium leading-[1.5] text-[#7dd3fc] sm:text-[18px] md:text-[20px]">
+                    {step.subtitle}
+                  </p>
+                )}
+                <p className="mt-3.5 max-w-[580px] text-balance text-[15px] leading-[1.68] text-on-navy-soft sm:text-[16px] md:text-[18px]">
+                  {step.desc}
+                </p>
+              </div>
+            );
+          })}
+
+        {/* ================= CẢNH 5: QUY TRÌNH CHUYỂN ĐỔI SỐ 3 BƯỚC ================= */}
+        {!reduced && actLastOpacity > 0.005 && (
           <div
             className={`container-bk absolute inset-x-0 z-10 flex flex-col items-center text-center will-change-transform ${
-              act2Opacity > 0.05 ? "pointer-events-auto" : "pointer-events-none"
+              actLastOpacity > 0.05 ? "pointer-events-auto" : "pointer-events-none"
             }`}
             style={{
-              opacity: act2Opacity,
-              transform: `translate3d(0, ${act2Y.toFixed(1)}px, 0) scale(${act2Scale.toFixed(4)})`,
-              filter: act2Blur > 0.1 ? `blur(${act2Blur.toFixed(1)}px)` : undefined,
+              opacity: actLastOpacity,
+              transform: `translate3d(0, ${actLastY.toFixed(1)}px, 0) scale(${actLastScale.toFixed(4)})`,
             }}
           >
-            <p className="mb-4 text-[12px] font-medium uppercase tracking-[0.18em] text-[#93c5fd]">
-              {t.hero.act2Eyebrow}
+            <p className="mb-3 inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7dd3fc] sm:text-[12px]">
+              <span className="h-px w-6 bg-[#38bdf8]/60" />
+              <span>{t.hero.act2Eyebrow}</span>
+              <span className="h-px w-6 bg-[#38bdf8]/60" />
             </p>
-            <h2 className="max-w-[860px] text-[36px] font-semibold leading-[1.12] tracking-[-0.03em] sm:text-[48px] md:text-[64px]">
-              <span className="block">
-                <SplitText text={t.hero.act2Line1} state={act2State} staggerMs={18} />
+            <h2 className="max-w-[780px] text-[30px] font-semibold leading-[1.22] tracking-[-0.025em] sm:text-[40px] lg:text-[44px] xl:text-[52px]">
+              <span className="block sm:whitespace-nowrap">
+                <SplitText text={t.hero.act2Line1} state={actLastState} staggerMs={14} />
               </span>
-              <span className="block">
+              <span className="block sm:whitespace-nowrap">
                 <SplitText
                   text={t.hero.act2Line2}
-                  state={act2State}
-                  staggerMs={28}
-                  baseDelayMs={200}
+                  state={actLastState}
+                  staggerMs={16}
+                  baseDelayMs={120}
                   charClassName="gradient-ramp"
                 />
               </span>
             </h2>
-            <p className="mt-6 max-w-[580px] text-[16px] leading-[1.68] text-on-navy-soft md:min-h-[60px] md:text-[18px]">
-              {t.hero.act2Desc}
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
+
+            {/* Trục quỹ đạo dọc tối giản cho màn hình nhỏ (< lg); desktop đã hiển thị quỹ đạo 360° quanh Quả cầu 3D */}
+            <div className="relative mt-7 flex w-full max-w-[340px] flex-col gap-4 pl-7 text-left lg:hidden">
+              <span aria-hidden="true" className="absolute bottom-2 left-[7px] top-2 w-px bg-white/15" />
+              <span
+                aria-hidden="true"
+                className="absolute left-[7px] top-2 w-px origin-top bg-[linear-gradient(180deg,#38bdf8,#818cf8)] shadow-[0_0_10px_rgba(56,189,248,0.8)]"
+                style={{ height: "calc(100% - 16px)", transform: `scaleY(${actLastStepProgress.toFixed(3)})` }}
+              />
+              {t.hero.act2Steps.map((step, idx) => {
+                const lit = actLastStepProgress >= idx * 0.34;
+                return (
+                  <div
+                    key={step.code}
+                    className={`relative transition-opacity duration-500 ${lit ? "opacity-100" : "opacity-40"}`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -left-7 top-1.5 size-3.5 rounded-full border transition-all duration-500 ${
+                        lit
+                          ? "border-[#7dd3fc] bg-[#38bdf8] shadow-[0_0_12px_rgba(56,189,248,0.9)]"
+                          : "border-white/25 bg-navy-deep"
+                      }`}
+                    />
+                    <p className="font-mono text-[10px] font-semibold tracking-[0.2em] text-[#7dd3fc]">
+                      STEP {step.code}
+                    </p>
+                    <p className="text-[16px] font-semibold tracking-[0.03em] text-white">{step.title}</p>
+                    <p className="text-[13px] text-on-navy-soft">{step.desc}</p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="mt-7 flex flex-wrap justify-center gap-3 sm:mt-8">
               <Link
                 to="/lien-he"
                 className="inline-flex min-w-[176px] items-center justify-center whitespace-nowrap rounded-full bg-background px-6 py-3 text-[15px] font-medium text-foreground transition-all hover:-translate-y-0.5 hover:bg-accent"
@@ -477,52 +530,8 @@ export function HeroScrollytelling() {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(180deg,transparent,rgba(6,19,46,0.92))]"
         />
 
-        {/* Thanh chương 01 / 02 / 03 dạng hairline tối giản (không card/pill), chạy tiến độ liên tục */}
-        {!reduced && (
-          <nav
-            aria-label={t.hero.chapterAria}
-            className="absolute bottom-6 left-6 z-20 hidden items-end gap-7 sm:flex md:left-10"
-          >
-            {t.hero.acts.map((item, idx) => {
-              const fill = chapterFill[idx] ?? 0;
-              const isActive = act === idx;
-              return (
-                <button
-                  key={item.code}
-                  type="button"
-                  onClick={() => jumpToAct(idx)}
-                  className="group flex w-28 flex-col items-start gap-2 text-left focus:outline-none"
-                >
-                  <div className="flex items-baseline gap-2 whitespace-nowrap">
-                    <span
-                      className={`font-mono text-[11px] tracking-[0.14em] transition-colors ${
-                        isActive ? "text-[#7dd3fc]" : "text-white/40 group-hover:text-white/75"
-                      }`}
-                    >
-                      {item.code}
-                    </span>
-                    <span
-                      className={`text-[12px] font-medium tracking-wide transition-colors ${
-                        isActive ? "text-white" : "text-on-navy-soft/55 group-hover:text-white/85"
-                      }`}
-                    >
-                      {item.label}
-                    </span>
-                  </div>
-                  <span className="relative block h-[2px] w-full overflow-hidden bg-white/15">
-                    <span
-                      className="absolute inset-y-0 left-0 bg-[linear-gradient(90deg,#38bdf8,#60a5fa)] shadow-[0_0_8px_rgba(56,189,248,0.8)]"
-                      style={{ width: `${(fill * 100).toFixed(1)}%` }}
-                    />
-                  </span>
-                </button>
-              );
-            })}
-          </nav>
-        )}
-
         {/* Nút cuộn xuống với mũi tên nhún nhảy */}
-        {!reduced && act < 2 && (
+        {!reduced && act < 4 && (
           <button
             type="button"
             onClick={() => jumpToAct(act + 1)}
