@@ -1,62 +1,141 @@
 import logo from "@/assets/bkai-logo.png";
+import flagVn from "@/assets/i18n-flags/i18n-vn.png";
+import flagEn from "@/assets/i18n-flags/i18n-en.png";
+import { useI18n } from "@/lib/i18n";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import { useState } from "react";
 
-type NavItem = { label: string; to: string; children?: { label: string; to: string; hash?: string }[] };
+type NavItem = { label: string; to: string; hash?: string; children?: { label: string; to: string; hash?: string }[] };
 
-export const NAV: NavItem[] = [
-  { label: "Về BKAI", to: "/ve-bkai", children: [
-    { label: "Tổng quan", to: "/ve-bkai" },
-    { label: "Giá trị định hướng", to: "/ve-bkai", hash: "gia-tri" },
-    { label: "Đội ngũ", to: "/ve-bkai", hash: "doi-ngu" },
-  ] },
-  { label: "Giải pháp", to: "/giai-phap", children: [
-    { label: "Bài toán vận hành", to: "/giai-phap", hash: "thuc-trang" },
-    { label: "Hệ sinh thái giải pháp", to: "/giai-phap", hash: "he-sinh-thai" },
-    { label: "Lộ trình triển khai", to: "/giai-phap", hash: "quy-trinh" },
-  ] },
-  { label: "Công nghệ", to: "/cong-nghe", children: [
-    { label: "Thiết bị công nghiệp", to: "/cong-nghe", hash: "thiet-bi" },
-    { label: "Nền tảng BKAI-IoT", to: "/cong-nghe", hash: "iot" },
-    { label: "Ứng dụng tại nhà máy", to: "/cong-nghe", hash: "ung-dung" },
-  ] },
-  { label: "Hoạt động", to: "/hoat-dong" },
-  { label: "Liên hệ", to: "/lien-he", children: [
-    { label: "Đăng ký khảo sát", to: "/lien-he" },
-    { label: "Câu hỏi thường gặp", to: "/lien-he", hash: "hoi-dap" },
-  ] },
-];
+/** Đã ở trang chủ mà bấm anchor/logo thì router không cuộn lại: tự cuộn. */
+function scrollToHash(hash?: string) {
+  if (typeof window === "undefined" || window.location.pathname !== "/") return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const behavior: ScrollBehavior = reduce ? "auto" : "smooth";
+  if (!hash) return window.scrollTo({ top: 0, behavior });
+  requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ behavior, block: "start" }));
+}
 
 export function Logo({ className = "" }: { className?: string }) {
+  const { t } = useI18n();
   return (
-    <Link to="/" className={className} aria-label="BKAI – Trang chủ">
+    <Link to="/" hash="" className={className} aria-label={`BKAI – ${t.common.home}`} onClick={() => scrollToHash()}>
       <img src={logo} alt="BKAI Technology Solutions" className="h-[50px] w-[96px] object-contain" />
     </Link>
   );
 }
 
+function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
+  const { lang, setLang, t } = useI18n();
+  return (
+    <div
+      role="group"
+      aria-label={t.common.switchLangLabel}
+      className={`inline-flex items-center rounded-full border border-border bg-tint/70 p-0.5 text-[12px] font-medium ${compact ? "gap-0.5" : "gap-1"}`}
+    >
+      <button
+        type="button"
+        onClick={() => setLang("vi")}
+        aria-pressed={lang === "vi"}
+        className={`inline-flex w-[52px] items-center justify-center gap-1.5 rounded-full py-0.5 transition-colors ${
+          lang === "vi" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+        }`}
+      >
+        <img src={flagVn} alt="" aria-hidden="true" className="size-4 shrink-0 rounded-full object-cover" />
+        <span>VI</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => setLang("en")}
+        aria-pressed={lang === "en"}
+        className={`inline-flex w-[52px] items-center justify-center gap-1.5 rounded-full py-0.5 transition-colors ${
+          lang === "en" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+        }`}
+      >
+        <img src={flagEn} alt="" aria-hidden="true" className="size-4 shrink-0 rounded-full object-cover" />
+        <span>EN</span>
+      </button>
+    </div>
+  );
+}
+
 export function Header() {
   const [open, setOpen] = useState(false);
+  const { t } = useI18n();
+
+  const navItems: NavItem[] = [
+    {
+      label: t.nav.about,
+      to: "/",
+      hash: "gioi-thieu",
+      children: [
+        { label: t.nav.aboutOverview, to: "/", hash: "gioi-thieu" },
+        { label: t.nav.aboutJourney, to: "/", hash: "hanh-trinh" },
+        { label: t.nav.aboutValues, to: "/", hash: "gia-tri" },
+        { label: t.nav.aboutTeam, to: "/", hash: "doi-ngu" },
+      ],
+    },
+    {
+      label: t.nav.solutions,
+      to: "/giai-phap",
+      children: [
+        { label: t.nav.solutionsProblems, to: "/giai-phap", hash: "thuc-trang" },
+        { label: t.nav.solutionsEcosystem, to: "/giai-phap", hash: "he-sinh-thai" },
+        { label: t.nav.solutionsRoadmap, to: "/giai-phap", hash: "quy-trinh" },
+      ],
+    },
+    {
+      label: t.nav.tech,
+      to: "/cong-nghe",
+      children: [
+        { label: t.nav.techDevices, to: "/cong-nghe", hash: "thiet-bi" },
+        { label: t.nav.techIot, to: "/cong-nghe", hash: "iot" },
+        { label: t.nav.techDeploy, to: "/cong-nghe", hash: "ung-dung" },
+      ],
+    },
+    { label: t.nav.activities, to: "/hoat-dong" },
+    {
+      label: t.nav.contact,
+      to: "/lien-he",
+      children: [
+        { label: t.nav.contactSurvey, to: "/lien-he" },
+        { label: t.nav.contactFaq, to: "/lien-he", hash: "hoi-dap" },
+      ],
+    },
+  ];
+
   return (
     <header className="sticky top-0 z-50 bg-background shadow-[0_1px_0_var(--color-border)]">
       <div className="bg-primary text-primary-foreground">
         <div className="container-bk flex items-center justify-between py-2 text-[13px] font-light">
           <div className="flex gap-6">
-            <a href="mailto:contact@bkaitech.vn" className="flex items-center gap-1.5"><Mail size={14} />contact@bkaitech.vn</a>
-            <span className="hidden items-center gap-1.5 sm:flex"><MapPin size={14} />Trần Thánh Tông, P. Tân Sơn, TP.HCM</span>
+            <a href="mailto:contact@bkaitech.vn" className="flex items-center gap-1.5">
+              <Mail size={14} />
+              contact@bkaitech.vn
+            </a>
+            <span className="hidden items-center gap-1.5 sm:flex">
+              <MapPin size={14} />
+              {t.common.addressShort}
+            </span>
           </div>
-          <a href="tel:+84777685879" className="flex items-center gap-1.5"><Phone size={14} />(+84) 777 68 58 79</a>
+          <a href="tel:+84777685879" className="flex items-center gap-1.5">
+            <Phone size={14} />
+            (+84) 777 68 58 79
+          </a>
         </div>
       </div>
-      <div className="container-bk flex items-center justify-between py-4">
+      <div className="container-bk flex items-center justify-between py-4 lg:grid lg:grid-cols-[140px_1fr_auto] lg:items-center lg:gap-4">
         <Logo />
-        <nav className="hidden items-center gap-7 lg:flex">
-          {NAV.map((item) => (
-            <div key={item.label} className="group relative">
+        <nav className="hidden items-center justify-center gap-7 lg:flex">
+          {navItems.map((item) => (
+            <div key={item.to + (item.hash ?? "")} className="group relative">
               <Link
                 to={item.to}
-                className="flex items-center gap-1.5 py-2.5 text-[15px] transition-colors hover:text-primary"
+                {...(item.hash ? { hash: item.hash } : {})}
+                onClick={() => item.hash && scrollToHash(item.hash)}
+                className="flex items-center gap-1.5 whitespace-nowrap py-2.5 text-[15px] transition-colors hover:text-primary"
+                activeOptions={item.to === "/" ? { exact: true, includeHash: true } : {}}
                 activeProps={{ className: "text-primary underline underline-offset-4" }}
               >
                 {item.label}
@@ -65,7 +144,13 @@ export function Header() {
               {item.children && (
                 <div className="invisible absolute left-0 top-full w-[260px] translate-y-1 opacity-0 shadow-lg transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                   {item.children.map((c) => (
-                    <Link key={c.label} to={c.to} {...(c.hash ? { hash: c.hash } : {})} className="flex h-[46px] items-center border-b bg-background px-[18px] text-[15px] last:border-0 hover:bg-tint hover:text-primary">
+                    <Link
+                      key={c.to + (c.hash ?? c.label)}
+                      to={c.to}
+                      {...(c.hash ? { hash: c.hash } : {})}
+                      onClick={() => c.to === "/" && scrollToHash(c.hash)}
+                      className="flex h-[46px] items-center border-b bg-background px-[18px] text-[15px] last:border-0 hover:bg-tint hover:text-primary"
+                    >
                       {c.label}
                     </Link>
                   ))}
@@ -74,22 +159,48 @@ export function Header() {
             </div>
           ))}
         </nav>
-        <Link to="/lien-he" className="hidden rounded-full bg-primary px-[22px] py-1.5 text-[15px] text-primary-foreground transition-opacity hover:opacity-90 lg:inline-flex">
-          Đăng ký khảo sát
-        </Link>
-        <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Mở menu">
-          {open ? <X /> : <Menu />}
-        </button>
+        <div className="hidden items-center justify-end gap-3 lg:flex">
+          <LanguageSwitcher />
+          <Link
+            to="/lien-he"
+            className="inline-flex min-w-[168px] items-center justify-center whitespace-nowrap rounded-full bg-primary px-5 py-1.5 text-[15px] text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            {t.common.bookSurvey}
+          </Link>
+        </div>
+        <div className="flex items-center gap-3 lg:hidden">
+          <LanguageSwitcher compact />
+          <button onClick={() => setOpen(!open)} aria-label={t.common.openMenu}>
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
       {open && (
         <div className="border-t lg:hidden">
           <div className="container-bk flex flex-col py-3">
-            {NAV.map((item) => (
-              <Link key={item.label} to={item.to} onClick={() => setOpen(false)} className="py-3 text-[15px]" activeProps={{ className: "text-primary" }}>
+            {navItems.map((item) => (
+              <Link
+                key={item.to + (item.hash ?? "")}
+                to={item.to}
+                {...(item.hash ? { hash: item.hash } : {})}
+                onClick={() => {
+                  setOpen(false);
+                  if (item.hash) scrollToHash(item.hash);
+                }}
+                className="py-3 text-[15px]"
+                activeOptions={item.to === "/" ? { exact: true, includeHash: true } : {}}
+                activeProps={{ className: "text-primary" }}
+              >
                 {item.label}
               </Link>
             ))}
-            <Link to="/lien-he" onClick={() => setOpen(false)} className="mt-2 rounded-full bg-primary px-5 py-2 text-center text-primary-foreground">Đăng ký khảo sát</Link>
+            <Link
+              to="/lien-he"
+              onClick={() => setOpen(false)}
+              className="mt-2 rounded-full bg-primary px-5 py-2 text-center text-primary-foreground"
+            >
+              {t.common.bookSurvey}
+            </Link>
           </div>
         </div>
       )}

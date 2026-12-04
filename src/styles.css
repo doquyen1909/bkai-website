@@ -126,3 +126,117 @@
 }
 @utility bg-hero-overlay { background-image: var(--hero-overlay); }
 @utility bg-hero-fade { background-image: var(--hero-fade); }
+
+/* Anchor dưới header dính (cao ~120px) */
+section[id] { scroll-margin-top: 8rem; }
+
+/* Hero trang chủ: chữ hiện theo từng dòng qua mặt nạ, sau đó mô tả và nút. Nội dung luôn hiển thị khi giảm chuyển động. */
+.hero-line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.hero-line > span { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line > span { animation: hero-rise 0.75s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+  .hero-fade { animation: hero-fade 0.6s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+}
+@keyframes hero-rise { from { transform: translateY(105%); } to { transform: translateY(0); } }
+@keyframes hero-fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Hiệu ứng tách ký tự kiểu Splitting.js + GSAP char reveal (fptsoftware.com) */
+.split-char-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+  padding-top: 0.08em;
+  margin-top: -0.08em;
+}
+.split-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .split-char {
+    transition:
+      transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .split-text[data-split-state="hidden"] .split-char {
+    transform: translate3d(0, 115%, 0);
+    opacity: 0;
+  }
+  .split-text[data-split-state="enter"] .split-char {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  .split-text[data-split-state="exit"] .split-char {
+    transform: translate3d(0, -115%, 0);
+    opacity: 0;
+    transition-duration: 0.52s;
+  }
+}
+
+/* Chữ chuyển sắc nổi bật (gradient-ramp) */
+.gradient-ramp {
+  background-image: linear-gradient(110deg, #60a5fa 0%, #38bdf8 35%, #818cf8 70%, #60a5fa 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gradient-ramp-light {
+  background-image: linear-gradient(110deg, #1f5bff 0%, #0ea5e9 45%, #4f46e5 85%, #1f5bff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Các chuyển động scrollytelling phụ trợ (floating nodes, vòng tròn đồng tâm, mũi tên cuộn, marquee) */
+@media (prefers-reduced-motion: no-preference) {
+  .gradient-ramp,
+  .gradient-ramp-light {
+    animation: bkai-shimmer 7s linear infinite;
+  }
+  .bkai-float {
+    animation: bkai-float 4.8s ease-in-out infinite alternate;
+  }
+  .bkai-float-slow {
+    animation: bkai-float 6.8s ease-in-out infinite alternate-reverse;
+  }
+  .bkai-spin-slow {
+    animation: bkai-spin 42s linear infinite;
+  }
+  .bkai-spin-reverse {
+    animation: bkai-spin 58s linear infinite reverse;
+  }
+  .bkai-scroll-chevron {
+    animation: bkai-chevron 1.35s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  }
+  .bkai-marquee-track {
+    animation: bkai-marquee 32s linear infinite;
+  }
+  .bkai-marquee-wrap:hover .bkai-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes bkai-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes bkai-float {
+  0% { transform: translate3d(0, -14px, 0) rotate(-4deg); }
+  100% { transform: translate3d(0, 16px, 0) rotate(4deg); }
+}
+@keyframes bkai-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes bkai-chevron {
+  0%, 100% { transform: translateY(-4px); opacity: 0.25; }
+  50% { transform: translateY(4px); opacity: 1; }
+}
+@keyframes bkai-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
