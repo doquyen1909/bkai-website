@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 
 type SplitMode = "enter" | "exit" | "hidden";
 
@@ -27,7 +27,7 @@ function splitWordsAndChars(text: string): { word: string; chars: string[] }[] {
  * - Nếu không truyền `state`: tự kích hoạt khi cuộn vào khung nhìn (IntersectionObserver).
  * - Tôn trọng `prefers-reduced-motion: reduce` (hiển thị ngay lập tức qua CSS).
  */
-export function SplitText({
+export const SplitText = memo(function SplitText({
   text,
   state,
   className = "",
@@ -101,4 +101,4 @@ export function SplitText({
       </span>
     </span>
   );
-}
+});

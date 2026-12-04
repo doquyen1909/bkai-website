@@ -95,8 +95,16 @@ export function BackToTop() {
   const { t } = useI18n();
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const on = () => setShow(window.scrollY > 400);
-    window.addEventListener("scroll", on);
+    let prev = false;
+    const on = () => {
+      const next = window.scrollY > 400;
+      if (next !== prev) {
+        prev = next;
+        setShow(next);
+      }
+    };
+    on();
+    window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
   return (

@@ -40,20 +40,23 @@ function useScrollProgress<T extends HTMLElement>(start = 0.85, end = 0.35) {
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setP(1);
     let raf = 0;
+    let last = -1;
     const update = () => {
       raf = 0;
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
       const total = r.height + vh * (start - end);
-      const v = (vh * start - r.top) / total;
-      setP(Math.min(1, Math.max(0, v)));
+      const v = Math.min(1, Math.max(0, (vh * start - r.top) / total));
+      if (Math.abs(v - last) < 0.001) return;
+      last = v;
+      setP(v);
     };
     const on = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
     update();
     window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
+    window.addEventListener("resize", on, { passive: true });
     return () => {
       window.removeEventListener("scroll", on);
       window.removeEventListener("resize", on);

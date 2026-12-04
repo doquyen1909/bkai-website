@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 
 type Vec3 = { x: number; y: number; z: number };
 
@@ -8,7 +8,7 @@ type Vec3 = { x: number; y: number; z: number };
  * - Đường cong kết nối (arc) và hạt tín hiệu chạy dọc theo đường nối
  * - Xoay tự động + nghiêng nhẹ theo con trỏ chuột; tự dừng khi không active hoặc reduce-motion.
  */
-export function OrbitalNetworkCanvas({ active }: { active: boolean }) {
+export const OrbitalNetworkCanvas = memo(function OrbitalNetworkCanvas({ active }: { active: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -21,16 +21,30 @@ export function OrbitalNetworkCanvas({ active }: { active: boolean }) {
 
     let width = 0;
     let height = 0;
+    let cx = 0;
+    let cy = 0;
+    let radius = 0;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let cachedGlow: CanvasGradient | null = null;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
+      cx = width * 0.5;
+      cy = height * 0.52;
+      radius = Math.min(width, height) * 0.34;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Cache radial gradient khi resize thay vì tạo mới 60 lần/giây
+      const glow = ctx.createRadialGradient(cx, cy, radius * 0.1, cx, cy, radius * 1.25);
+      glow.addColorStop(0, "rgba(31, 91, 255, 0.22)");
+      glow.addColorStop(0.55, "rgba(14, 165, 233, 0.08)");
+      glow.addColorStop(1, "rgba(6, 19, 46, 0)");
+      cachedGlow = glow;
     };
     resize();
     window.addEventListener("resize", resize);
@@ -96,25 +110,24 @@ export function OrbitalNetworkCanvas({ active }: { active: boolean }) {
 
     let raf = 0;
     const render = () => {
+      if (document.hidden) {
+        raf = 0;
+        return;
+      }
       raf = requestAnimationFrame(render);
       rotY += 0.0038;
       tiltX += (targetTiltX - tiltX) * 0.05;
       const ry = rotY + pointerOffsetY;
 
       ctx.clearRect(0, 0, width, height);
-      const cx = width * 0.5;
-      const cy = height * 0.52;
-      const radius = Math.min(width, height) * 0.34;
 
-      // Vầng sáng lõi quả cầu
-      const glow = ctx.createRadialGradient(cx, cy, radius * 0.1, cx, cy, radius * 1.25);
-      glow.addColorStop(0, "rgba(31, 91, 255, 0.22)");
-      glow.addColorStop(0.55, "rgba(14, 165, 233, 0.08)");
-      glow.addColorStop(1, "rgba(6, 19, 46, 0)");
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius * 1.25, 0, Math.PI * 2);
-      ctx.fill();
+      // Vầng sáng lõi quả cầu (dùng gradient đã cache)
+      if (cachedGlow) {
+        ctx.fillStyle = cachedGlow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius * 1.25, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
       // Vòng kinh/vĩ tuyến mảnh
       ctx.strokeStyle = "rgba(127, 166, 255, 0.12)";
@@ -124,6 +137,7 @@ export function OrbitalNetworkCanvas({ active }: { active: boolean }) {
       ctx.stroke();
 
       // Vẽ cung kết nối (arcs) + hạt sáng chạy dọc cung
+      ctx.lineWidth = 1.2;
       for (const arc of arcs) {
         arc.t = (arc.t + arc.speed) % 1;
         const pa = points[arc.a];
@@ -133,7 +147,6 @@ export function OrbitalNetworkCanvas({ active }: { active: boolean }) {
         const p1 = project(pa, radius, cx, cy, ry, tiltX);
         const p2 = project(pb, radius, cx, cy, ry, tiltX);
 
-        // Điểm đỉnh nhô ra khỏi mặt cầu
         const midRaw = {
           x: (pa.x + pb.x) * 0.5,
           y: (pa.y + pb.y) * 0.5,
@@ -148,64 +161,71 @@ export function OrbitalNetworkCanvas({ active }: { active: boolean }) {
         const pm = project(midVec, radius, cx, cy, ry, tiltX);
 
         const avgZ = (p1.z + p2.z) * 0.5;
-        const alpha = Math.max(0.08, Math.min(0.55, (avgZ + 1.1) * 0.28));
-
-        ctx.strokeStyle = `rgba(96, 165, 250, ${alpha.toFixed(3)})`;
-        ctx.lineWidth = 1.2;
+        ctx.globalAlpha = Math.max(0.08, Math.min(0.55, (avgZ + 1.1) * 0.28));
+        ctx.strokeStyle = "#60a5fa";
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
         ctx.quadraticCurveTo(pm.x, pm.y, p2.x, p2.y);
         ctx.stroke();
 
-        // Hạt dữ liệu di chuyển dọc theo đường cong Bézier bậc 2
         const t = arc.t;
         const inv = 1 - t;
         const dx = inv * inv * p1.x + 2 * inv * t * pm.x + t * t * p2.x;
         const dy = inv * inv * p1.y + 2 * inv * t * pm.y + t * t * p2.y;
-        ctx.fillStyle = "rgba(186, 230, 253, 0.95)";
+        ctx.globalAlpha = 0.95;
+        ctx.fillStyle = "#bae6fd";
         ctx.beginPath();
         ctx.arc(dx, dy, 2.5, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Vẽ các chấm trên mặt cầu (phía sau mờ hơn, phía trước sáng hơn)
+      // Vẽ 130 chấm trên mặt cầu (dùng globalAlpha tránh cấp phát 130 chuỗi rgba/frame)
+      ctx.fillStyle = "#93c5fd";
       for (let i = 0; i < points.length; i++) {
         const pt = points[i];
         if (!pt) continue;
         const pr = project(pt, radius, cx, cy, ry, tiltX);
-        const depth = (pr.z + 1) * 0.5; // 0..1
+        const depth = (pr.z + 1) * 0.5;
         const size = 1.1 + depth * 1.6;
-        const alpha = 0.14 + depth * 0.65;
-        ctx.fillStyle = `rgba(147, 197, 253, ${alpha.toFixed(3)})`;
+        ctx.globalAlpha = 0.14 + depth * 0.65;
         ctx.beginPath();
         ctx.arc(pr.x, pr.y, size, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Vẽ 6 hub nổi bật + nhãn công nghệ khi nằm ở mặt trước
-      hubs.forEach((idx, hi) => {
-        const pt = points[idx];
-        if (!pt) return;
+      // Vẽ 6 hub nổi bật
+      for (let hi = 0; hi < hubs.length; hi++) {
+        const pt = points[hubs[hi]!];
+        if (!pt) continue;
         const pr = project(pt, radius, cx, cy, ry, tiltX);
-        if (pr.z < -0.15) return;
+        if (pr.z < -0.15) continue;
         const pulse = 0.65 + 0.35 * Math.sin(rotY * 6 + hi * 1.3);
 
-        ctx.fillStyle = `rgba(56, 189, 248, ${(0.25 * pulse).toFixed(3)})`;
+        ctx.globalAlpha = 0.25 * pulse;
+        ctx.fillStyle = "#38bdf8";
         ctx.beginPath();
         ctx.arc(pr.x, pr.y, 11 * pr.scale, 0, Math.PI * 2);
         ctx.fill();
 
+        ctx.globalAlpha = 1;
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
         ctx.arc(pr.x, pr.y, 3.2 * pr.scale, 0, Math.PI * 2);
         ctx.fill();
-      });
+      }
+      ctx.globalAlpha = 1;
     };
+
+    const onVisibility = () => {
+      if (!document.hidden && !raf) raf = requestAnimationFrame(render);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
 
     raf = requestAnimationFrame(render);
 
     return () => {
       cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
     };
@@ -218,4 +238,4 @@ export function OrbitalNetworkCanvas({ active }: { active: boolean }) {
       className="pointer-events-none absolute inset-0 size-full"
     />
   );
-}
+});
