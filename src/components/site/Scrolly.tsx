@@ -36,10 +36,9 @@ export function Reveal({
     if (!el) return;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e?.isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
+        // Chạy lại khi cuộn xuống lần nữa: chỉ ẩn lại khi phần tử đã ra khỏi khung nhìn ở PHÍA DƯỚI (người dùng cuộn lên trên nó).
+        if (e?.isIntersecting) setShown(true);
+        else if (e && e.boundingClientRect.top > 0) setShown(false);
       },
       { rootMargin: "0px 0px -10% 0px" },
     );

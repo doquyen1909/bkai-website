@@ -32,7 +32,6 @@ function Index() {
   const homeSections: NavSectionItem[] = [
     { id: "tong-quan", label: t.homeSections.overview, dark: true },
     { id: "gioi-thieu", label: t.homeSections.about },
-    { id: "so-lieu", label: t.homeSections.stats },
     { id: "hanh-trinh", label: t.homeSections.journey },
     { id: "gia-tri", label: t.homeSections.values },
     { id: "tieu-chuan", label: t.homeSections.standards },

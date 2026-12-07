@@ -55,10 +55,9 @@ export const SplitText = memo(function SplitText({
     }
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) {
-          setInView(true);
-          io.disconnect();
-        }
+        // Chạy lại khi cuộn xuống lần nữa: chỉ ẩn lại khi phần tử đã ra khỏi khung nhìn ở PHÍA DƯỚI (người dùng cuộn lên trên nó).
+        if (entry?.isIntersecting) setInView(true);
+        else if (entry && entry.boundingClientRect.top > 0) setInView(false);
       },
       { rootMargin: "0px 0px -12% 0px", threshold: 0.15 },
     );

@@ -71,27 +71,17 @@ function Solutions() {
             </div>
           )}
           renderStep={({ icon: I, t: title, d }, _i, on) => (
-            <div className="py-3">
-              <div
-                className={`group relative flex gap-6 overflow-hidden rounded-2xl border p-7 transition-[transform,box-shadow,background-color,border-color] duration-500 ease-out md:p-8 ${
-                  on
-                    ? "border-primary/25 bg-white shadow-[0_30px_60px_-32px_rgba(14,35,80,0.55)] lg:-translate-y-1"
-                    : "border-border bg-tint/50 hover:-translate-y-1 hover:bg-white hover:shadow-[0_24px_48px_-30px_rgba(14,35,80,0.45)]"
-                }`}
-              >
-                <span
-                  aria-hidden
-                  className={`absolute inset-y-6 left-0 w-[3px] rounded-r bg-[linear-gradient(180deg,#7fa6ff,#1f5bff)] transition-opacity duration-500 ${on ? "opacity-100" : "opacity-0"}`}
-                />
-                <div
-                  className={`flex size-12 shrink-0 items-center justify-center rounded-xl transition-colors duration-500 ${on ? "bg-[linear-gradient(135deg,#4f86ff,#1f5bff)] text-white shadow-[0_8px_20px_-8px_rgba(31,91,255,0.7)]" : "bg-white text-primary ring-1 ring-border"}`}
-                >
-                  <I size={22} />
-                </div>
-                <div>
-                  <h3 className="text-[22px] font-semibold leading-[1.3] tracking-[-0.015em]">{title}</h3>
-                  <p className="mt-3 max-w-[560px] text-[16px] leading-[1.7] text-muted-foreground">{d}</p>
-                </div>
+            <div
+              className={`relative flex gap-6 border-t py-8 transition-colors duration-500 md:py-10 ${on ? "border-primary" : "border-border"}`}
+            >
+              <I
+                size={24}
+                strokeWidth={1.5}
+                className={`mt-1 shrink-0 transition-colors duration-500 ${on ? "text-primary" : "text-muted-foreground"}`}
+              />
+              <div>
+                <h3 className="text-[22px] font-semibold leading-[1.3] tracking-[-0.015em]">{title}</h3>
+                <p className="mt-3 max-w-[560px] text-[16px] leading-[1.7] text-muted-foreground">{d}</p>
               </div>
             </div>
           )}

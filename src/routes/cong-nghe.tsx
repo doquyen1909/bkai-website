@@ -30,14 +30,10 @@ const IOT_IMAGES = [devices, devices, aiCore];
 
 function Rows({ rows }: { rows: readonly [string, string][] }) {
   return (
-    <dl className="mt-8 grid gap-4">
+    <dl className="mt-10 border-b border-border">
       {rows.map(([k, v], i) => (
         <Reveal key={k} delay={i * 90}>
-          <div className="group relative h-full overflow-hidden rounded-2xl border border-border bg-gradient-to-b from-white to-tint/60 p-6 shadow-[0_10px_30px_-24px_rgba(14,35,80,0.4)] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-[0_26px_50px_-26px_rgba(14,35,80,0.5)]">
-            <span
-              aria-hidden
-              className="absolute inset-x-6 top-0 h-[3px] rounded-b bg-[linear-gradient(90deg,#1f5bff,#7fa6ff)] opacity-70 transition-opacity group-hover:opacity-100"
-            />
+          <div className="border-t border-border py-6">
             <dt className="text-[17px] font-semibold tracking-[-0.01em]">{k}</dt>
             <dd className="mt-2.5 text-[15px] leading-[1.65] text-muted-foreground">{v}</dd>
           </div>

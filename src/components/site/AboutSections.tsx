@@ -66,45 +66,37 @@ function useScrollProgress<T extends HTMLElement>(start = 0.85, end = 0.35) {
   return { ref, p };
 }
 
-/** Đếm lên khi số liệu vào khung nhìn (chỉ phần số đầu). */
-function CountUp({ value }: { value: string }) {
-  const m = value.match(/^(\d+)(.*)$/);
-  const target = m ? Number(m[1]) : 0;
-  const ref = useRef<HTMLSpanElement>(null);
-  const [n, setN] = useState(target);
+/** Một dòng Tầm nhìn / Sứ mệnh / Giá trị: chạy một lần khi vào khung nhìn — kẻ ngang trước, chữ trồi lên sau. */
+function ValueRow({ label, className = "", children }: { label: string; className?: string; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState(false);
   useEffect(() => {
     const el = ref.current;
-    if (!el || !m || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setN(0);
-    let raf = 0;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setOn(true);
     const io = new IntersectionObserver(
       ([e]) => {
-        if (!e?.isIntersecting) return;
-        io.disconnect();
-        const t0 = performance.now();
-        const tick = (now: number) => {
-          const k = Math.min(1, (now - t0) / 1100);
-          setN(Math.round(target * (1 - Math.pow(1 - k, 3))));
-          if (k < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
+        // Chạy lại khi cuộn xuống lần nữa: chỉ ẩn lại khi phần tử đã ra khỏi khung nhìn ở PHÍA DƯỚI (người dùng cuộn lên trên nó).
+        if (e?.isIntersecting) setOn(true);
+        else if (e && e.boundingClientRect.top > 0) setOn(false);
       },
-      { threshold: 0.6 },
+      { rootMargin: "0px 0px -18% 0px" },
     );
     io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [value]);
+    return () => io.disconnect();
+  }, []);
   return (
-    <span ref={ref}>
-      <span className="sr-only">{value}</span>
-      <span aria-hidden>
-        {n}
-        {m ? m[2] : ""}
-      </span>
-    </span>
+    <div
+      ref={ref}
+      data-on={on ? "" : undefined}
+      className={`value-row relative grid gap-3 border-t border-border md:grid-cols-[160px_1fr] md:gap-10 ${className}`}
+    >
+      <span aria-hidden className="value-row-line absolute left-0 right-0 top-[-1px] h-px origin-left bg-primary" />
+      <dt className="value-row-label text-[15px] font-semibold text-primary">{label}</dt>
+      <dd className="overflow-hidden pb-1">
+        <div className="value-row-text">{children}</div>
+      </dd>
+    </div>
   );
 }
 
@@ -161,18 +153,6 @@ export function AboutSections() {
         </div>
       </Section>
 
-      <section id="so-lieu" className="border-y border-border bg-background">
-        <div className="container-bk grid divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
-          {t.about.stats.map((s, i) => (
-            <Reveal key={s.n} delay={i * 120} className="px-0 py-10 md:min-h-[192px] md:px-10 md:py-14 md:first:pl-0">
-              <p className="text-[56px] font-semibold leading-none tracking-[-0.035em] text-navy tabular-nums md:text-[72px]">
-                {s.count ? <CountUp value={s.n} /> : s.n}
-              </p>
-              <p className="mt-4 text-[16px] leading-[1.6] text-muted-foreground">{s.l}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
 
       <Section id="hanh-trinh" tone="tint">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
@@ -232,7 +212,7 @@ export function AboutSections() {
 
       <Section id="gia-tri">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
-          <Reveal>
+          <Reveal className="lg:sticky lg:top-40 lg:self-start">
             <p className="eyebrow mb-4">{t.about.valuesEyebrow}</p>
             <h2 className="h-section">
               <SplitText text={t.about.valuesTitle1} staggerMs={16} />
@@ -244,28 +224,30 @@ export function AboutSections() {
               />
             </h2>
           </Reveal>
-          <dl className="divide-y divide-border border-y border-border">
+          <dl className="border-b border-border">
             {[
               { label: t.about.visionLabel, desc: t.about.visionDesc },
               { label: t.about.missionLabel, desc: t.about.missionDesc },
             ].map((x, i) => (
-              <Reveal key={i} delay={i * 120} className="grid gap-3 py-8 md:min-h-[140px] md:grid-cols-[160px_1fr] md:gap-10">
-                <dt className="text-[15px] font-semibold text-primary">{x.label}</dt>
-                <dd className="text-[22px] font-medium leading-[1.45] tracking-[-0.01em] md:text-[26px]">{x.desc}</dd>
-              </Reveal>
+              <ValueRow key={i} label={x.label} className="py-8 md:min-h-[140px]">
+                <span className="text-balance text-[22px] font-medium leading-[1.45] tracking-[-0.01em] md:text-[26px]">
+                  {x.desc}
+                </span>
+              </ValueRow>
             ))}
-            <Reveal delay={240} className="grid gap-3 py-10 md:min-h-[136px] md:grid-cols-[160px_1fr] md:gap-10">
-              <dt className="text-[15px] font-semibold text-primary">{t.about.coreLabel}</dt>
-              <dd className="text-[32px] font-semibold leading-[1.15] tracking-[-0.03em] text-navy md:text-[44px] xl:text-[50px]">
+            <ValueRow label={t.about.coreLabel} className="py-10 md:min-h-[136px]">
+              <span className="block text-[32px] font-semibold leading-[1.15] tracking-[-0.03em] text-navy md:text-[36px] lg:whitespace-nowrap xl:text-[42px]">
                 <SplitText text={t.about.core1} staggerMs={18} />
-                <SplitText
-                  text={t.about.core2}
-                  staggerMs={24}
-                  baseDelayMs={260}
-                  charClassName="gradient-ramp-light"
-                />
-              </dd>
-            </Reveal>
+                <span className="whitespace-nowrap">
+                  <SplitText
+                    text={t.about.core2}
+                    staggerMs={24}
+                    baseDelayMs={260}
+                    charClassName="gradient-ramp-light"
+                  />
+                </span>
+              </span>
+            </ValueRow>
           </dl>
         </div>
       </Section>
@@ -277,18 +259,18 @@ export function AboutSections() {
             title={t.about.standardsTitle}
             aside={t.about.standardsAside}
           />
-          <div className="grid rounded-2xl bg-navy-deep text-on-navy md:grid-cols-3">
+          <div className="grid gap-y-10 md:grid-cols-3 md:gap-x-12 lg:gap-x-20">
             {t.about.standards.map((item, i) => {
               const Icon = STANDARD_ICONS[i] ?? ShieldCheck;
               return (
                 <Reveal
                   key={i}
                   delay={i * 100}
-                  className="border-on-navy/10 px-8 py-10 max-md:border-b max-md:last:border-0 md:min-h-[212px] md:border-r md:last:border-0"
+                  className="border-t border-border pt-7"
                 >
-                  <Icon size={28} className="text-[#7fa6ff]" />
-                  <p className="mt-4 text-[20px] font-semibold">{item.t}</p>
-                  <p className="mt-2.5 text-[15px] leading-[1.6] text-on-navy-soft">{item.d}</p>
+                  <Icon size={24} strokeWidth={1.5} className="text-primary" />
+                  <p className="mt-5 text-[20px] font-semibold">{item.t}</p>
+                  <p className="mt-2.5 text-[15px] leading-[1.65] text-muted-foreground">{item.d}</p>
                 </Reveal>
               );
             })}
@@ -358,11 +340,11 @@ export function AboutSections() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-[linear-gradient(270deg,var(--background),transparent)] md:w-32"
           />
-          <div className="bkai-marquee-track flex w-max gap-5 motion-reduce:hidden">
+          <div className="bkai-marquee-track flex w-max gap-16 motion-reduce:hidden md:gap-24">
             {[...CLIENTS, ...CLIENTS].map((c, i) => (
               <div
                 key={`${c.alt}-${i}`}
-                className="flex h-28 w-52 shrink-0 items-center justify-center rounded-2xl border border-border bg-background p-6 transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:border-primary/35 hover:shadow-[0_24px_44px_-24px_rgba(14,35,80,0.4)] md:h-32 md:w-60"
+                className="flex h-24 w-40 shrink-0 items-center justify-center md:w-48"
               >
                 <img src={c.src} alt={c.alt} loading="lazy" className="max-h-14 max-w-[150px] object-contain" />
               </div>
@@ -372,7 +354,7 @@ export function AboutSections() {
             {CLIENTS.map((c) => (
               <div
                 key={c.alt}
-                className="flex h-32 items-center justify-center rounded-2xl border border-border bg-background p-6"
+                className="flex h-24 items-center justify-center"
               >
                 <img src={c.src} alt={c.alt} loading="lazy" className="max-h-16 max-w-[160px] object-contain" />
               </div>

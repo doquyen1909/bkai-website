@@ -243,3 +243,13 @@ section[id] { scroll-margin-top: 8rem; }
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }
 }
+
+/* Giá trị định hướng: kẻ ngang chạy trước, chữ trồi lên sau (một lần). */
+@media (prefers-reduced-motion: no-preference) {
+  .value-row-line { transform: scaleX(0); transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+  .value-row-label { opacity: 0; transition: opacity 0.6s ease 0.35s; }
+  .value-row-text { transform: translate3d(0, 105%, 0); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s; }
+  .value-row[data-on] .value-row-line { transform: scaleX(1); }
+  .value-row[data-on] .value-row-label { opacity: 1; }
+  .value-row[data-on] .value-row-text { transform: none; }
+}
