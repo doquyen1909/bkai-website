@@ -10,11 +10,11 @@ export function Footer() {
       <div className="container-bk flex flex-col gap-12 pt-[72px]">
         <div className="flex flex-col justify-between gap-10 md:flex-row">
           <div className="flex flex-col gap-6">
-            <p className="text-[22px] font-semibold tracking-[-0.025em] md:text-[28px]">{t.common.companyFull}</p>
+            <p className="text-balance text-[22px] font-semibold tracking-[-0.025em] md:text-[28px]">{t.common.companyFull}</p>
             <div className="flex flex-col gap-3.5 text-[16px] font-light text-on-navy-soft">
               <span className="flex items-center gap-3">
-                <MapPin size={18} />
-                {t.common.addressFull}
+                <MapPin size={18} className="shrink-0" />
+                <span className="text-balance">{t.common.addressFull}</span>
               </span>
               <a href="tel:+84777685879" className="flex items-center gap-3 hover:text-on-navy">
                 <Phone size={18} />
@@ -26,8 +26,8 @@ export function Footer() {
               </a>
             </div>
           </div>
-          <div className="flex gap-16 md:gap-20">
-            <div className="flex w-[168px] shrink-0 flex-col gap-3.5">
+          <div className="grid grid-cols-2 gap-x-8 sm:flex sm:gap-16 md:gap-20">
+            <div className="flex min-w-0 flex-col gap-3.5 sm:w-[168px] sm:shrink-0">
               <p className="mb-1 text-[19px] font-medium">{t.footer.aboutTitle}</p>
               <FLink to="/" hash="gioi-thieu">
                 {t.footer.intro}
@@ -37,7 +37,7 @@ export function Footer() {
                 {t.footer.faq}
               </FLink>
             </div>
-            <div className="flex w-[184px] shrink-0 flex-col gap-3.5">
+            <div className="flex min-w-0 flex-col gap-3.5 sm:w-[184px] sm:shrink-0">
               <p className="mb-1 text-[19px] font-medium">{t.footer.solutionsTitle}</p>
               <FLink to="/giai-phap" hash="he-sinh-thai">
                 {t.footer.ecosystem}

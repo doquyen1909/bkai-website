@@ -1,9 +1,16 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { TRANSLATIONS, type Locale, type Messages } from "@/lib/translations";
+import { keepViPhrasesDeep } from "@/lib/vi-wrap";
 
 export type { Locale, Messages };
 
 const STORAGE_KEY = "bkai-lang";
+
+// Nội dung tiếng Việt đã được giữ cụm từ (không ngắt dòng giữa "doanh nghiệp", "quy trình"...)
+const MESSAGES: Record<Locale, Messages> = {
+  vi: keepViPhrasesDeep(TRANSLATIONS.vi),
+  en: TRANSLATIONS.en,
+};
 
 type I18nContextValue = {
   lang: Locale;
@@ -16,7 +23,7 @@ const I18nContext = createContext<I18nContextValue>({
   lang: "vi",
   setLang: () => {},
   toggleLang: () => {},
-  t: TRANSLATIONS.vi,
+  t: MESSAGES.vi,
 });
 
 export function I18nProvider({ children }: { children: ReactNode }) {
@@ -50,7 +57,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const toggleLang = () => setLang(lang === "vi" ? "en" : "vi");
 
   return (
-    <I18nContext.Provider value={{ lang, setLang, toggleLang, t: TRANSLATIONS[lang] }}>
+    <I18nContext.Provider value={{ lang, setLang, toggleLang, t: MESSAGES[lang] }}>
       {children}
     </I18nContext.Provider>
   );

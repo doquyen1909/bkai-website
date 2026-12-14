@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageHero, Section, SectionHead } from "@/components/site/Blocks";
+import { Reveal } from "@/components/site/Scrolly";
+import { PageHero, Section, SectionHead, SectionTitle } from "@/components/site/Blocks";
 import { PostCard, ReadMore } from "@/components/site/PostCard";
 import { POSTS, localizePost } from "@/data/posts";
 import { useI18n } from "@/lib/i18n";
@@ -37,7 +38,10 @@ function Activities() {
         image={featured.cover}
       />
       <Section id="noi-bat">
-        <SectionHead eyebrow={t.activities.featuredEyebrow} title={t.activities.featuredTitle} />
+        <Reveal>
+          <SectionHead eyebrow={t.activities.featuredEyebrow} title={t.activities.featuredTitle} />
+        </Reveal>
+        <Reveal variant="zoom">
         <Link
           to="/hoat-dong/$slug"
           params={{ slug: featured.slug }}
@@ -75,13 +79,16 @@ function Activities() {
             </div>
           </div>
         </Link>
+        </Reveal>
       </Section>
       <section className="bg-background pb-20 md:pb-[120px]">
         <div className="container-bk">
-          <h2 className="h-section mb-12">{t.activities.listTitle}</h2>
+          <SectionTitle text={t.activities.listTitle} className="mb-12" />
           <div className="grid gap-x-6 gap-y-14 md:grid-cols-2">
-            {list.map((p) => (
-              <PostCard key={p.slug} p={p} />
+            {list.map((p, i) => (
+              <Reveal key={p.slug} delay={(i % 2) * 90}>
+                <PostCard p={p} />
+              </Reveal>
             ))}
           </div>
         </div>

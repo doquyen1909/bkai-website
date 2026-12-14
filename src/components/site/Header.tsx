@@ -110,7 +110,7 @@ export function Header() {
       <div className="bg-primary text-primary-foreground">
         <div className="container-bk flex items-center justify-between py-2 text-[13px] font-light">
           <div className="flex gap-6">
-            <a href="mailto:contact@bkaitech.vn" className="flex items-center gap-1.5">
+            <a href="mailto:contact@bkaitech.vn" className="flex min-h-11 items-center gap-1.5 sm:min-h-0">
               <Mail size={14} />
               contact@bkaitech.vn
             </a>
@@ -119,22 +119,22 @@ export function Header() {
               {t.common.addressShort}
             </span>
           </div>
-          <a href="tel:+84777685879" className="flex items-center gap-1.5">
+          <a href="tel:+84777685879" className="flex min-h-11 items-center gap-1.5 sm:min-h-0">
             <Phone size={14} />
             (+84) 777 68 58 79
           </a>
         </div>
       </div>
-      <div className="container-bk flex items-center justify-between py-4 lg:grid lg:grid-cols-[140px_1fr_auto] lg:items-center lg:gap-4">
+      <div className="container-bk flex items-center justify-between py-4 lg:grid lg:grid-cols-[120px_1fr_auto] xl:grid-cols-[140px_1fr_auto] lg:items-center lg:gap-4">
         <Logo />
-        <nav className="hidden items-center justify-center gap-7 lg:flex">
+        <nav className="hidden items-center justify-center gap-4 lg:flex xl:gap-7">
           {navItems.map((item) => (
             <div key={item.to + (item.hash ?? "")} className="group relative">
               <Link
                 to={item.to}
                 {...(item.hash ? { hash: item.hash } : {})}
                 onClick={() => item.hash && scrollToHash(item.hash)}
-                className="flex items-center gap-1.5 whitespace-nowrap py-2.5 text-[15px] transition-colors hover:text-primary"
+                className="flex items-center gap-1.5 whitespace-nowrap py-2.5 text-[14px] transition-colors hover:text-primary xl:text-[15px]"
                 activeOptions={item.to === "/" ? { exact: true, includeHash: true } : {}}
                 activeProps={{ className: "text-primary underline underline-offset-4" }}
               >
@@ -163,20 +163,20 @@ export function Header() {
           <LanguageSwitcher />
           <Link
             to="/lien-he"
-            className="inline-flex min-w-[168px] items-center justify-center whitespace-nowrap rounded-full bg-primary px-5 py-1.5 text-[15px] text-primary-foreground transition-opacity hover:opacity-90"
+            className="inline-flex items-center xl:min-w-[168px] justify-center whitespace-nowrap rounded-full bg-primary px-5 py-1.5 text-[15px] text-primary-foreground transition-opacity hover:opacity-90"
           >
             {t.common.bookSurvey}
           </Link>
         </div>
         <div className="flex items-center gap-3 lg:hidden">
           <LanguageSwitcher compact />
-          <button onClick={() => setOpen(!open)} aria-label={t.common.openMenu}>
+          <button type="button" onClick={() => setOpen(!open)} aria-label={t.common.openMenu} aria-expanded={open} aria-controls="mobile-menu" className="grid size-11 place-items-center">
             {open ? <X /> : <Menu />}
           </button>
         </div>
       </div>
       {open && (
-        <div className="border-t lg:hidden">
+        <div id="mobile-menu" className="border-t lg:hidden">
           <div className="container-bk flex flex-col py-3">
             {navItems.map((item) => (
               <Link

@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Reveal } from "@/components/site/Scrolly";
+import { SplitText } from "@/components/site/SplitText";
 import { Minus, Plus } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { Section } from "@/components/site/Blocks";
+import { Section, SectionTitle } from "@/components/site/Blocks";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/lien-he")({
@@ -121,12 +123,14 @@ function Contact() {
               </Link>{" "}
               <span className="mx-1.5">/</span> {c.crumb}
             </nav>
-            <h1 className="mt-3.5 text-[40px] font-medium tracking-[-0.03em]">{c.title}</h1>
-            <p className="mt-7 text-[15px] leading-[1.65] text-on-navy-soft">{c.desc}</p>
+            <h1 className="mt-3.5 text-[40px] font-semibold leading-[1.08] tracking-[-0.025em] text-balance lg:text-[60px]">
+              <SplitText text={c.title} staggerMs={16} />
+            </h1>
+            <p className="lead mt-6 !text-on-navy-soft">{c.desc}</p>
             <div className="mt-7 border-t border-on-navy/15 pt-7">
               <p className="text-[12px] font-medium tracking-[0.12em] text-on-navy-soft">{c.support247}</p>
               <a href="tel:+84777685879" className="mt-3 block text-[16px] font-medium hover:underline">
-                Hotline (+84) 777 68 58 79
+                (+84) 777 68 58 79
               </a>
               <a href="mailto:contact@bkaitech.vn" className="mt-2.5 block text-[16px] font-medium hover:underline">
                 contact@bkaitech.vn
@@ -134,9 +138,10 @@ function Contact() {
             </div>
           </div>
 
-          <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4 rounded-[4px] bg-card p-8 text-card-foreground">
-            <p className="text-[19px] font-medium">{c.formTitle}</p>
-            <p className="text-[14px] text-muted-foreground">{c.formDesc}</p>
+          <Reveal variant="rise" delay={150}>
+          <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4 rounded-lg bg-card p-8 text-card-foreground md:p-10">
+            <p className="h-sub">{c.formTitle}</p>
+            <p className="text-body text-muted-foreground">{c.formDesc}</p>
             {fields.map((f) => {
               const err = errors[f.name];
               const cls = `${base} ${err ? "border-red-600 bg-background" : "border-border bg-tint focus:border-primary focus:bg-background"}`;
@@ -190,17 +195,18 @@ function Contact() {
               )}
             </div>
           </form>
+          </Reveal>
         </div>
       </section>
 
       <Section id="hoi-dap" tone="tint">
-        <div className="grid gap-12 lg:grid-cols-[400px_1fr] lg:gap-20">
-          <div>
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+          <Reveal>
             <p className="eyebrow mb-3.5">{c.faqEyebrow}</p>
-            <h2 className="h-section">{c.faqTitle}</h2>
-            <p className="mt-6 max-w-[300px] text-[15px] leading-[1.65] text-muted-foreground">{c.faqDesc}</p>
-          </div>
-          <div className="border-t border-border">
+            <SectionTitle text={c.faqTitle} />
+            <p className="lead mt-5 max-w-[420px]">{c.faqDesc}</p>
+          </Reveal>
+          <Reveal delay={90} className="border-t border-border">
             {c.faq.map(([q, a], i) => {
               const on = open === i;
               const Icon = on ? Minus : Plus;
@@ -211,20 +217,23 @@ function Contact() {
                     aria-expanded={on}
                     aria-controls={`faq-${i}`}
                     onClick={() => setOpen(on ? null : i)}
-                    className={`flex w-full items-center justify-between gap-6 py-6 text-left text-[19px] font-medium transition-colors ${on ? "text-primary" : "hover:text-primary"}`}
+                    className={`h-item flex w-full items-center justify-between gap-6 py-6 text-left transition-colors ${on ? "text-primary" : "hover:text-primary"}`}
                   >
                     {q}
-                    <Icon size={20} className="shrink-0" />
+                    <Icon size={20} className={`shrink-0 transition-transform duration-300 ${on ? "rotate-180" : ""}`} />
                   </button>
-                  {on && (
-                    <p id={`faq-${i}`} className="pb-6 pr-12 text-[15px] leading-[1.65] text-muted-foreground">
-                      {a}
+                  <div
+                    id={`faq-${i}`}
+                    className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out motion-reduce:transition-none ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                  >
+                    <p className="text-body overflow-hidden pr-12 text-muted-foreground">
+                      <span className="block pb-6">{a}</span>
                     </p>
-                  )}
+                  </div>
                 </div>
               );
             })}
-          </div>
+          </Reveal>
         </div>
       </Section>
     </>

@@ -15,7 +15,8 @@ function useReducedMotion() {
 
 /**
  * Hiện khi khối đi vào màn hình. Kiểu hiệu ứng nằm trong styles.css ([data-reveal]):
- * up = trượt nhẹ lên, fade = hiện mờ, clip = ảnh mở từ phải sang, zoom = ảnh thu nhẹ về.
+ * up = trượt nhẹ lên, fade = hiện mờ, clip = ảnh mở từ phải sang, zoom = ảnh thu nhẹ về,
+ * curtain = tấm màu trượt đi lộ ảnh, rise = chữ trượt lên quãng dài.
  * Khi bật "giảm chuyển động", CSS không áp dụng nên nội dung hiện ngay.
  */
 export function Reveal({
@@ -26,7 +27,7 @@ export function Reveal({
 }: {
   children: ReactNode;
   delay?: number;
-  variant?: "up" | "fade" | "clip" | "zoom";
+  variant?: "up" | "fade" | "clip" | "zoom" | "curtain" | "rise";
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -50,6 +51,30 @@ export function Reveal({
       {children}
     </div>
   );
+}
+
+/**
+ * true khi phần tử đã cuộn tới (chạy lại mỗi lần cuộn xuống tới nơi; chỉ reset khi phần tử ở dưới khung nhìn).
+ * Bật "giảm chuyển động" thì luôn true.
+ */
+export function useInViewReplay<T extends HTMLElement>(margin = "0px 0px -15% 0px") {
+  const ref = useRef<T>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setOn(true);
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e?.isIntersecting) setOn(true);
+        else if (e && e.boundingClientRect.top > 0) setOn(false);
+      },
+      { rootMargin: margin },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [margin]);
+  return { ref, on };
 }
 
 /** Trả về chỉ số bước đang nằm giữa màn hình. */
@@ -98,7 +123,7 @@ export function StickySteps<T>({
       <div className={`lg:sticky lg:top-36 lg:self-start ${asideClassName}`}>{aside(active)}</div>
       <div>
         {items.map((it, i) => (
-          <div key={i} {...bind(i)} className="scroll-mt-40">
+          <div key={i} {...bind(i)} data-active={i === active ? "" : undefined} className="scroll-mt-40">
             {renderStep(it, i, i === active)}
           </div>
         ))}

@@ -1,4 +1,31 @@
 import { Link } from "@tanstack/react-router";
+import { SplitText } from "@/components/site/SplitText";
+
+/**
+ * Tiêu đề section kiểu trang chủ: chữ hiện dần từng ký tự, nửa sau tô màu gradient nhấn.
+ * Phần nhấn = nửa cuối các từ (ví dụ "Bài toán | vận hành"); tiêu đề 1 từ thì không nhấn.
+ */
+export function SectionTitle({ text, className = "" }: { text: string; className?: string }) {
+  const words = text.trim().split(/[\s\u00a0]+/);
+  const n = Math.floor(words.length / 2);
+  // Cắt theo vị trí ký tự để giữ nguyên loại khoảng trắng (thường / không ngắt) của chuỗi gốc
+  let cut = text.length;
+  if (n > 0) {
+    const re = /[\s\u00a0]+/g;
+    const gaps: number[] = [];
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(text.trim()))) gaps.push(m.index + m[0].length);
+    cut = gaps[gaps.length - n] ?? text.length;
+  }
+  const head = text.trim().slice(0, cut);
+  const tail = text.trim().slice(cut);
+  return (
+    <h2 className={`h-section ${className}`}>
+      <SplitText text={head} staggerMs={16} />
+      {tail && <SplitText text={tail} staggerMs={16} baseDelayMs={120} charClassName="gradient-ramp-light" />}
+    </h2>
+  );
+}
 
 /**
  * Khối đầu trang con đã được bỏ theo yêu cầu (không mang thêm thông tin).
@@ -32,7 +59,7 @@ export function SectionHead({ eyebrow, title, aside, center }: { eyebrow?: strin
     return (
       <div className="mb-12 text-center">
         {eyebrow && <p className="eyebrow mb-3.5">{eyebrow}</p>}
-        <h2 className="h-section">{title}</h2>
+        <SectionTitle text={title} />
         {aside && <p className="mt-4 text-[15px] text-muted-foreground">{aside}</p>}
       </div>
     );
@@ -41,7 +68,7 @@ export function SectionHead({ eyebrow, title, aside, center }: { eyebrow?: strin
     <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
       <div className="md:max-w-[760px]">
         {eyebrow && <p className="eyebrow mb-3.5">{eyebrow}</p>}
-        <h2 className="h-section">{title}</h2>
+        <SectionTitle text={title} />
       </div>
       {aside && <p className="text-[15px] leading-[1.65] text-muted-foreground md:max-w-[440px]">{aside}</p>}
     </div>

@@ -1,4 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { Reveal } from "@/components/site/Scrolly";
+import { SectionTitle } from "@/components/site/Blocks";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { POSTS, getPost, localizePost } from "@/data/posts";
 import { PostCard } from "@/components/site/PostCard";
@@ -54,7 +56,9 @@ function Article() {
           <h1 className="text-[34px] font-medium leading-[1.14] tracking-[-0.03em] text-balance md:text-[44px]">
             {p.title}
           </h1>
-          <img src={p.cover} alt={p.title} className="aspect-[16/10] w-full object-cover" />
+          <Reveal variant="curtain">
+            <img src={p.cover} alt={p.title} className="aspect-[16/10] w-full object-cover" />
+          </Reveal>
           <p className="text-[19px] font-medium leading-[1.5]">{p.intro}</p>
           {p.body.map((text) => (
             <p key={text} className="text-[16px] leading-[1.7]">
@@ -70,13 +74,14 @@ function Article() {
           )}
           <div className={`grid gap-6 ${p.images.length === 2 ? "grid-cols-2" : "grid-cols-2 md:grid-cols-3"}`}>
             {p.images.map((src, i) => (
-              <img
-                key={src}
-                src={src}
-                alt={`${p.title} – ${t.activities.photoLabel} ${i + 2}`}
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover"
-              />
+              <Reveal key={src} variant="curtain" delay={i * 120}>
+                <img
+                  src={src}
+                  alt={`${p.title} – ${t.activities.photoLabel} ${i + 2}`}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              </Reveal>
             ))}
           </div>
           <p className="text-[16px] leading-[1.7]">{p.outro}</p>
@@ -97,7 +102,7 @@ function Article() {
       </article>
       <section className="border-t border-border bg-background py-24">
         <div className="container-bk">
-          <h2 className="h-section mb-10">{t.activities.relatedTitle}</h2>
+          <SectionTitle text={t.activities.relatedTitle} className="mb-10" />
           <div className="grid gap-6 md:grid-cols-3">
             {related.map((r) => (
               <PostCard key={r.slug} p={r} />

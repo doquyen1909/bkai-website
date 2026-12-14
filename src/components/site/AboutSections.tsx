@@ -7,7 +7,8 @@ import { SplitText } from "@/components/site/SplitText";
 import { useI18n } from "@/lib/i18n";
 import team from "@/assets/team.jpg";
 import training from "@/assets/training.jpg";
-import fdi from "@/assets/fdi-cover.jpg";
+import fdi from "@/assets/milestone-2026-nawa.jpg";
+import restructure from "@/assets/milestone-2025-restructure.jpg";
 import nawa from "@/assets/clients/client-nawa.png";
 import daeha from "@/assets/clients/client-daeha-cable.png";
 import nhatthong from "@/assets/clients/client-nhat-thong.png";
@@ -16,6 +17,15 @@ import ttb from "@/assets/clients/client-thien-thanh-binh.png";
 import vsm from "@/assets/clients/client-vsm.png";
 import nguyenphuc from "@/assets/clients/client-nguyen-phuc.png";
 import ontops from "@/assets/clients/client-ontops.png";
+import khatra from "@/assets/clients/client-khatra.svg";
+import danggia from "@/assets/clients/client-dang-gia.svg";
+import sunleaf from "@/assets/clients/client-sun-leaf.png";
+import camlam from "@/assets/clients/client-camlamonline.png";
+import huyenvy from "@/assets/clients/client-huyen-vy.png";
+import f20 from "@/assets/clients/client-f20.png";
+import anpur from "@/assets/clients/client-anpur.png";
+import vatec from "@/assets/clients/client-vatec.png";
+import techhomes from "@/assets/clients/client-techhomes.png";
 
 const CLIENTS = [
   { src: nawa, alt: "NAWA Precision" },
@@ -26,10 +36,24 @@ const CLIENTS = [
   { src: vsm, alt: "VSM Việt Sơn Mechanical" },
   { src: nguyenphuc, alt: "Nguyên Phúc" },
   { src: ontops, alt: "ONTOPS" },
+  { src: khatra, alt: "Khatra" },
+  { src: danggia, alt: "Đăng Gia" },
+  { src: sunleaf, alt: "Logo đối tác" },
+  { src: camlam, alt: "Camlamonline" },
+  { src: huyenvy, alt: "Huyền Vy Hydroponic" },
+  { src: f20, alt: "F20" },
+  { src: anpur, alt: "ANPUR Premium" },
+  { src: vatec, alt: "VATEC Renewable Energy" },
+  { src: techhomes, alt: "Techhomes Home Solutions" },
 ];
 
 const STANDARD_ICONS = [ShieldCheck, Lock, Gauge];
 const TEAM_ICONS = [Briefcase, Cpu];
+/** Ảnh minh họa theo thứ tự mốc trong Hành trình (0 = 2019, 1 = 2025, 2 = 2026) */
+const MILESTONE_IMAGES: Record<number, { src: string; aspect: string }> = {
+  1: { src: restructure, aspect: "aspect-[16/9]" },
+  2: { src: fdi, aspect: "aspect-[16/10]" },
+};
 
 /** Tiến độ cuộn 0→1 của một phần tử qua khung nhìn (rAF, passive, tự gỡ khi unmount). */
 function useScrollProgress<T extends HTMLElement>(start = 0.85, end = 0.35) {
@@ -89,10 +113,10 @@ function ValueRow({ label, className = "", children }: { label: string; classNam
     <div
       ref={ref}
       data-on={on ? "" : undefined}
-      className={`value-row relative grid gap-3 border-t border-border md:grid-cols-[160px_1fr] md:gap-10 ${className}`}
+      className={`value-row relative grid gap-3 border-t border-border md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:items-baseline md:gap-10 ${className}`}
     >
       <span aria-hidden className="value-row-line absolute left-0 right-0 top-[-1px] h-px origin-left bg-primary" />
-      <dt className="value-row-label text-[15px] font-semibold text-primary">{label}</dt>
+      <dt className="value-row-label text-[22px] font-semibold leading-[1.3] tracking-[-0.015em] text-primary md:text-[26px]">{label}</dt>
       <dd className="overflow-hidden pb-1">
         <div className="value-row-text">{children}</div>
       </dd>
@@ -130,7 +154,9 @@ export function AboutSections() {
           <Reveal className="lg:min-h-[340px] lg:flex lg:flex-col lg:justify-center">
             <p className="eyebrow mb-4">{t.about.eyebrow}</p>
             <h2 className="h-section">
-              <SplitText text={t.about.title1} staggerMs={16} />{" "}
+              <span className="block whitespace-nowrap">
+                <SplitText text={t.about.title1} staggerMs={16} />
+              </span>
               <SplitText
                 text={t.about.title2}
                 staggerMs={16}
@@ -197,9 +223,14 @@ export function AboutSections() {
                     </p>
                     <h3 className="mt-4 text-[24px] font-semibold leading-[1.25] tracking-[-0.015em]">{m.title}</h3>
                     <p className="mt-3 max-w-[600px] text-[17px] leading-[1.7] text-muted-foreground">{m.desc}</p>
-                    {i === 2 && (
+                    {MILESTONE_IMAGES[i] && (
                       <Reveal variant="zoom" className="mt-8 overflow-hidden rounded-2xl">
-                        <img src={fdi} alt={m.title} className="aspect-[16/10] w-full object-cover" />
+                        <img
+                          src={MILESTONE_IMAGES[i].src}
+                          alt={m.title}
+                          loading="lazy"
+                          className={`${MILESTONE_IMAGES[i].aspect} w-full object-cover`}
+                        />
                       </Reveal>
                     )}
                   </div>
@@ -211,8 +242,8 @@ export function AboutSections() {
       </Section>
 
       <Section id="gia-tri">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
-          <Reveal className="lg:sticky lg:top-40 lg:self-start">
+        <div>
+          <Reveal className="mb-10 md:mb-14">
             <p className="eyebrow mb-4">{t.about.valuesEyebrow}</p>
             <h2 className="h-section">
               <SplitText text={t.about.valuesTitle1} staggerMs={16} />
@@ -229,14 +260,14 @@ export function AboutSections() {
               { label: t.about.visionLabel, desc: t.about.visionDesc },
               { label: t.about.missionLabel, desc: t.about.missionDesc },
             ].map((x, i) => (
-              <ValueRow key={i} label={x.label} className="py-8 md:min-h-[140px]">
-                <span className="text-balance text-[22px] font-medium leading-[1.45] tracking-[-0.01em] md:text-[26px]">
+              <ValueRow key={i} label={x.label} className="py-8 md:py-10">
+                <span className="block max-w-[640px] text-pretty text-[17px] leading-[1.7] text-muted-foreground md:text-[18px]">
                   {x.desc}
                 </span>
               </ValueRow>
             ))}
-            <ValueRow label={t.about.coreLabel} className="py-10 md:min-h-[136px]">
-              <span className="block text-[32px] font-semibold leading-[1.15] tracking-[-0.03em] text-navy md:text-[36px] lg:whitespace-nowrap xl:text-[42px]">
+            <ValueRow label={t.about.coreLabel} className="py-8 md:py-10">
+              <span className="block text-[17px] font-semibold leading-[1.7] text-navy md:text-[18px]">
                 <SplitText text={t.about.core1} staggerMs={18} />
                 <span className="whitespace-nowrap">
                   <SplitText
@@ -257,7 +288,6 @@ export function AboutSections() {
           <SectionHead
             eyebrow={t.about.standardsEyebrow}
             title={t.about.standardsTitle}
-            aside={t.about.standardsAside}
           />
           <div className="grid gap-y-10 md:grid-cols-3 md:gap-x-12 lg:gap-x-20">
             {t.about.standards.map((item, i) => {
@@ -346,7 +376,7 @@ export function AboutSections() {
                 key={`${c.alt}-${i}`}
                 className="flex h-24 w-40 shrink-0 items-center justify-center md:w-48"
               >
-                <img src={c.src} alt={c.alt} loading="lazy" className="max-h-14 max-w-[150px] object-contain" />
+                <img src={c.src} alt={c.alt} loading="lazy" className="max-h-14 max-w-[150px] object-contain mix-blend-multiply" />
               </div>
             ))}
           </div>
@@ -356,7 +386,7 @@ export function AboutSections() {
                 key={c.alt}
                 className="flex h-24 items-center justify-center"
               >
-                <img src={c.src} alt={c.alt} loading="lazy" className="max-h-16 max-w-[160px] object-contain" />
+                <img src={c.src} alt={c.alt} loading="lazy" className="max-h-16 max-w-[160px] object-contain mix-blend-multiply" />
               </div>
             ))}
           </div>

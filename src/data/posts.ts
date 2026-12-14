@@ -18,6 +18,7 @@ import hdt2 from "@/assets/posts/hdt-2.jpg";
 import hdt3 from "@/assets/posts/hdt-3.jpg";
 import hdt4 from "@/assets/posts/hdt-4.jpg";
 import type { Locale } from "@/lib/translations";
+import { keepViPhrasesDeep } from "@/lib/vi-wrap";
 
 type PostCopy = {
   title: string;
@@ -241,7 +242,7 @@ export const POSTS: Post[] = [
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);
 
 export function localizePost(post: Post, lang: Locale): LocalizedPost {
-  const copy = lang === "en" ? post.en : post;
+  const copy = lang === "en" ? post.en : keepViPhrasesDeep(post);
   return {
     slug: post.slug,
     date: post.date,

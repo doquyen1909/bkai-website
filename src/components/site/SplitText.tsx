@@ -12,8 +12,9 @@ function splitWordsAndChars(text: string): { word: string; chars: string[] }[] {
       ? new Intl.Segmenter("vi", { granularity: "grapheme" })
       : null;
 
-  return text.split(/(\s+)/).map((part) => {
-    if (/^\s+$/.test(part)) return { word: part, chars: [] };
+  // Chỉ tách ở khoảng trắng thường; khoảng trắng không ngắt (U+00A0) giữ cụm từ thành một khối
+  return text.split(/([^\S\u00a0]+)/).map((part) => {
+    if (/^[^\S\u00a0]+$/.test(part)) return { word: part, chars: [] };
     const chars = segmenter
       ? Array.from(segmenter.segment(part), (s) => s.segment)
       : Array.from(part);

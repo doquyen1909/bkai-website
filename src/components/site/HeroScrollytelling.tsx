@@ -87,46 +87,114 @@ export function HeroScrollytelling() {
     };
   }, [reduced]);
 
-  // Theo dõi tiến độ cuộn 0 -> 1 trong track (rAF, passive, tạm dừng khi Hero rời màn hình)
+  // Cảnh 01 đứng yên. Khi người xem cuộn xuống (> 40px trong Hero), Hero chuyển sang AI-Vision
+  // rồi tự chạy 02 -> 03 -> 04 -> 05 theo thời gian, giữ Cảnh 05 rồi mờ về Cảnh 02 và lặp lại.
+  // Cuộn ngược lên đầu trang thì về lại Cảnh 01.
+  // Tạm dừng khi Hero rời màn hình, khi tab ẩn, hoặc khi người xem bấm nút tạm dừng.
+  const runningRef = useRef(true);
+  const [fade, setFade] = useState(0);
   useEffect(() => {
     const track = trackRef.current;
     if (!track || reduced) return;
 
-    let raf = 0;
-    let active = true;
-    let lastProgress = -1;
-
-    const update = () => {
-      raf = 0;
-      const rect = track.getBoundingClientRect();
-      const scrollable = Math.max(1, rect.height - window.innerHeight);
-      const raw = clamp01(-rect.top / scrollable);
-      if (Math.abs(raw - lastProgress) < 0.0005) return;
-      lastProgress = raw;
-      setProgress(raw);
+    const START = 0.04;
+    // Đoạn mở đầu (chạy một lần khi vừa cuộn): Cảnh 01 -> AI-Vision
+    const intro: [number, number, number] = [START, 0.29, 1100];
+    // Vòng lặp: [từ, tới, thời lượng ms] — đoạn "giữ" có từ === tới
+    const loop: [number, number, number][] = [
+      [0.29, 0.29, 1900], // AI-Vision
+      [0.29, 0.49, 1100],
+      [0.49, 0.49, 1900], // Thiết bị & IoT
+      [0.49, 0.69, 1100],
+      [0.69, 0.69, 1900], // AI-System
+      [0.69, 0.97, 2000], // vào Cảnh 05 + thắp sáng 3 bước
+      [0.97, 0.97, 3600], // Cảnh 05
+    ];
+    const loopTotal = loop.reduce((n, seg) => n + seg[2], 0);
+    const FADE_MS = 400;
+    const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const lerpSeg = ([from, to, dur]: [number, number, number], t: number) =>
+      from + (to - from) * ease(dur ? Math.min(1, t / dur) : 1);
+    const atLoop = (ms: number) => {
+      let t = ms;
+      for (const seg of loop) {
+        if (t <= seg[2]) return lerpSeg(seg, t);
+        t -= seg[2];
+      }
+      return loop[loop.length - 1]![1];
     };
 
-    const onScroll = () => {
-      if (active && !raf) raf = requestAnimationFrame(update);
+    let visible = true;
+    let started = false;
+    // Chỉ bắt đầu khi người xem tự cuộn (lăn chuột / vuốt / phím), không tính trình duyệt tự khôi phục vị trí cuộn.
+    let userScrolled = false;
+    const markUser = () => {
+      userScrolled = true;
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (["ArrowDown", "PageDown", "End", " ", "Spacebar"].includes(e.key)) userScrolled = true;
+    };
+    window.addEventListener("wheel", markUser, { passive: true });
+    window.addEventListener("touchmove", markUser, { passive: true });
+    window.addEventListener("keydown", onKey);
+    let introT = 0;
+    let elapsed = 0;
+    let last = 0;
+    let raf = 0;
+
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      const dt = last ? Math.min(600, now - last) : 0;
+      last = now;
+
+      const scrolledIn = userScrolled && window.scrollY > 40;
+      if (!scrolledIn) {
+        if (window.scrollY <= 40) userScrolled = false;
+        if (started) {
+          started = false;
+          introT = 0;
+          elapsed = 0;
+          setFade(0);
+          setProgress(START);
+        }
+        return;
+      }
+      if (!started) started = true;
+      if (!visible || document.hidden || !runningRef.current) return;
+
+      if (introT < intro[2]) {
+        introT += dt;
+        setProgress(lerpSeg(intro, introT));
+        return;
+      }
+      elapsed += dt;
+      if (elapsed >= loopTotal + FADE_MS * 2) elapsed = 0;
+      if (elapsed > loopTotal) {
+        // mờ ra ở cuối Cảnh 05, đổi về AI-Vision rồi hiện lại
+        const k = (elapsed - loopTotal) / FADE_MS;
+        setFade(k < 1 ? k : 2 - k);
+        setProgress(k < 1 ? atLoop(loopTotal) : loop[0]![0]);
+      } else {
+        setFade(0);
+        setProgress(atLoop(elapsed));
+      }
     };
 
     const io = new IntersectionObserver(
       ([entry]) => {
-        active = Boolean(entry?.isIntersecting);
-        if (active && !raf) raf = requestAnimationFrame(update);
+        visible = Boolean(entry?.isIntersecting);
       },
-      { rootMargin: "200px 0px 200px 0px" },
+      { threshold: 0.15 },
     );
     io.observe(track);
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    setProgress(START);
+    raf = requestAnimationFrame(tick);
     return () => {
       io.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
+      cancelAnimationFrame(raf);
+      window.removeEventListener("wheel", markUser);
+      window.removeEventListener("touchmove", markUser);
+      window.removeEventListener("keydown", onKey);
     };
   }, [reduced]);
 
@@ -135,23 +203,15 @@ export function HeroScrollytelling() {
     if (!v) return;
     if (v.paused) {
       userPaused.current = false;
+      runningRef.current = true;
       v.play().catch(() => {});
       setPaused(false);
     } else {
       userPaused.current = true;
+      runningRef.current = false;
       v.pause();
       setPaused(true);
     }
-  };
-
-  const jumpToAct = (actIndex: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const top = track.offsetTop;
-    const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-    const targets = [0, 0.29, 0.49, 0.69, 0.96];
-    const targetY = top + scrollable * (targets[actIndex] ?? 0);
-    window.scrollTo({ top: targetY, behavior: reduced ? "auto" : "smooth" });
   };
 
   const scrollToNextSection = () => {
@@ -197,7 +257,8 @@ export function HeroScrollytelling() {
     const pOut = reduced ? 0 : range(progress, w.outA, w.outB);
     const localP = reduced ? 0 : range(progress, w.inA, w.outA);
     return {
-      state: (act === stepAct ? "enter" : act > stepAct ? "exit" : "hidden") as "enter" | "exit" | "hidden",
+      state: (act === stepAct ? "enter" : act > stepAct ? "exit" : "hidden") as
+        "enter" | "exit" | "hidden",
       opacity: pIn * (1 - pOut),
       scale: 0.72 + pIn * 0.28 + pOut * 0.42,
       y: (1 - pIn) * 28 - pOut * 16,
@@ -238,7 +299,11 @@ export function HeroScrollytelling() {
     <section
       id="tong-quan"
       ref={trackRef}
-      className={reduced ? "relative bg-navy-deep text-on-navy" : "relative h-[480svh] bg-navy-deep text-on-navy"}
+      className={
+        reduced
+          ? "relative bg-navy-deep text-on-navy"
+          : "relative h-[220svh] bg-navy-deep text-on-navy"
+      }
     >
       <div
         className={
@@ -475,11 +540,17 @@ export function HeroScrollytelling() {
 
             {/* Trục quỹ đạo dọc tối giản cho màn hình nhỏ (< lg); desktop đã hiển thị quỹ đạo 360° quanh Quả cầu 3D */}
             <div className="relative mt-7 flex w-full max-w-[340px] flex-col gap-4 pl-7 text-left lg:hidden">
-              <span aria-hidden="true" className="absolute bottom-2 left-[7px] top-2 w-px bg-white/15" />
+              <span
+                aria-hidden="true"
+                className="absolute bottom-2 left-[7px] top-2 w-px bg-white/15"
+              />
               <span
                 aria-hidden="true"
                 className="absolute left-[7px] top-2 w-px origin-top bg-[linear-gradient(180deg,#38bdf8,#818cf8)] shadow-[0_0_10px_rgba(56,189,248,0.8)]"
-                style={{ height: "calc(100% - 16px)", transform: `scaleY(${actLastStepProgress.toFixed(3)})` }}
+                style={{
+                  height: "calc(100% - 16px)",
+                  transform: `scaleY(${actLastStepProgress.toFixed(3)})`,
+                }}
               />
               {t.hero.act2Steps.map((step, idx) => {
                 const lit = actLastStepProgress >= idx * 0.34;
@@ -499,7 +570,9 @@ export function HeroScrollytelling() {
                     <p className="font-mono text-[10px] font-semibold tracking-[0.2em] text-[#7dd3fc]">
                       STEP {step.code}
                     </p>
-                    <p className="text-[16px] font-semibold tracking-[0.03em] text-white">{step.title}</p>
+                    <p className="text-[16px] font-semibold tracking-[0.03em] text-white">
+                      {step.title}
+                    </p>
                     <p className="text-[13px] text-on-navy-soft">{step.desc}</p>
                   </div>
                 );
@@ -524,6 +597,15 @@ export function HeroScrollytelling() {
           </div>
         )}
 
+        {/* Lớp mờ khi vòng tự chạy quay về Cảnh 01 */}
+        {fade > 0.001 && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[15] bg-navy-deep"
+            style={{ opacity: fade }}
+          />
+        )}
+
         {/* Thanh chân Hero: chuyển dần xuống section tiếp theo */}
         <div
           aria-hidden="true"
@@ -531,14 +613,15 @@ export function HeroScrollytelling() {
         />
 
         {/* Nút cuộn xuống với mũi tên nhún nhảy */}
-        {!reduced && act < 4 && (
+        {!reduced && (
           <button
             type="button"
-            onClick={() => jumpToAct(act + 1)}
-            aria-label={t.common.scrollNextAct}
+            onClick={scrollToNextSection}
             className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1 text-on-navy-soft/80 transition-colors hover:text-white"
           >
-            <span className="text-[10px] font-medium uppercase tracking-[0.2em]">{t.common.scrollDown}</span>
+            <span className="text-[11px] font-medium uppercase tracking-[0.2em]">
+              {t.common.exploreMore}
+            </span>
             <span className="flex flex-col items-center -space-y-2">
               <svg
                 viewBox="0 0 16 10"

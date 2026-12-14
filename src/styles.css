@@ -77,8 +77,10 @@
     text-rendering: optimizeLegibility;
   }
   /* Tránh chữ mồ côi ở dòng cuối mà không cần chèn NBSP */
-  h1, h2, h3 { text-wrap: balance; }
-  p, li, dd, figcaption { text-wrap: pretty; }
+  /* Văn bản ngắn (tiêu đề, nhãn, nút, mục danh sách, câu hỏi): cân độ dài các dòng */
+  h1, h2, h3, h4, h5, h6, dt, li, button, label, figcaption, blockquote, summary { text-wrap: balance; }
+  /* Đoạn văn dài: tối ưu dòng cuối, tránh dòng cuối chỉ còn 1–2 chữ */
+  p, dd { text-wrap: pretty; }
 }
 
 /* Hiệu ứng cuộn: chỉ chạy khi người dùng không bật "giảm chuyển động" */
@@ -90,6 +92,22 @@
   [data-reveal="clip"][data-shown] { clip-path: inset(0 0 0 0); }
   [data-reveal="zoom"] img { transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
   [data-reveal="zoom"]:not([data-shown]) img { transform: scale(1.08); }
+
+  /* curtain: tấm màu thương hiệu trượt đi để lộ ảnh, ảnh thu nhẹ về (kiểu reveal ảnh của các site doanh nghiệp công nghệ) */
+  [data-reveal="curtain"] { position: relative; overflow: hidden; }
+  [data-reveal="curtain"]::after {
+    content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: var(--primary); transform-origin: right center;
+    transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+    transition-delay: inherit;
+  }
+  [data-reveal="curtain"][data-shown]::after { transform: scaleX(0); }
+  [data-reveal="curtain"] img { transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: inherit; }
+  [data-reveal="curtain"]:not([data-shown]) img { transform: scale(1.15); }
+
+  /* rise: khối chữ trượt lên quãng dài hơn, chậm hơn một nhịp so với "up" */
+  [data-reveal="rise"] { transition-duration: 1s, 1s; }
+  [data-reveal="rise"]:not([data-shown]) { opacity: 0; transform: translateY(40px); }
 }
 
 @utility eyebrow {
@@ -111,6 +129,23 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+@utility h-sub {
+  font-size: clamp(24px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@utility h-item {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+@utility text-body {
+  font-size: 16px;
+  line-height: 1.7;
 }
 @utility lead {
   font-size: clamp(17px, 1.35vw, 19px);
@@ -216,7 +251,7 @@ section[id] { scroll-margin-top: 8rem; }
     animation: bkai-chevron 1.35s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
   }
   .bkai-marquee-track {
-    animation: bkai-marquee 32s linear infinite;
+    animation: bkai-marquee 68s linear infinite;
   }
   .bkai-marquee-wrap:hover .bkai-marquee-track {
     animation-play-state: paused;
@@ -252,4 +287,113 @@ section[id] { scroll-margin-top: 8rem; }
   .value-row[data-on] .value-row-line { transform: scaleX(1); }
   .value-row[data-on] .value-row-label { opacity: 1; }
   .value-row[data-on] .value-row-text { transform: none; }
+}
+
+/* Bài toán vận hành (trang Giải pháp) */
+.prob-row { isolation: isolate; transition: opacity 0.5s ease; }
+.prob-num { color: var(--muted-foreground); transition: color 0.5s ease; }
+.prob-row[data-active] .prob-num { color: var(--primary); }
+.prob-bg { transform: scaleX(0); transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
+.prob-row[data-active] .prob-bg { transform: scaleX(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .prob-line { transform: scaleX(0); transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+  .prob-num, .prob-title { transform: translate3d(0, 110%, 0); transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s, color 0.5s ease; }
+  .prob-title { transition-delay: 0.3s, 0s; }
+  .prob-icon { transform: scale(0.6); opacity: 0; transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) 0.35s, opacity 0.4s ease 0.35s; }
+  .prob-text { opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity 0.7s ease 0.5s, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s; }
+  .prob-row[data-on] .prob-line { transform: scaleX(1); }
+  .prob-row[data-on] .prob-num, .prob-row[data-on] .prob-title { transform: none; }
+  .prob-row[data-on] .prob-icon { transform: none; opacity: 1; }
+  .prob-row[data-on] .prob-text { opacity: 1; transform: none; }
+  @media (min-width: 1024px) {
+    .prob-row[data-on]:not([data-active]) { opacity: 0.45; }
+  }
+}
+
+/* Scrollytelling ghim khung – Bài toán vận hành */
+.story-roll { transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1); will-change: transform; }
+.story-panel { pointer-events: none; }
+.story-panel[data-state="on"] { pointer-events: auto; }
+.story-icon { transition: transform 0.7s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.5s ease; }
+.story-title { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s ease; }
+.story-text { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s ease; }
+.story-panel[data-state="on"] .story-icon { transition-delay: 0.1s; }
+.story-panel[data-state="on"] .story-title { transition-delay: 0.15s; }
+.story-panel[data-state="on"] .story-text { transition-delay: 0.3s; }
+.story-panel[data-state="next"] .story-icon { transform: scale(0.5); opacity: 0; }
+.story-panel[data-state="next"] .story-title { transform: translate3d(0, 130%, 0); opacity: 0; }
+.story-panel[data-state="next"] .story-text { transform: translate3d(0, 32px, 0); opacity: 0; }
+.story-panel[data-state="past"] .story-icon { transform: scale(0.8); opacity: 0; }
+.story-panel[data-state="past"] .story-title { transform: translate3d(0, -130%, 0); opacity: 0; }
+.story-panel[data-state="past"] .story-text { transform: translate3d(0, -32px, 0); opacity: 0; }
+
+/* Giải pháp và dịch vụ: ảnh ghim đổi theo chương */
+.chap-img { opacity: 0; }
+.chap-img[data-active] { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .chap-img { transform: scale(1.06); transition: opacity 0.7s ease, transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .chap-img[data-active] { transform: none; }
+  @media (min-width: 1024px) {
+    .chap { transition: opacity 0.5s ease; }
+    .chap:not([data-active]) { opacity: 0.35; }
+  }
+}
+
+/* Lộ trình triển khai: số bước cuộn + bước đang đọc nổi lên */
+@media (prefers-reduced-motion: no-preference) {
+  .road-roll { transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1); }
+  .road-bar { transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1); }
+  @media (min-width: 1024px) {
+    .road-step { transition: opacity 0.5s ease; }
+    [data-step]:not([data-active]) .road-step { opacity: 0.3; }
+  }
+}
+
+/* Trang Công nghệ: đường kẻ của từng dòng tự vẽ khi hiện ra */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] .tech-line { transform: scaleX(0); transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1) 0.1s; }
+  [data-shown] .tech-line { transform: scaleX(1); }
+}
+
+/* BKAI-IoT: đường kẻ tự vẽ rồi một chấm chạy dọc như luồng dữ liệu */
+@media (prefers-reduced-motion: no-preference) {
+  .iot-flow .iot-flow-line { transform: scaleX(0); transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.2s; }
+  .iot-flow[data-shown] .iot-flow-line { transform: scaleX(1); }
+  .iot-flow .iot-flow-dot { opacity: 0; }
+  .iot-flow[data-shown] .iot-flow-dot { animation: iot-dot 3.2s cubic-bezier(0.45, 0, 0.25, 1) 1.4s infinite; }
+}
+@keyframes iot-dot {
+  0% { opacity: 0; left: 0; }
+  10% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; left: 100%; }
+}
+
+/* BKAI-IoT: ảnh tràn hết bề ngang, khi vào màn hình thì thu từ 1.12 về 1 và khung mở từ giữa ra */
+@media (prefers-reduced-motion: no-preference) {
+  .iot-stage { clip-path: inset(0 6% 0 6%); transition: clip-path 1.4s cubic-bezier(0.65, 0, 0.35, 1) !important; opacity: 1 !important; }
+  .iot-stage[data-shown] { clip-path: inset(0 0 0 0); }
+  .iot-stage .iot-stage-img { transform: scale(1.12); transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .iot-stage[data-shown] .iot-stage-img { transform: none; }
+}
+
+/* Tab thiết bị: chữ trồi nhẹ khi đổi tab */
+@media (prefers-reduced-motion: no-preference) {
+  .dev-fade { animation: dev-fade 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+@keyframes dev-fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* Triển khai dự án: dòng đang ở giữa màn hình nổi lên, có vạch xanh chạy trên đầu; ảnh thu chậm khi hiện */
+.deploy-bar { transform: scaleX(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .deploy-bar { transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+  .deploy-row[data-active] .deploy-bar { transform: scaleX(1); }
+  .deploy-num { display: inline-block; transition: transform 0.5s ease; }
+  .deploy-row[data-active] .deploy-num { transform: translateX(4px); }
+  @media (min-width: 1024px) {
+    .deploy-row { transition: opacity 0.5s ease; }
+    .deploy-rows .deploy-row:not([data-active]) { opacity: 0.45; }
+  }
+  [data-reveal] .deploy-img { transform: scale(1.1); transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  [data-shown] .deploy-img { transform: none; }
 }

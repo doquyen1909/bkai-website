@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Reveal } from "@/components/site/Scrolly";
 import { ArrowRight } from "lucide-react";
 import type { LocalizedPost } from "@/data/posts";
 import { useI18n } from "@/lib/i18n";
@@ -19,14 +20,14 @@ export function ReadMore({ dark }: { dark?: boolean }) {
 export function PostCard({ p }: { p: LocalizedPost }) {
   return (
     <Link to="/hoat-dong/$slug" params={{ slug: p.slug }} className="group block">
-      <div className="overflow-hidden">
+      <Reveal variant="curtain">
         <img
           src={p.cover}
           alt={p.title}
           loading="lazy"
-          className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="aspect-[16/10] w-full object-cover group-hover:scale-105"
         />
-      </div>
+      </Reveal>
       <p className="mt-5 text-[13px] text-muted-foreground">{p.date}</p>
       <h3 className="mt-2 text-[19px] font-medium leading-[1.32] text-balance transition-colors group-hover:text-primary">
         {p.title}
