@@ -26,6 +26,7 @@ import f20 from "@/assets/clients/client-f20.png";
 import anpur from "@/assets/clients/client-anpur.png";
 import vatec from "@/assets/clients/client-vatec.png";
 import techhomes from "@/assets/clients/client-techhomes.png";
+import changchang from "@/assets/clients/client-changchang-farm.jpg";
 
 const CLIENTS = [
   { src: nawa, alt: "NAWA Precision" },
@@ -45,6 +46,7 @@ const CLIENTS = [
   { src: anpur, alt: "ANPUR Premium" },
   { src: vatec, alt: "VATEC Renewable Energy" },
   { src: techhomes, alt: "Techhomes Home Solutions" },
+  { src: changchang, alt: "Changchang Farm" },
 ];
 
 const STANDARD_ICONS = [ShieldCheck, Lock, Gauge];
