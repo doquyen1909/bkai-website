@@ -380,8 +380,18 @@ section[id] { scroll-margin-top: 8rem; }
 /* Tab thiết bị: chữ trồi nhẹ khi đổi tab */
 @media (prefers-reduced-motion: no-preference) {
   .dev-fade { animation: dev-fade 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .iot-panel-in { animation: iot-panel-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .iot-progress { animation: iot-progress 6s linear forwards; }
 }
 @keyframes dev-fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes iot-panel-in {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes iot-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 
 /* Triển khai dự án: dòng đang ở giữa màn hình nổi lên, có vạch xanh chạy trên đầu; ảnh thu chậm khi hiện */
 .deploy-bar { transform: scaleX(0); }
