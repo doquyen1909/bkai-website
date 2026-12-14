@@ -8,6 +8,8 @@ import iotBoard from "@/assets/iot-board.jpg";
 import platform from "@/assets/automation-platform.jpg";
 import devices from "@/assets/industrial-devices.jpg";
 import aiCore from "@/assets/ai-core.jpg";
+import iotBoxOpen from "@/assets/iot-box-open.jpg";
+import iotBoxDemo from "@/assets/iot-box-demo.jpg";
 import fieldTech from "@/assets/field-technician.jpg";
 
 export const Route = createFileRoute("/cong-nghe")({
@@ -29,8 +31,8 @@ export const Route = createFileRoute("/cong-nghe")({
 });
 
 const IOT_IMAGES = [
-  { img: devices, objectPosition: "50% 50%", objectFit: "cover" as const },
-  { img: fieldTech, objectPosition: "50% 24%", objectFit: "cover" as const },
+  { img: iotBoxOpen, objectPosition: "50% 22%", objectFit: "cover" as const },
+  { img: iotBoxDemo, objectPosition: "50% 45%", objectFit: "cover" as const },
   { img: aiCore, objectPosition: "50% 50%", objectFit: "contain" as const },
 ] as const;
 
