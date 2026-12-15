@@ -45,9 +45,9 @@ export const PAGE_META: Record<PageKey, Record<Locale, { title: string; descript
         "BKAI phát triển giải pháp công nghệ chuyên biệt trên nền tảng quy trình đã chuẩn hóa, giúp doanh nghiệp sản xuất tháo gỡ điểm nghẽn vận hành.",
     },
     en: {
-      title: "BKAI – Building a Smart Operational Foundation",
+      title: "BKAI – Building the Foundation for Smart Operations",
       description:
-        "BKAI develops specialized technology solutions built on standardized processes, helping manufacturers address operational bottlenecks.",
+        "BKAI develops tailored technology solutions built on standardized processes to help businesses integrate data, address operational bottlenecks and improve efficiency.",
     },
   },
   solutions: {
@@ -59,7 +59,7 @@ export const PAGE_META: Record<PageKey, Record<Locale, { title: string; descript
     en: {
       title: "Factory Solutions – BKAI",
       description:
-        "Four solution areas for manufacturers: process standardization, team training, data digitalization and AI integration.",
+        "Four solution areas for manufacturers: process standardization, workforce training, data digitalization and AI integration.",
     },
   },
   tech: {
@@ -80,7 +80,7 @@ export const PAGE_META: Record<PageKey, Record<Locale, { title: string; descript
       description: "Dự án, tư vấn, đào tạo và tin tức từ các hoạt động của BKAI cùng doanh nghiệp sản xuất.",
     },
     en: {
-      title: "Activities – BKAI Project Highlights",
+      title: "News & Activities – BKAI Project Highlights",
       description: TRANSLATIONS.en.activities.heroDesc,
     },
   },
@@ -91,9 +91,9 @@ export const PAGE_META: Record<PageKey, Record<Locale, { title: string; descript
         "Đội ngũ BKAI sẽ liên hệ tư vấn và thống nhất lịch khảo sát với Quý doanh nghiệp. Hotline (+84) 777 68 58 79.",
     },
     en: {
-      title: "Contact – Request an On-site Assessment | BKAI",
+      title: "Contact – Request an Assessment | BKAI",
       description:
-        "The BKAI team will contact you to discuss your needs and schedule an on-site assessment. Hotline +84 777 68 58 79.",
+        "Our team will contact you to discuss your requirements and arrange an on-site assessment. Hotline +84 777 68 58 79.",
     },
   },
 };

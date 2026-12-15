@@ -67,11 +67,11 @@ export const POSTS: Post[] = [
     images: [ch2, ch3, ch4],
     facebook: "https://www.facebook.com/share/p/19mBUXT2Qw/",
     en: {
-      title: "Partnering with Manufacturers: Standardize, Digitize, and Integrate AI",
+      title: "BKAI Launches an Operational Improvement Project in the Textile and Garment Industry",
       excerpt:
         "BKAI kicked off an operational improvement project for a Textile & Garment manufacturer, progressing from process standardization to digitization, automation, and AI.",
       intro:
-        "BKAI officially kicked off an operational improvement engagement for a Textile & Garment enterprise, launching an end-to-end journey: process analysis and standardization, digitization, automation, and AI integration.",
+        "BKAI officially kicked off an operational improvement engagement for a textile and garment company, launching an end-to-end journey: process analysis and standardization, digitization, automation, and AI integration.",
       body: [
         "At BKAI, transformation never starts by buying another tool—it starts with processes and data. Standardized workflows form the foundation, digital infrastructure makes data ready, automation frees up resources, and AI gradually becomes a long-term growth capability.",
         "A highlight of this project is BKAI's in-house digitization and IoT platform—engineered from hardware to software for real factory-floor problems—helping enterprises build data collection and governance capabilities at an accessible investment level.",
@@ -102,7 +102,7 @@ export const POSTS: Post[] = [
     images: [mt2, mt3, mt4],
     facebook: "https://www.facebook.com/share/p/1BtJczdcBG/",
     en: {
-      title: "A Week of Connection, Partnership, and Value Creation",
+      title: "BKAI Weekly Highlights: Partnerships, Consulting and Training",
       excerpt:
         "A dynamic week of partner exchanges alongside digitization and AI consulting and training programs for manufacturing and trading enterprises.",
       intro:
@@ -144,11 +144,11 @@ export const POSTS: Post[] = [
     images: [fdi2, fdi3, fdi4],
     facebook: "https://www.facebook.com/share/p/1XkCdzqgPk/",
     en: {
-      title: "First Milestone with a Japanese FDI Precision Manufacturer",
+      title: "AI Transformation Project with a Japanese Manufacturer",
       excerpt:
-        "Deploying the first module of BKAI's AI-oriented digital transformation program for a Japanese precision mechanical machining enterprise.",
+        "Deploying the first module of BKAI's AI-oriented digital transformation program for a Japanese precision machining company.",
       intro:
-        "BKAI representatives alongside our specialist team (Dr. Nguyen Thi Minh Chau) launched the first module of our “AI-Oriented Digital Transformation” program for a Japanese precision mechanical machining manufacturer.",
+        "BKAI representatives alongside our specialist team (Dr. Nguyen Thi Minh Chau) launched the first module of our “AI-Oriented Digital Transformation” program for a Japanese precision machining manufacturer.",
       body: [
         "Rather than teaching isolated AI tools, BKAI focuses on embedding AI directly into day-to-day operational workflows:",
       ],
@@ -156,7 +156,7 @@ export const POSTS: Post[] = [
         "Build a role-by-role AI Capability Map across the factory.",
         "Japan has Kaizen for processes; BKAI brings Kaizen for AI—continuously refining how factory personnel collaborate with AI.",
         "Deliver dual value: standardized processes alongside measurable AI productivity.",
-        "Equip department Key Persons with tailored AI foundations, KPIs, and evaluation criteria.",
+        "Equip department key personnel with tailored AI foundations, KPIs, and evaluation criteria.",
         "Establish a practical AI adoption roadmap aligned with manufacturing realities.",
       ],
       outro:
@@ -184,7 +184,7 @@ export const POSTS: Post[] = [
     images: [vuca2, vuca3],
     facebook: "https://www.facebook.com/share/p/1bbaXsd5BY/",
     en: {
-      title: "Learning from Practice, Ready for the VUCA Era",
+      title: "BKAI Visits Vietnam Smart Factory Pavilion 2026",
       excerpt:
         "The BKAI team visited the Vietnam Smart Factory Pavilion 2026 (VSE) to track industry trends, connect with manufacturers, and sharpen adaptability in the VUCA era.",
       intro:
@@ -221,7 +221,7 @@ export const POSTS: Post[] = [
     images: [hdt2, hdt3, hdt4],
     facebook: "https://www.facebook.com/share/p/1CAhJV27S1/",
     en: {
-      title: "BKAI Weekly Field Highlights",
+      title: "BKAI Weekly Highlights: On-site Consulting and Digitalization",
       excerpt:
         "On-site audits, machine data digitization, and process standardization consulting across textile, printing & packaging, and smokeless charcoal manufacturers.",
       intro:
@@ -241,11 +241,20 @@ export const POSTS: Post[] = [
 
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);
 
+const EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** Ngày hiển thị: VI giữ dd/mm/yyyy, EN dùng kiểu Mỹ "July 15, 2026". */
+export function displayDate(date: string, lang: Locale): string {
+  if (lang !== "en") return date;
+  const [d = 0, m = 1, y = 0] = date.split("/").map(Number);
+  return `${EN_MONTHS[m - 1]} ${d}, ${y}`;
+}
+
 export function localizePost(post: Post, lang: Locale): LocalizedPost {
   const copy = lang === "en" ? post.en : keepViPhrasesDeep(post);
   return {
     slug: post.slug,
-    date: post.date,
+    date: displayDate(post.date, lang),
     cover: post.cover,
     images: post.images,
     facebook: post.facebook,
