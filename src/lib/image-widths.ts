@@ -1,0 +1,26 @@
+// Sinh tự động: độ rộng gốc của ảnh có bản -800w.webp (dùng cho srcset).
+export const IMAGE_WIDTHS: Record<string, number> = {
+  "/src/assets/ai-core.webp": 1600,
+  "/src/assets/automation-platform.webp": 1600,
+  "/src/assets/ecosystem.webp": 1600,
+  "/src/assets/fdi-cover.webp": 1600,
+  "/src/assets/hero-bkai.webp": 1280,
+  "/src/assets/hero-factory.webp": 1280,
+  "/src/assets/industrial-devices.webp": 1600,
+  "/src/assets/iot-box-open.webp": 1072,
+  "/src/assets/iot-devices.webp": 1600,
+  "/src/assets/milestone-2025-restructure.webp": 1376,
+  "/src/assets/milestone-2026-nawa.webp": 1600,
+  "/src/assets/posts/fdi-1.webp": 1600,
+  "/src/assets/posts/fdi-2.webp": 1600,
+  "/src/assets/posts/fdi-3.webp": 1600,
+  "/src/assets/posts/fdi-4.webp": 1600,
+  "/src/assets/posts/hdt-1.webp": 1280,
+  "/src/assets/posts/hdt-2.webp": 1600,
+  "/src/assets/posts/hdt-3.webp": 961,
+  "/src/assets/posts/mt-1.webp": 1600,
+  "/src/assets/posts/mt-2.webp": 1280,
+  "/src/assets/posts/mt-3.webp": 1200,
+  "/src/assets/posts/mt-4.webp": 901,
+  "/src/assets/training.webp": 1600
+};

@@ -1,7 +1,7 @@
 import { preload } from "react-dom";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import homeVideo from "@/assets/videos/home-video-lastest-final.mp4";
+import homeVideo from "@/assets/videos/home-video-lastest-final-noaudio.mp4";
 import {
   AiAgentsMeshStage,
   IotCircuitStage,

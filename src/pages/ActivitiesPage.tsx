@@ -1,3 +1,4 @@
+import { responsiveImg } from "@/lib/responsive-image";
 import { Link } from "@tanstack/react-router";
 import { Reveal } from "@/components/site/Scrolly";
 import { PageHero, Section, SectionHead, SectionTitle } from "@/components/site/Blocks";
@@ -33,7 +34,7 @@ export function ActivitiesPage() {
         >
           <div className="relative overflow-hidden md:w-[56%]">
             <img
-              src={featured.cover}
+              {...responsiveImg(featured.cover, "(min-width: 768px) 56vw, 100vw")}
               alt={featured.title}
               className="h-[300px] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] md:h-[420px]"
             />

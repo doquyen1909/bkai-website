@@ -1,3 +1,4 @@
+import { responsiveImg } from "@/lib/responsive-image";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ShieldCheck, Lock, Gauge, Briefcase, Cpu } from "lucide-react";
@@ -177,7 +178,7 @@ export function AboutSections() {
             </Link>
           </Reveal>
           <Reveal variant="clip" className="overflow-hidden rounded-2xl">
-            <img src={training} alt={t.about.trainingAlt} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
+            <img {...responsiveImg(training, "(min-width: 1024px) 50vw, 100vw")} alt={t.about.trainingAlt} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
           </Reveal>
         </div>
       </Section>
@@ -229,7 +230,7 @@ export function AboutSections() {
                     {MILESTONE_IMAGES[i] && (
                       <Reveal variant="zoom" className="mt-8 overflow-hidden rounded-2xl">
                         <img
-                          src={MILESTONE_IMAGES[i].src}
+                          {...responsiveImg(MILESTONE_IMAGES[i].src, "(min-width: 1024px) 60vw, 100vw")}
                           alt={m.title}
                           loading="lazy"
                           className={`${MILESTONE_IMAGES[i].aspect} w-full object-cover`}
@@ -314,7 +315,7 @@ export function AboutSections() {
       <Section id="doi-ngu" tone="tint">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-16">
           <Reveal variant="clip" className="relative overflow-hidden rounded-2xl lg:sticky lg:top-36">
-            <img src={team} alt={t.about.teamAlt} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
+            <img {...responsiveImg(team, "(min-width: 1024px) 40vw, 100vw")} alt={t.about.teamAlt} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
           </Reveal>
           <div className="lg:py-6">
             <Reveal>

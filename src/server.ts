@@ -3,6 +3,7 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { buildSitemap } from "./lib/sitemap";
+import { localizeNotFoundHtml } from "./lib/not-found";
 
 /** Chỉ host production được lập chỉ mục; mọi host khác (workers.dev, preview, localhost) gắn noindex. */
 const PRODUCTION_HOST = "bkaitech.vn";
@@ -119,8 +120,16 @@ export default {
     }
     try {
       const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
-      return withIndexingPolicy(await normalizeCatastrophicSsrResponse(response), url.hostname);
+      let response = await normalizeCatastrophicSsrResponse(await handler.fetch(request, env, ctx));
+      if (response.status === 404 && (response.headers.get("content-type") ?? "").includes("text/html")) {
+        // Trang 404: title theo ngôn ngữ và không lập chỉ mục (kể cả trên production)
+        const html = localizeNotFoundHtml(await response.text(), url.pathname);
+        const headers = new Headers(response.headers);
+        headers.delete("content-length");
+        headers.set("x-robots-tag", "noindex");
+        response = new Response(html, { status: 404, headers });
+      }
+      return withIndexingPolicy(response, url.hostname);
     } catch (error) {
       console.error(error);
       return withIndexingPolicy(

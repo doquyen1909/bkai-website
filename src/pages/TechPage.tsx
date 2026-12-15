@@ -1,3 +1,4 @@
+import { responsiveImg } from "@/lib/responsive-image";
 import { PageHero, SectionTitle } from "@/components/site/Blocks";
 import { IotShowcase, type IotShowcasePoint } from "@/components/site/IotShowcase";
 import { Reveal, useActiveStep } from "@/components/site/Scrolly";
@@ -21,7 +22,7 @@ const IOT_IMAGES = [
 function Rows({ rows, follow = false }: { rows: readonly [string, string][]; follow?: boolean }) {
   const { active, bind } = useActiveStep(rows.length);
   return (
-    <dl className={`mt-10 border-b border-border ${follow ? "deploy-rows" : ""}`}>
+    <div className={`mt-10 border-b border-border ${follow ? "deploy-rows" : ""}`}>
       {rows.map(([k, v], i) => (
         <Reveal key={k} variant="rise" delay={i * 120}>
           <div
@@ -33,13 +34,13 @@ function Rows({ rows, follow = false }: { rows: readonly [string, string][]; fol
             <span className="deploy-bar absolute top-0 left-0 h-px w-full origin-left bg-primary" aria-hidden="true" />
             <span className="deploy-num pt-0.5 text-[14px] font-medium tabular-nums text-primary">{String(i + 1).padStart(2, "0")}</span>
             <div>
-              <dt className="h-item">{k}</dt>
-              <dd className="text-body mt-2.5 text-muted-foreground">{v}</dd>
+              <h4 className="h-item">{k}</h4>
+              <p className="text-body mt-2.5 text-muted-foreground">{v}</p>
             </div>
           </div>
         </Reveal>
       ))}
-    </dl>
+    </div>
   );
 }
 
@@ -78,7 +79,7 @@ export function TechPage() {
           </div>
           <Reveal variant="curtain" className="lg:-mr-[calc((100vw-min(100vw,1440px))/2+clamp(20px,8.33vw,120px))]">
             <img
-              src={iotBoard}
+              {...responsiveImg(iotBoard, "(min-width: 1024px) 60vw, 100vw")}
               alt={c.devicesImgAlt}
               className="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-[600px]"
             />
@@ -91,7 +92,7 @@ export function TechPage() {
       <section id="ung-dung" className="scroll-mt-32 bg-background py-24 md:py-[120px]">
         <div className="container-bk grid items-start gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-20">
           <Reveal variant="curtain" className="lg:sticky lg:top-32">
-            <img src={platform} alt={c.deployImgAlt} loading="lazy" decoding="async" className="deploy-img aspect-[4/3] w-full object-cover" />
+            <img {...responsiveImg(platform, "(min-width: 1024px) 50vw, 100vw")} alt={c.deployImgAlt} loading="lazy" decoding="async" className="deploy-img aspect-[4/3] w-full object-cover" />
           </Reveal>
           <div>
             <Reveal>

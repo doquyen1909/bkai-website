@@ -27,6 +27,8 @@
 
 > Cột trạng thái trong các bảng 1–5 đã được cập nhật sau **Giai đoạn 1 (15/12/2026)**, đánh dấu “(GĐ1)”. Cột “Hiện trạng/Bằng chứng” giữ nguyên mô tả lúc audit để đối chiếu; bằng chứng sau thay đổi ở mục **6. Kết quả Giai đoạn 1**.
 
+**Sau Giai đoạn 2.1 (15/12/2026):** Technical SEO 19/1/0 · Song ngữ 5/0/0 · GEO 8/0/1 · Performance & Accessibility 9/4/1 · Production 4/2/5 → **Tổng 45 PASS, 7 FAIL, 7 NOT VERIFIED** (59). Chi tiết ở mục 8.
+
 **Sau Giai đoạn 2 (15/12/2026):** Technical SEO 18/2/0 · Song ngữ 5/0/0 · GEO 8/0/1 · Performance & Accessibility 9/4/1 · Production 4/2/5 → **Tổng 44 PASS, 8 FAIL, 7 NOT VERIFIED** (59). Chi tiết ở mục 7.
 
 **Sau Giai đoạn 1:**
@@ -67,7 +69,7 @@
 | T-01 | Rendering | Nội dung chính có sẵn trong HTML server trả về, không phụ thuộc JavaScript | Server-side rendering (TanStack Start trên Cloudflare Workers). HTML có đầy đủ heading, đoạn văn, link | `curl /` trả 79 KB HTML có H1, 6 H2 và nội dung các section; `/giai-phap` 48 KB, có 14 H3 | PASS | — | Giữ SSR |
 | T-02 | HTTP status | Các trang hợp lệ trả 200 | 6 route và bài viết đều 200 | `/`, `/giai-phap`, `/cong-nghe`, `/hoat-dong`, `/lien-he`, `/hoat-dong/dau-moc-…` → 200 | PASS | — | — |
 | T-03 | Trang 404 | URL không tồn tại trả HTTP 404 (không soft 404) và có giao diện điều hướng | Trả 404, có H1 “404”, link về các trang chính | `/khong-ton-tai` → 404, 18 KB, có nav và footer | PASS | — | Đề xuất thêm `noindex` cho trang lỗi (P2) |
-| T-04 | Trang 404 – metadata | Trang 404 có title riêng | Title của 404 trùng title mặc định “BKAI – Giải pháp công nghệ cho nhà máy” | HTML `/khong-ton-tai` | FAIL | P2 | Đặt title riêng, ví dụ “Không tìm thấy trang – BKAI”, kèm `noindex` |
+| T-04 | Trang 404 – metadata | Trang 404 có title riêng | Title của 404 trùng title mặc định “BKAI – Giải pháp công nghệ cho nhà máy” | HTML `/khong-ton-tai` | PASS (GĐ2.1) | P2 | Đặt title riêng, ví dụ “Không tìm thấy trang – BKAI”, kèm `noindex` |
 | T-05 | Title | Mỗi trang có title riêng, có thương hiệu, độ dài hợp lý | 5 trang và bài viết có title riêng | Xem phụ lục A | PASS | — | Chỉ nội dung VI; xem nhóm 2 |
 | T-06 | Meta description | Mỗi trang có description riêng | Có cho mọi trang; bài viết dùng excerpt | Phụ lục A | PASS | — | Description `/cong-nghe` và `/lien-he` chưa khớp nội dung đã chốt (đã ghi trong BKAI_Content_Audit.md, mục SEO); cập nhật khi chốt bản audit nội dung |
 | T-07 | Canonical | Mỗi trang có `rel="canonical"` tuyệt đối trỏ về URL production | Không có canonical ở bất kỳ trang nào | `grep rel="canonical"` = 0 trên 7 trang | PASS (GĐ1) | P0 | Thêm canonical tự tham chiếu theo domain `https://bkaitech.vn` cho từng route và từng bài viết |
@@ -450,3 +452,124 @@ Cấu trúc gốc của H1 trang chủ: `<span class="sr-only">Xây dựng nền
 | `src/components/site/AboutSections.tsx`, `src/pages/SolutionsPage.tsx`, `src/pages/TechPage.tsx` | Lazy-load ảnh ngoài màn hình đầu; import WebP |
 | `src/data/posts.ts` và các file import ảnh khác | Import `.webp` thay `.jpg`/`.png` |
 | `src/assets/**/*.webp` (mới) | Bản WebP của ảnh |
+
+---
+
+## 8. Kết quả Giai đoạn 2.1 – Final Performance Optimization (15/12/2026)
+
+- **Mốc khôi phục:** GĐ2 được commit (`e7dea79`) và gắn tag **`phase2-performance`**. Các thay đổi GĐ2.1 chưa commit.
+- **Dev:** version `3c9ea626`. Production, DNS, GA4 và Search Console không thay đổi.
+
+### Thay đổi đã thực hiện
+
+| # | Hạng mục | Thay đổi | Kết quả kiểm thử |
+|---|---|---|---|
+| 1 | Code splitting, JS, hydration | **Không thay đổi.** Bundle client đã tách theo route (mỗi trang một chunk 1–13 KB gzip). Phần lớn JS là React + router (khoảng 104 KB gzip) và React DOM. Bản dịch VI+EN chỉ khoảng 12 KB gzip: tách theo ngôn ngữ tiết kiệm khoảng 6 KB nhưng phải đổi cách i18n đọc dữ liệu đồng bộ (rủi ro lệch nội dung VI/EN). | Phân tích chunk trong `.output/public/assets`. Không đáng để đổi |
+| 2 | Responsive images | Tạo bản `-800w.webp` cho 23 ảnh rộng hơn 900 px (giữ nguyên ảnh gốc và ảnh WebP lớn). `src/lib/responsive-image.ts` sinh `srcset` (800w + độ rộng thật) và `sizes` theo bố cục cho 12 vị trí ảnh: thẻ bài viết, ảnh bài viết, ảnh chương `/giai-phap`, sơ đồ hệ sinh thái, ảnh `/cong-nghe`, ảnh đào tạo, mốc lịch sử, đội ngũ, bài nổi bật | `srcSet` có trong HTML. Ảnh chụp so pixel với GĐ2: 0–30 pixel khác (không nhìn thấy) |
+| 3 | Thứ tự tải, render delay | Giữ preload poster và font không chặn render từ GĐ2. Render delay còn lại là chi phí CPU của hiệu ứng (xem giới hạn bên dưới) | Không có thay đổi thêm an toàn với design lock |
+| 4 | Video | File 640×360, 480 kbps. Nén thêm làm giảm rõ chất lượng hình, bản mobile riêng sẽ phải cắt khung (đổi nội dung), nên **không áp dụng**. Chỉ bỏ track âm thanh AAC 96 kbps không bao giờ phát (video luôn `muted`): `-c:v copy`, khung hình giải mã giống hệt (MD5 trùng `fc83bd10…`). File gốc giữ nguyên | 726 KB → 602 KB (−17%). Video tự phát trên dev |
+| 5 | Title 404 | Worker thay `<title>` trang 404 theo ngôn ngữ của URL và gắn `x-robots-tag: noindex` cho trang 404 (cả production) | Dev: `/khong-co` → 404 “Không tìm thấy trang – BKAI”; `/en/khong-co` → 404 “Page not found – BKAI” |
+| 6 | Semantic, accessibility | `/cong-nghe`: `<dl>` có con không hợp lệ (`div` của hiệu ứng `Reveal` bọc `dt`/`dd`), Lighthouse báo `definition-list`. Đổi thành `h4` + `p` dưới H3 của từng khối. Giữ class nên hiển thị không đổi | Heading `/en/cong-nghe`: H2 → H3 → H4 đúng cấp. So pixel `/cong-nghe` VI/EN: 0 pixel khác |
+| 7 | Regression tests | `src/test/seo-regression.test.ts`, 44 test:<br>• 20 URL VI–EN (trang + bài) khớp route.<br>• Title/description/og:url/og:image, 1 canonical tự tham chiếu và hreflang vi/en/x-default cho 10 trang.<br>• Canonical, hreflang và Article/BreadcrumbList/Organization cho 5 bài.<br>• Sitemap 20 URL trên domain production, có hreflang.<br>• Worker: noindex ở host demo, không noindex ở `bkaitech.vn`, www → https 301, bỏ `/` cuối 301.<br>• Title 404 | `npm test`: 45/45. `tsc`: 0 lỗi. Build thành công |
+
+### Lighthouse (median 3 lần) – phân biệt môi trường
+
+Máy đo bị dao động mạnh trong phiên này: cùng một bản build, kết quả mobile trang chủ lần thấp nhất 48, lần cao nhất 73. Median vẫn chịu ảnh hưởng, nên chỉ nên đọc xu hướng. **Dung lượng tải** là số ổn định nhất.
+
+**Local** (`wrangler dev`, cùng máy, chạy song song GĐ2 và GĐ2.1):
+
+| Trang | Chỉ số | Sau GĐ2 | Sau GĐ2.1 |
+|---|---|---|---|
+| `/` mobile | Perf · LCP · TBT · KB | 52 · 4,4 s · 998 ms · 1.424 | 76 · 4,3 s · 108 ms · 1.085 |
+| `/en` mobile | Perf · LCP · TBT · KB | 73 · 4,0 s · 869 ms · 1.388 | 80 · 3,8 s · 141 ms · 1.049 |
+| `/giai-phap` mobile | Perf · LCP · TBT · KB | 81 · 4,4 s · 74 ms · 784 | 69 · 4,2 s · 580 ms · 487 |
+| `/en/giai-phap` mobile | Perf · LCP · TBT · KB | 80 · 4,2 s · 177 ms · 755 | 80 · 3,9 s · 244 ms · 458 |
+| `/cong-nghe` mobile | Perf · LCP · TBT · KB | 71 · 4,6 s · 181 ms · 956 | 77 · 4,4 s · 100 ms · 877 |
+| `/` desktop | Perf · LCP · CLS | 79 · 1,0 s · 0,004 | 95 · 1,1 s · 0,006 |
+| `/en` desktop | Perf · LCP · CLS | 96 · 1,0 s · 0,042 | 92 · 0,9 s · 0,042 |
+
+Các số TBT 580–998 ms là do máy đo: cùng bản build, trong 3 lần có lần TBT dưới 150 ms. Ở mục 7 (máy ổn định hơn), GĐ2 đo được TBT trang chủ 84 ms.
+
+**Link dev** (`bkai-website-dev…workers.dev`, qua Internet, bản GĐ2.1):
+
+| Trang | Perf | FCP | LCP | TBT | CLS | KB |
+|---|---|---|---|---|---|---|
+| `/` mobile | 70 | 4,4 s | 5,2 s | 90 ms | 0,016 | 1.100 |
+| `/en` mobile | 74 | 3,8 s | 4,6 s | 95 ms | 0,003 | 1.064 |
+| `/giai-phap` mobile | 76 | 3,0 s | 5,1 s | 38 ms | 0 | 502 |
+| `/en/giai-phap` mobile | 78 | 3,0 s | 4,6 s | 26 ms | 0 | 472 |
+| `/cong-nghe` mobile | 74 | 3,2 s | 5,3 s | 78 ms | 0 | 892 |
+| `/` desktop | 87 | 1,6 s | 1,7 s | 0 ms | 0,006 | 1.190 |
+| `/en` desktop | 87 | 1,5 s | 1,6 s | 0 ms | 0,042 | 1.154 |
+
+Trên dev, FCP/LCP cao hơn local khoảng 0,7–1 s vì độ trễ mạng tới Cloudflare (TTFB) và việc tải font từ Google qua mạng thật.
+
+### Visual regression và animation
+
+- Chụp 1440×900 và 375×812 cho 9 URL VI/EN (trang chủ, Giải pháp, Công nghệ, Hoạt động, Liên hệ, bài viết), so pixel GĐ2 với GĐ2.1:
+  - 14/18 ảnh trùng hoàn toàn hoặc lệch dưới 0,03%.
+  - 4 ảnh trang chủ khác ở vùng video nền (mỗi lần chụp một khung hình khác).
+- Kiểm tra trên dev:
+  - Video tự phát với file không âm thanh.
+  - Font Be Vietnam Pro đã tải.
+  - Showcase IoT và hiệu ứng hiện dần ở `/cong-nghe` chạy bình thường.
+  - Không có cuộn ngang.
+
+### Kiểm tra lại SEO/GEO trên dev (version `3c9ea626`)
+
+- **17 URL:** 10 trang VI/EN, 2 bài viết, 2 trang 404, sitemap, `/ve-bkai`, `/lien-he/`.
+- **Trang và bài viết:** 200, `x-robots-tag: noindex, nofollow`, `<html lang>` đúng, canonical tự tham chiếu, 3 hreflang. JSON-LD: trang chủ 1, `/giai-phap` 6, trang con 2, bài viết 3.
+- **404:** title theo ngôn ngữ.
+- **Sitemap:** 200, 20 URL.
+- **Chuyển hướng:** `/ve-bkai` và `/lien-he/` trả 301.
+
+### Thay đổi trạng thái tiêu chí
+
+| ID | Trước GĐ2.1 | Sau GĐ2.1 | Bằng chứng |
+|---|---|---|---|
+| T-04 Trang 404 – metadata | FAIL | **PASS** | Title VI/EN riêng trên dev; test `Trang 404` |
+| T-11 Thứ bậc heading | PASS | PASS | Sửa thêm `dl` sai cấu trúc ở `/cong-nghe` |
+| P-01 LCP mobile | FAIL | FAIL | Local 3,8–4,4 s, dev 4,6–5,3 s (mục tiêu ≤ 2,5 s) |
+| P-06 Lighthouse mobile | FAIL | FAIL | Local 69–80, dev 70–78 (mục tiêu ≥ 90) |
+| P-07 Video | FAIL | FAIL | Đã giảm 17% không mất chất lượng. Vẫn `preload="auto"` và tải ngay vì video tự phát (thuộc design) |
+| P-13 Tương phản | FAIL | FAIL | Cần đổi màu chữ, thuộc design |
+
+### Giới hạn kỹ thuật – dừng tối ưu
+
+Với design lock hiện tại, **không thể đạt Performance mobile ≥ 90 và LCP ≤ 2,5 s**. Theo trace, phần còn lại nằm ở chính những thứ không được phép thay đổi:
+
+1. **Video hero tự phát** (LCP trang chủ là poster của video) cùng layer transform/zoom theo cuộn. Chi phí GPU và layout lúc khởi tạo bị nhân 4 lần khi mô phỏng CPU mobile.
+2. **Tiêu đề tách 354 ký tự** có gradient `background-clip:text` trên trang chủ: chi phí style, layout và paint lớn khi khởi tạo.
+3. **Nội dung hiện dần sau hydrate** (LCP `/giai-phap` là đoạn văn có `opacity:0` cho tới khi JS bật trạng thái hiện): LCP phụ thuộc thời điểm hydrate React.
+4. **Nền tảng React + TanStack Router** khoảng 104 KB gzip là mức tối thiểu của kiến trúc đã chốt.
+
+Các hướng còn lại đều thay đổi trực quan hoặc trải nghiệm, **chỉ báo cáo, không thực hiện**:
+
+- Hiện ngay nội dung màn hình đầu, không chờ hiệu ứng.
+- Tách chữ theo từ hoặc dòng.
+- Bỏ zoom/pan video theo cuộn.
+- Tạo video mobile cắt khung dọc.
+- Đổi màu chữ để đạt tương phản.
+
+### Vấn đề còn tồn tại (hiện trạng mới nhất, khác với audit ban đầu ở mục 1–5)
+
+| Nhóm | Còn tồn tại | Trạng thái so với audit ban đầu |
+|---|---|---|
+| Performance | P-01 LCP mobile, P-06 điểm mobile, P-07 video tải ngay | Đã cải thiện: dung lượng giảm khoảng 45% (trang chủ 1.937 → 1.085 KB local), TBT đạt. Chưa đạt LCP/điểm |
+| Accessibility | P-13 tương phản (9 phần tử trang chủ) | Không đổi, cần quyết định design |
+| Technical SEO | T-20 HTTPS bắt buộc | Chờ gắn domain |
+| Production | R-03 www, R-06 GSC, R-07/R-08 GA4 và conversion, R-09 form endpoint và các mục NOT VERIFIED | Chờ quyền truy cập từ BKAI |
+| Đo thực tế | P-05 INP (CrUX) | Chỉ có sau go-live |
+
+### File thay đổi trong GĐ2.1
+
+| File | Thay đổi |
+|---|---|
+| `src/lib/responsive-image.ts`, `src/lib/image-widths.ts` (mới) | Sinh `srcset`/`sizes` |
+| `src/assets/**/*-800w.webp` (mới, 23 file) | Bản 800 px |
+| `src/assets/videos/home-video-lastest-final-noaudio.mp4` (mới) | Video không track âm thanh (file gốc giữ nguyên) |
+| `src/components/site/HeroScrollytelling.tsx` | Dùng video không âm thanh |
+| `src/components/site/{PostCard,AboutSections}.tsx`, `src/pages/{SolutionsPage,TechPage,ArticlePage,ActivitiesPage}.tsx` | Thêm `srcset`/`sizes` |
+| `src/pages/TechPage.tsx` | `dl/dt/dd` sai cấu trúc → `div/h4/p` |
+| `src/lib/not-found.ts` (mới), `src/server.ts` | Title 404 theo ngôn ngữ, noindex cho 404 |
+| `src/test/seo-regression.test.ts` (mới) | 44 regression test SEO/routing |

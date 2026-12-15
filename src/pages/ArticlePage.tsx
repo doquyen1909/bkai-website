@@ -1,3 +1,4 @@
+import { responsiveImg } from "@/lib/responsive-image";
 import { Link } from "@tanstack/react-router";
 import { Reveal } from "@/components/site/Scrolly";
 import { SectionTitle } from "@/components/site/Blocks";
@@ -36,7 +37,7 @@ export function ArticlePage({ raw }: { raw: Post }) {
             {p.title}
           </h1>
           <Reveal variant="curtain">
-            <img src={p.cover} alt={p.title} className="aspect-[16/10] w-full object-cover" />
+            <img {...responsiveImg(p.cover, "(min-width: 1024px) 900px, 100vw")} alt={p.title} className="aspect-[16/10] w-full object-cover" />
           </Reveal>
           <p className="text-[19px] font-medium leading-[1.5]">{p.intro}</p>
           {p.body.map((text) => (
@@ -55,7 +56,7 @@ export function ArticlePage({ raw }: { raw: Post }) {
             {p.images.map((src, i) => (
               <Reveal key={src} variant="curtain" delay={i * 120}>
                 <img
-                  src={src}
+                  {...responsiveImg(src, "(min-width: 768px) 50vw, 100vw")}
                   alt={`${p.title} – ${t.activities.photoLabel} ${i + 2}`}
                   loading="lazy"
                   className="aspect-[4/3] w-full object-cover"

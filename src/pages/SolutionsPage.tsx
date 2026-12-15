@@ -1,3 +1,4 @@
+import { responsiveImg } from "@/lib/responsive-image";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BarChart3, Database, Network, Workflow, Layers, Sparkles, Search, Settings2, Repeat } from "lucide-react";
@@ -176,7 +177,7 @@ function SolutionChapters({
             className="chap flex flex-col justify-center border-t border-on-navy/15 py-12 lg:min-h-[78svh] lg:py-0"
           >
             <Reveal variant="curtain" className="mb-8 rounded-lg lg:hidden">
-              <img src={item.img} alt={item.t} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              <img {...responsiveImg(item.img, "100vw")} alt={item.t} loading="lazy" className="aspect-[4/3] w-full object-cover" />
             </Reveal>
             <span className="chap-num bg-[linear-gradient(135deg,#9cc0ff_0%,#4f86ff_45%,#1f5bff_100%)] bg-clip-text text-[64px] font-light leading-none tracking-[-0.03em] text-transparent tabular-nums md:text-[80px]">
               {item.n}
@@ -200,7 +201,7 @@ function SolutionChapters({
           {groups.map((item, i) => (
             <img
               key={item.n}
-              src={item.img}
+              {...responsiveImg(item.img, "50vw")}
               alt={i === active ? item.t : ""}
               aria-hidden={i !== active}
               data-active={i === active ? "" : undefined}
@@ -273,7 +274,7 @@ export function SolutionsPage() {
           <p className="mt-4 lead !text-on-navy-soft">{s.ecosystemDesc}</p>
         </Reveal>
         <Reveal variant="curtain" className="my-14 rounded-lg">
-          <img src={ecosystem} alt={s.ecosystemImgAlt} loading="lazy" decoding="async" className="w-full" />
+          <img {...responsiveImg(ecosystem, "(min-width: 1440px) 1280px, 100vw")} alt={s.ecosystemImgAlt} loading="lazy" decoding="async" className="w-full" />
         </Reveal>
         <SolutionChapters groups={groups} linkLabel={s.viewIotPlatform} />
       </Section>

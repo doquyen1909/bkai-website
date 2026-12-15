@@ -1,3 +1,4 @@
+import { responsiveImg } from "@/lib/responsive-image";
 import { Link } from "@tanstack/react-router";
 import { Reveal } from "@/components/site/Scrolly";
 import { ArrowRight } from "lucide-react";
@@ -23,7 +24,7 @@ export function PostCard({ p }: { p: LocalizedPost }) {
     <Link to={lp("/hoat-dong/$slug")} params={{ slug: p.slug }} className="group block">
       <Reveal variant="curtain">
         <img
-          src={p.cover}
+          {...responsiveImg(p.cover, "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw")}
           alt={p.title}
           loading="lazy"
           className="aspect-[16/10] w-full object-cover group-hover:scale-105"
