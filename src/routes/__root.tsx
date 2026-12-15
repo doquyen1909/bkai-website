@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -16,9 +17,10 @@ import { Header } from "@/components/site/Header";
 import { Footer, BackToTop } from "@/components/site/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import { I18nProvider, useI18n } from "@/lib/i18n";
+import { localeFromPath } from "@/lib/seo";
 
 function NotFoundComponent() {
-  const { t } = useI18n();
+  const { t, lp } = useI18n();
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -27,7 +29,7 @@ function NotFoundComponent() {
         <p className="mt-2 text-sm text-muted-foreground">{t.common.notFoundDesc}</p>
         <div className="mt-6">
           <Link
-            to="/"
+            to={lp("/")}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             {t.common.goHome}
@@ -87,11 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "BKAI – Giải pháp công nghệ cho nhà máy" },
       { name: "description", content: "BKAI chuẩn hóa quy trình, số hóa dữ liệu và tích hợp AI cho doanh nghiệp sản xuất." },
       { name: "author", content: "BKAI JSC" },
-      { property: "og:title", content: "BKAI – Giải pháp công nghệ cho nhà máy" },
-      { property: "og:description", content: "BKAI chuẩn hóa quy trình, số hóa dữ liệu và tích hợp AI cho doanh nghiệp sản xuất." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-          ],
+    ],
     links: [
       {
         rel: "stylesheet",
@@ -110,9 +108,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
-    <html lang="vi">
+    <html lang={localeFromPath(pathname)} suppressHydrationWarning>
       <head>
+        {/* Bật class "js" trước khi vẽ để hiệu ứng chữ có trạng thái ẩn ban đầu; nếu app không hydrate
+            trong 4 giây (JS lỗi/chặn) thì gỡ class để toàn bộ chữ hiện ra. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__bkaiHydrated)document.documentElement.classList.remove('js')},4000);",
+          }}
+        />
         <HeadContent />
       </head>
       <body>
@@ -125,6 +132,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    (window as unknown as { __bkaiHydrated?: boolean }).__bkaiHydrated = true;
+  }, []);
 
   return (
     <I18nProvider>

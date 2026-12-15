@@ -127,7 +127,7 @@ function ValueRow({ label, className = "", children }: { label: string; classNam
 }
 
 export function AboutSections() {
-  const { t } = useI18n();
+  const { t, lp } = useI18n();
   const tl = useScrollProgress<HTMLOListElement>(0.75, 0.45);
   const items = useRef<(HTMLLIElement | null)[]>([]);
   const [seen, setSeen] = useState<number[]>([]);
@@ -159,6 +159,7 @@ export function AboutSections() {
               <span className="block whitespace-nowrap">
                 <SplitText text={t.about.title1} staggerMs={16} />
               </span>
+              {" "}
               <SplitText
                 text={t.about.title2}
                 staggerMs={16}
@@ -169,7 +170,7 @@ export function AboutSections() {
             <p className="lead mt-6 text-foreground">{t.about.lead}</p>
             <p className="mt-5 text-[16px] leading-[1.7] text-muted-foreground">{t.about.desc}</p>
             <Link
-              to="/hoat-dong"
+              to={lp("/hoat-dong")}
               className="group mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-primary"
             >
               {t.about.cta} <span className="transition-transform group-hover:translate-x-1">→</span>

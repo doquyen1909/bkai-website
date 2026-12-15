@@ -4,7 +4,7 @@ import { ArrowUpToLine, Facebook, Mail, MapPin, Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export function Footer() {
-  const { t } = useI18n();
+  const { t, lp } = useI18n();
   return (
     <footer className="bg-navy-deep text-on-navy">
       <div className="container-bk flex flex-col gap-12 pt-[72px]">
@@ -29,21 +29,21 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-x-8 sm:flex sm:gap-16 md:gap-20">
             <div className="flex min-w-0 flex-col gap-3.5 sm:w-[168px] sm:shrink-0">
               <p className="mb-1 text-[19px] font-medium">{t.footer.aboutTitle}</p>
-              <FLink to="/" hash="gioi-thieu">
+              <FLink to={lp("/")} hash="gioi-thieu">
                 {t.footer.intro}
               </FLink>
-              <FLink to="/hoat-dong">{t.footer.activities}</FLink>
-              <FLink to="/lien-he" hash="hoi-dap">
+              <FLink to={lp("/hoat-dong")}>{t.footer.activities}</FLink>
+              <FLink to={lp("/lien-he")} hash="hoi-dap">
                 {t.footer.faq}
               </FLink>
             </div>
             <div className="flex min-w-0 flex-col gap-3.5 sm:w-[184px] sm:shrink-0">
               <p className="mb-1 text-[19px] font-medium">{t.footer.solutionsTitle}</p>
-              <FLink to="/giai-phap" hash="he-sinh-thai">
+              <FLink to={lp("/giai-phap")} hash="he-sinh-thai">
                 {t.footer.ecosystem}
               </FLink>
-              <FLink to="/cong-nghe">{t.footer.tech}</FLink>
-              <FLink to="/lien-he">{t.footer.contact}</FLink>
+              <FLink to={lp("/cong-nghe")}>{t.footer.tech}</FLink>
+              <FLink to={lp("/lien-he")}>{t.footer.contact}</FLink>
             </div>
           </div>
         </div>
@@ -92,7 +92,7 @@ function Social({ href, label, children }: { href: string; label: string; childr
 }
 
 export function BackToTop() {
-  const { t } = useI18n();
+  const { t, lp } = useI18n();
   const [show, setShow] = useState(false);
   useEffect(() => {
     let prev = false;

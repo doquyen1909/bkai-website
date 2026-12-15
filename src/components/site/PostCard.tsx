@@ -5,7 +5,7 @@ import type { LocalizedPost } from "@/data/posts";
 import { useI18n } from "@/lib/i18n";
 
 export function ReadMore({ dark }: { dark?: boolean }) {
-  const { t } = useI18n();
+  const { t, lp } = useI18n();
   return (
     <span
       className={`inline-flex items-center gap-2 text-[14px] font-medium underline-offset-4 transition-colors group-hover:underline ${
@@ -18,8 +18,9 @@ export function ReadMore({ dark }: { dark?: boolean }) {
 }
 
 export function PostCard({ p }: { p: LocalizedPost }) {
+  const { lp } = useI18n();
   return (
-    <Link to="/hoat-dong/$slug" params={{ slug: p.slug }} className="group block">
+    <Link to={lp("/hoat-dong/$slug")} params={{ slug: p.slug }} className="group block">
       <Reveal variant="curtain">
         <img
           src={p.cover}

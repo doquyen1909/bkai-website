@@ -2,6 +2,17 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { buildSitemap } from "./lib/sitemap";
+
+/** Chỉ host production được lập chỉ mục; mọi host khác (workers.dev, preview, localhost) gắn noindex. */
+const PRODUCTION_HOST = "bkaitech.vn";
+
+function withIndexingPolicy(response: Response, host: string): Response {
+  if (host === PRODUCTION_HOST) return response;
+  const res = new Response(response.body, response);
+  res.headers.set("x-robots-tag", "noindex, nofollow");
+  return res;
+}
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -86,16 +97,39 @@ export default {
         },
       });
     }
+    const url = new URL(request.url);
+    // www → non-www (301), chỉ áp dụng khi domain production trỏ về Worker này
+    if (url.hostname === `www.${PRODUCTION_HOST}`) {
+      url.hostname = PRODUCTION_HOST;
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
+    // Bỏ dấu "/" cuối URL (trừ trang gốc) bằng 301 để mỗi trang chỉ có một URL
+    if (url.pathname.length > 1 && url.pathname.endsWith("/")) {
+      url.pathname = url.pathname.replace(/\/+$/, "");
+      return withIndexingPolicy(Response.redirect(url.toString(), 301), url.hostname);
+    }
+    if (url.pathname === "/sitemap.xml") {
+      return withIndexingPolicy(
+        new Response(buildSitemap(), {
+          headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" },
+        }),
+        url.hostname,
+      );
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return withIndexingPolicy(await normalizeCatastrophicSsrResponse(response), url.hostname);
     } catch (error) {
       console.error(error);
-      return new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
-      });
+      return withIndexingPolicy(
+        new Response(renderErrorPage(), {
+          status: 500,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+        url.hostname,
+      );
     }
   },
 };

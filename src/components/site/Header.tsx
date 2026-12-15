@@ -2,6 +2,7 @@ import logo from "@/assets/bkai-logo.png";
 import flagVn from "@/assets/i18n-flags/i18n-vn.png";
 import flagEn from "@/assets/i18n-flags/i18n-en.png";
 import { useI18n } from "@/lib/i18n";
+import { basePath } from "@/lib/seo";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import { useState } from "react";
@@ -10,7 +11,7 @@ type NavItem = { label: string; to: string; hash?: string; children?: { label: s
 
 /** Đã ở trang chủ mà bấm anchor/logo thì router không cuộn lại: tự cuộn. */
 function scrollToHash(hash?: string) {
-  if (typeof window === "undefined" || window.location.pathname !== "/") return;
+  if (typeof window === "undefined" || basePath(window.location.pathname) !== "/") return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const behavior: ScrollBehavior = reduce ? "auto" : "smooth";
   if (!hash) return window.scrollTo({ top: 0, behavior });
@@ -18,89 +19,93 @@ function scrollToHash(hash?: string) {
 }
 
 export function Logo({ className = "" }: { className?: string }) {
-  const { t } = useI18n();
+  const { t, lp } = useI18n();
   return (
-    <Link to="/" hash="" className={className} aria-label={`BKAI – ${t.common.home}`} onClick={() => scrollToHash()}>
+    <Link to={lp("/")} hash="" className={className} aria-label={`BKAI – ${t.common.home}`} onClick={() => scrollToHash()}>
       <img src={logo} alt="BKAI Technology Solutions" className="h-[50px] w-[96px] object-contain" />
     </Link>
   );
 }
 
 function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
-  const { lang, setLang, t } = useI18n();
+  const { lang, altHref, t } = useI18n();
   return (
     <div
       role="group"
       aria-label={t.common.switchLangLabel}
       className={`inline-flex items-center rounded-full border border-border bg-tint/70 p-0.5 text-[12px] font-medium ${compact ? "gap-0.5" : "gap-1"}`}
     >
-      <button
-        type="button"
-        onClick={() => setLang("vi")}
-        aria-pressed={lang === "vi"}
+      <a
+        href={altHref("vi")}
+        hrefLang="vi"
+        aria-label="Tiếng Việt"
+        lang="vi"
+        aria-current={lang === "vi" ? "true" : undefined}
         className={`inline-flex w-[52px] items-center justify-center gap-1.5 rounded-full py-0.5 transition-colors ${
           lang === "vi" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
         }`}
       >
         <img src={flagVn} alt="" aria-hidden="true" className="size-4 shrink-0 rounded-full object-cover" />
         <span>VI</span>
-      </button>
-      <button
-        type="button"
-        onClick={() => setLang("en")}
-        aria-pressed={lang === "en"}
+      </a>
+      <a
+        href={altHref("en")}
+        hrefLang="en"
+        aria-label="English"
+        lang="en"
+        aria-current={lang === "en" ? "true" : undefined}
         className={`inline-flex w-[52px] items-center justify-center gap-1.5 rounded-full py-0.5 transition-colors ${
           lang === "en" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
         }`}
       >
         <img src={flagEn} alt="" aria-hidden="true" className="size-4 shrink-0 rounded-full object-cover" />
         <span>EN</span>
-      </button>
+      </a>
     </div>
   );
 }
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const { t } = useI18n();
+  const { t, lp } = useI18n();
 
   const navItems: NavItem[] = [
     {
       label: t.nav.about,
-      to: "/",
+      to: lp("/"),
       hash: "gioi-thieu",
       children: [
-        { label: t.nav.aboutOverview, to: "/", hash: "gioi-thieu" },
-        { label: t.nav.aboutJourney, to: "/", hash: "hanh-trinh" },
-        { label: t.nav.aboutValues, to: "/", hash: "gia-tri" },
-        { label: t.nav.aboutTeam, to: "/", hash: "doi-ngu" },
+        { label: t.nav.aboutOverview, to: lp("/"), hash: "gioi-thieu" },
+        { label: t.nav.aboutJourney, to: lp("/"), hash: "hanh-trinh" },
+        { label: t.nav.aboutValues, to: lp("/"), hash: "gia-tri" },
+        { label: t.nav.aboutTeam, to: lp("/"), hash: "doi-ngu" },
       ],
     },
     {
       label: t.nav.solutions,
-      to: "/giai-phap",
+      to: lp("/giai-phap"),
       children: [
-        { label: t.nav.solutionsProblems, to: "/giai-phap", hash: "thuc-trang" },
-        { label: t.nav.solutionsEcosystem, to: "/giai-phap", hash: "he-sinh-thai" },
-        { label: t.nav.solutionsRoadmap, to: "/giai-phap", hash: "quy-trinh" },
+        { label: t.nav.solutionsProblems, to: lp("/giai-phap"), hash: "thuc-trang" },
+        { label: t.nav.solutionsEcosystem, to: lp("/giai-phap"), hash: "he-sinh-thai" },
+        { label: t.nav.solutionsRoadmap, to: lp("/giai-phap"), hash: "quy-trinh" },
       ],
     },
     {
       label: t.nav.tech,
-      to: "/cong-nghe",
+      to: lp("/cong-nghe"),
       children: [
-        { label: t.nav.techDevices, to: "/cong-nghe", hash: "thiet-bi" },
-        { label: t.nav.techIot, to: "/cong-nghe", hash: "iot" },
-        { label: t.nav.techDeploy, to: "/cong-nghe", hash: "ung-dung" },
+        { label: t.nav.techDevices, to: lp("/cong-nghe"), hash: "thiet-bi" },
+        { label: t.nav.techIot, to: lp("/cong-nghe"), hash: "iot" },
+        { label: t.nav.techDeploy, to: lp("/cong-nghe"), hash: "ung-dung" },
       ],
     },
-    { label: t.nav.activities, to: "/hoat-dong" },
+    { label: t.nav.activities, to: lp("/hoat-dong") },
     {
       label: t.nav.contact,
-      to: "/lien-he",
+      to: lp("/lien-he"),
       children: [
-        { label: t.nav.contactSurvey, to: "/lien-he" },
-        { label: t.nav.contactFaq, to: "/lien-he", hash: "hoi-dap" },
+        { label: t.nav.contactSurvey, to: lp("/lien-he") },
+        { label: t.nav.contactFaq, to: lp("/lien-he"), hash: "hoi-dap" },
       ],
     },
   ];
@@ -162,7 +167,7 @@ export function Header() {
         <div className="hidden items-center justify-end gap-3 lg:flex">
           <LanguageSwitcher />
           <Link
-            to="/lien-he"
+            to={lp("/lien-he")}
             className="inline-flex items-center xl:min-w-[168px] justify-center whitespace-nowrap rounded-full bg-primary px-5 py-1.5 text-[15px] text-primary-foreground transition-opacity hover:opacity-90"
           >
             {t.common.bookSurvey}
@@ -195,7 +200,7 @@ export function Header() {
               </Link>
             ))}
             <Link
-              to="/lien-he"
+              to={lp("/lien-he")}
               onClick={() => setOpen(false)}
               className="mt-2 rounded-full bg-primary px-5 py-2 text-center text-primary-foreground"
             >

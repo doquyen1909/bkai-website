@@ -27,7 +27,7 @@ const bell = (v: number, center: number, halfWidth: number) => {
  * - Chỉ báo 01..05 dạng thanh hairline tối giản tự chạy tiến độ theo cuộn.
  */
 export function HeroScrollytelling() {
-  const { t } = useI18n();
+  const { t, lp } = useI18n();
   const trackRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
@@ -421,6 +421,7 @@ export function HeroScrollytelling() {
               <span className="block">
                 <SplitText text={t.hero.act0Line1} state={act0State} staggerMs={20} />
               </span>
+              {/* khoảng trắng để text heading đọc thành hai từ tách biệt (không ảnh hưởng hiển thị) */}{" "}
               <span className="block">
                 <SplitText
                   text={t.hero.act0Line2}
@@ -436,13 +437,13 @@ export function HeroScrollytelling() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                to="/lien-he"
+                to={lp("/lien-he")}
                 className="inline-flex min-w-[176px] items-center justify-center whitespace-nowrap rounded-full bg-background px-6 py-3 text-[15px] font-medium text-foreground transition-all hover:-translate-y-0.5 hover:bg-accent"
               >
                 {t.common.bookSurvey}
               </Link>
               <Link
-                to="/giai-phap"
+                to={lp("/giai-phap")}
                 className="inline-flex min-w-[176px] items-center justify-center whitespace-nowrap rounded-full border border-on-navy/50 px-6 py-3 text-[15px] font-medium text-on-navy backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:bg-on-navy/10"
               >
                 {t.common.viewSolutions}
@@ -526,7 +527,7 @@ export function HeroScrollytelling() {
             <h2 className="max-w-[780px] text-[30px] font-semibold leading-[1.22] tracking-[-0.025em] sm:text-[40px] lg:text-[44px] xl:text-[52px]">
               <span className="block sm:whitespace-nowrap">
                 <SplitText text={t.hero.act2Line1} state={actLastState} staggerMs={14} />
-              </span>
+              </span>{" "}
               <span className="block sm:whitespace-nowrap">
                 <SplitText
                   text={t.hero.act2Line2}
@@ -581,7 +582,7 @@ export function HeroScrollytelling() {
 
             <div className="mt-7 flex flex-wrap justify-center gap-3 sm:mt-8">
               <Link
-                to="/lien-he"
+                to={lp("/lien-he")}
                 className="inline-flex min-w-[176px] items-center justify-center whitespace-nowrap rounded-full bg-background px-6 py-3 text-[15px] font-medium text-foreground transition-all hover:-translate-y-0.5 hover:bg-accent"
               >
                 {t.common.bookSurvey}

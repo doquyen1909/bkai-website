@@ -1,10 +1,10 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useCallback, type ReactNode } from "react";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { TRANSLATIONS, type Locale, type Messages } from "@/lib/translations";
 import { keepViPhrasesDeep } from "@/lib/vi-wrap";
+import { basePath, localeFromPath, localePath } from "@/lib/seo";
 
 export type { Locale, Messages };
-
-const STORAGE_KEY = "bkai-lang";
 
 // Nội dung tiếng Việt đã được giữ cụm từ (không ngắt dòng giữa "doanh nghiệp", "quy trình"...)
 const MESSAGES: Record<Locale, Messages> = {
@@ -17,6 +17,10 @@ type I18nContextValue = {
   setLang: (next: Locale) => void;
   toggleLang: () => void;
   t: Messages;
+  /** "/giai-phap" → "/en/giai-phap" khi đang ở bản EN */
+  lp: (path: string) => string;
+  /** Đường dẫn của trang hiện tại ở ngôn ngữ kia */
+  altHref: (next: Locale) => string;
 };
 
 const I18nContext = createContext<I18nContextValue>({
@@ -24,40 +28,28 @@ const I18nContext = createContext<I18nContextValue>({
   setLang: () => {},
   toggleLang: () => {},
   t: MESSAGES.vi,
+  lp: (p) => p,
+  altHref: (l) => localePath("/", l),
 });
 
+/** Ngôn ngữ lấy từ URL (/en/... = EN, còn lại = VI) nên SSR trả đúng ngôn ngữ ngay trong HTML. */
 export function I18nProvider({ children }: { children: ReactNode }) {
-  // Mặc định "vi" khi SSR để tránh lệch hydration; sau khi mount mới đọc localStorage
-  const [lang, setLangState] = useState<Locale>("vi");
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const navigate = useNavigate();
+  const lang = localeFromPath(pathname);
 
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === "en" || saved === "vi") {
-        setLangState(saved);
-        document.documentElement.lang = saved;
-      }
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
+  const lp = useCallback((path: string) => localePath(path, lang), [lang]);
+  const altHref = useCallback((next: Locale) => localePath(basePath(pathname), next), [pathname]);
 
   const setLang = (next: Locale) => {
-    setLangState(next);
-    if (typeof document !== "undefined") {
-      document.documentElement.lang = next;
-    }
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // ignore storage errors
-    }
+    if (next === lang) return;
+    const hash = typeof window !== "undefined" ? window.location.hash.slice(1) : "";
+    void navigate({ to: altHref(next), ...(hash ? { hash } : {}) });
   };
-
   const toggleLang = () => setLang(lang === "vi" ? "en" : "vi");
 
   return (
-    <I18nContext.Provider value={{ lang, setLang, toggleLang, t: MESSAGES[lang] }}>
+    <I18nContext.Provider value={{ lang, setLang, toggleLang, t: MESSAGES[lang], lp, altHref }}>
       {children}
     </I18nContext.Provider>
   );

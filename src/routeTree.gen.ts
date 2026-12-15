@@ -15,7 +15,13 @@ import { Route as GiaiPhapRouteImport } from './routes/giai-phap'
 import { Route as HoatDongRouteImport } from './routes/hoat-dong'
 import { Route as LienHeRouteImport } from './routes/lien-he'
 import { Route as VeBkaiRouteImport } from './routes/ve-bkai'
+import { Route as EnIndexRouteImport } from './routes/en/index'
+import { Route as EnCongNgheRouteImport } from './routes/en/cong-nghe'
+import { Route as EnGiaiPhapRouteImport } from './routes/en/giai-phap'
+import { Route as EnHoatDongRouteImport } from './routes/en/hoat-dong'
+import { Route as EnLienHeRouteImport } from './routes/en/lien-he'
 import { Route as HoatDongSlugRouteImport } from './routes/hoat-dong_.$slug'
+import { Route as EnHoatDongSlugRouteImport } from './routes/en/hoat-dong_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -47,9 +53,39 @@ const VeBkaiRoute = VeBkaiRouteImport.update({
   path: '/ve-bkai',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/en/',
+  path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnCongNgheRoute = EnCongNgheRouteImport.update({
+  id: '/en/cong-nghe',
+  path: '/en/cong-nghe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnGiaiPhapRoute = EnGiaiPhapRouteImport.update({
+  id: '/en/giai-phap',
+  path: '/en/giai-phap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnHoatDongRoute = EnHoatDongRouteImport.update({
+  id: '/en/hoat-dong',
+  path: '/en/hoat-dong',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnLienHeRoute = EnLienHeRouteImport.update({
+  id: '/en/lien-he',
+  path: '/en/lien-he',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HoatDongSlugRoute = HoatDongSlugRouteImport.update({
   id: '/hoat-dong_/$slug',
   path: '/hoat-dong/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnHoatDongSlugRoute = EnHoatDongSlugRouteImport.update({
+  id: '/en/hoat-dong_/$slug',
+  path: '/en/hoat-dong/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -60,7 +96,13 @@ export interface FileRoutesByFullPath {
   '/hoat-dong': typeof HoatDongRoute
   '/lien-he': typeof LienHeRoute
   '/ve-bkai': typeof VeBkaiRoute
+  '/en/cong-nghe': typeof EnCongNgheRoute
+  '/en/giai-phap': typeof EnGiaiPhapRoute
+  '/en/hoat-dong': typeof EnHoatDongRoute
+  '/en/lien-he': typeof EnLienHeRoute
   '/hoat-dong/$slug': typeof HoatDongSlugRoute
+  '/en/': typeof EnIndexRoute
+  '/en/hoat-dong/$slug': typeof EnHoatDongSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -69,7 +111,13 @@ export interface FileRoutesByTo {
   '/hoat-dong': typeof HoatDongRoute
   '/lien-he': typeof LienHeRoute
   '/ve-bkai': typeof VeBkaiRoute
+  '/en/cong-nghe': typeof EnCongNgheRoute
+  '/en/giai-phap': typeof EnGiaiPhapRoute
+  '/en/hoat-dong': typeof EnHoatDongRoute
+  '/en/lien-he': typeof EnLienHeRoute
   '/hoat-dong/$slug': typeof HoatDongSlugRoute
+  '/en': typeof EnIndexRoute
+  '/en/hoat-dong/$slug': typeof EnHoatDongSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -79,7 +127,13 @@ export interface FileRoutesById {
   '/hoat-dong': typeof HoatDongRoute
   '/lien-he': typeof LienHeRoute
   '/ve-bkai': typeof VeBkaiRoute
+  '/en/cong-nghe': typeof EnCongNgheRoute
+  '/en/giai-phap': typeof EnGiaiPhapRoute
+  '/en/hoat-dong': typeof EnHoatDongRoute
+  '/en/lien-he': typeof EnLienHeRoute
   '/hoat-dong_/$slug': typeof HoatDongSlugRoute
+  '/en/': typeof EnIndexRoute
+  '/en/hoat-dong_/$slug': typeof EnHoatDongSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -90,7 +144,13 @@ export interface FileRouteTypes {
     | '/hoat-dong'
     | '/lien-he'
     | '/ve-bkai'
+    | '/en/cong-nghe'
+    | '/en/giai-phap'
+    | '/en/hoat-dong'
+    | '/en/lien-he'
     | '/hoat-dong/$slug'
+    | '/en/'
+    | '/en/hoat-dong/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -99,7 +159,13 @@ export interface FileRouteTypes {
     | '/hoat-dong'
     | '/lien-he'
     | '/ve-bkai'
+    | '/en/cong-nghe'
+    | '/en/giai-phap'
+    | '/en/hoat-dong'
+    | '/en/lien-he'
     | '/hoat-dong/$slug'
+    | '/en'
+    | '/en/hoat-dong/$slug'
   id:
     | '__root__'
     | '/'
@@ -108,7 +174,13 @@ export interface FileRouteTypes {
     | '/hoat-dong'
     | '/lien-he'
     | '/ve-bkai'
+    | '/en/cong-nghe'
+    | '/en/giai-phap'
+    | '/en/hoat-dong'
+    | '/en/lien-he'
     | '/hoat-dong_/$slug'
+    | '/en/'
+    | '/en/hoat-dong_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -118,7 +190,13 @@ export interface RootRouteChildren {
   HoatDongRoute: typeof HoatDongRoute
   LienHeRoute: typeof LienHeRoute
   VeBkaiRoute: typeof VeBkaiRoute
+  EnCongNgheRoute: typeof EnCongNgheRoute
+  EnGiaiPhapRoute: typeof EnGiaiPhapRoute
+  EnHoatDongRoute: typeof EnHoatDongRoute
+  EnLienHeRoute: typeof EnLienHeRoute
   HoatDongSlugRoute: typeof HoatDongSlugRoute
+  EnIndexRoute: typeof EnIndexRoute
+  EnHoatDongSlugRoute: typeof EnHoatDongSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -165,11 +243,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VeBkaiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/': {
+      id: '/en/'
+      path: '/en'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/cong-nghe': {
+      id: '/en/cong-nghe'
+      path: '/en/cong-nghe'
+      fullPath: '/en/cong-nghe'
+      preLoaderRoute: typeof EnCongNgheRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/giai-phap': {
+      id: '/en/giai-phap'
+      path: '/en/giai-phap'
+      fullPath: '/en/giai-phap'
+      preLoaderRoute: typeof EnGiaiPhapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/hoat-dong': {
+      id: '/en/hoat-dong'
+      path: '/en/hoat-dong'
+      fullPath: '/en/hoat-dong'
+      preLoaderRoute: typeof EnHoatDongRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/lien-he': {
+      id: '/en/lien-he'
+      path: '/en/lien-he'
+      fullPath: '/en/lien-he'
+      preLoaderRoute: typeof EnLienHeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/hoat-dong_/$slug': {
       id: '/hoat-dong_/$slug'
       path: '/hoat-dong/$slug'
       fullPath: '/hoat-dong/$slug'
       preLoaderRoute: typeof HoatDongSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/hoat-dong_/$slug': {
+      id: '/en/hoat-dong_/$slug'
+      path: '/en/hoat-dong/$slug'
+      fullPath: '/en/hoat-dong/$slug'
+      preLoaderRoute: typeof EnHoatDongSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -182,7 +302,13 @@ const rootRouteChildren: RootRouteChildren = {
   HoatDongRoute: HoatDongRoute,
   LienHeRoute: LienHeRoute,
   VeBkaiRoute: VeBkaiRoute,
+  EnCongNgheRoute: EnCongNgheRoute,
+  EnGiaiPhapRoute: EnGiaiPhapRoute,
+  EnHoatDongRoute: EnHoatDongRoute,
+  EnLienHeRoute: EnLienHeRoute,
   HoatDongSlugRoute: HoatDongSlugRoute,
+  EnIndexRoute: EnIndexRoute,
+  EnHoatDongSlugRoute: EnHoatDongSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

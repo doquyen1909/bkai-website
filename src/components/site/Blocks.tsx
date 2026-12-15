@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { SplitText } from "@/components/site/SplitText";
+import { useI18n } from "@/lib/i18n";
 
 /**
  * Tiêu đề section kiểu trang chủ: chữ hiện dần từng ký tự, nửa sau tô màu gradient nhấn.
@@ -36,12 +37,13 @@ export function PageHero({ title }: { crumb: string; eyebrow: string; title: str
 }
 
 export function PageHeroLegacy({ crumb, eyebrow, title, desc, image }: { crumb: string; eyebrow: string; title: string; desc: string; image: string }) {
+  const { t, lp } = useI18n();
   return (
     <section className="relative overflow-hidden bg-navy-deep text-on-navy">
       <div className="container-bk relative z-10 py-20 md:py-24">
         <div className="md:max-w-[58%]">
         <p className="mb-4 text-[13px] font-light text-on-navy-soft">
-          <Link to="/" className="hover:text-on-navy">Trang chủ</Link> <span className="mx-1.5">/</span> {crumb}
+          <Link to={lp("/")} className="hover:text-on-navy">{t.common.home}</Link> <span className="mx-1.5">/</span> {crumb}
         </p>
         {/* eyebrow trùng ý với breadcrumb nên không hiển thị; giữ prop để không đổi API */}
         <span hidden>{eyebrow}</span>

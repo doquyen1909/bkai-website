@@ -27,6 +27,8 @@ function splitWordsAndChars(text: string): { word: string; chars: string[] }[] {
  * - Nếu truyền `state`: điều khiển trực tiếp theo cảnh scrollytelling ("enter" | "exit" | "hidden").
  * - Nếu không truyền `state`: tự kích hoạt khi cuộn vào khung nhìn (IntersectionObserver).
  * - Tôn trọng `prefers-reduced-motion: reduce` (hiển thị ngay lập tức qua CSS).
+ * - Văn bản thật chỉ xuất hiện MỘT lần trong HTML (thẻ sr-only). Lớp ký tự trang trí vẽ bằng
+ *   `::before { content: attr(data-ch) }` nên không lặp chữ trong HTML/DOM text cho crawler.
  */
 export const SplitText = memo(function SplitText({
   text,
@@ -44,6 +46,8 @@ export const SplitText = memo(function SplitText({
   baseDelayMs?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
+  // Trạng thái "hidden" chỉ có tác dụng khi <html> có class "js" (xem __root.tsx):
+  // không có JavaScript hoặc JavaScript lỗi thì chữ vẫn hiện.
   const [inView, setInView] = useState(state !== undefined);
 
   useEffect(() => {
@@ -77,7 +81,7 @@ export const SplitText = memo(function SplitText({
       <span aria-hidden="true">
         {tokens.map((tok, wi) => {
           if (tok.chars.length === 0) {
-            return <span key={`s-${wi}`}>{" "}</span>;
+            return <span key={`s-${wi}`} className="split-space" />;
           }
           return (
             <span key={`w-${wi}`} className="inline-block whitespace-nowrap">
@@ -89,9 +93,8 @@ export const SplitText = memo(function SplitText({
                     <span
                       className={`split-char ${charClassName}`}
                       style={{ transitionDelay: `${delay}ms` }}
-                    >
-                      {ch}
-                    </span>
+                      data-ch={ch}
+                    />
                   </span>
                 );
               })}

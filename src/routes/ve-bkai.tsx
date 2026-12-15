@@ -9,6 +9,6 @@ const KNOWN = ["gioi-thieu", "hanh-trinh", "gia-tri", "tieu-chuan", "doi-ngu", "
 export const Route = createFileRoute("/ve-bkai")({
   beforeLoad: ({ location }) => {
     const hash = KNOWN.includes(location.hash) ? location.hash : "gioi-thieu";
-    throw redirect({ to: "/", hash, replace: true });
+    throw redirect({ to: "/", hash, replace: true, statusCode: 301 });
   },
 });
