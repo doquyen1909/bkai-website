@@ -27,6 +27,8 @@
 
 > Cột trạng thái trong các bảng 1–5 đã được cập nhật sau **Giai đoạn 1 (15/12/2026)**, đánh dấu “(GĐ1)”. Cột “Hiện trạng/Bằng chứng” giữ nguyên mô tả lúc audit để đối chiếu; bằng chứng sau thay đổi ở mục **6. Kết quả Giai đoạn 1**.
 
+**Giai đoạn 3 (15/12/2026):** chỉ chuẩn bị production, không đổi trạng thái tiêu chí. Phân loại 14 tiêu chí chưa PASS ở mục 9; phương án chi tiết trong `BKAI_PRODUCTION_READINESS.md`.
+
 **Sau Giai đoạn 2.1 (15/12/2026):** Technical SEO 19/1/0 · Song ngữ 5/0/0 · GEO 8/0/1 · Performance & Accessibility 9/4/1 · Production 4/2/5 → **Tổng 45 PASS, 7 FAIL, 7 NOT VERIFIED** (59). Chi tiết ở mục 8.
 
 **Sau Giai đoạn 2 (15/12/2026):** Technical SEO 18/2/0 · Song ngữ 5/0/0 · GEO 8/0/1 · Performance & Accessibility 9/4/1 · Production 4/2/5 → **Tổng 44 PASS, 8 FAIL, 7 NOT VERIFIED** (59). Chi tiết ở mục 7.
@@ -573,3 +575,60 @@ Các hướng còn lại đều thay đổi trực quan hoặc trải nghiệm, 
 | `src/pages/TechPage.tsx` | `dl/dt/dd` sai cấu trúc → `div/h4/p` |
 | `src/lib/not-found.ts` (mới), `src/server.ts` | Title 404 theo ngôn ngữ, noindex cho 404 |
 | `src/test/seo-regression.test.ts` (mới) | 44 regression test SEO/routing |
+
+---
+
+## 9. Giai đoạn 3 – Production Readiness (15/12/2026)
+
+- **Mốc khôi phục:**
+  - Commit `469a3d6`, tag **`phase2.1-final-optimization`**.
+  - Giữ các tag `phase1-seo-foundation` và `phase2-performance`.
+  - Chưa push. Chưa thay đổi DNS, production, tài khoản Google hay email.
+- **Kết quả Performance:** chốt theo mục 8. Không tối ưu thêm.
+- **Tài liệu triển khai:** `BKAI_PRODUCTION_READINESS.md` gồm trạng thái, checklist, thông tin cần BKAI, quy trình go-live, backup/rollback, kiểm thử sau go-live và theo dõi 7/14/28 ngày.
+- **Không có tiêu chí nào đổi trạng thái trong giai đoạn này:** chưa có bằng chứng mới, vì mọi hạng mục còn lại cần production hoặc quyền truy cập.
+
+**Tổng hiện tại: 45 PASS · 7 FAIL · 7 NOT VERIFIED** (59 ID; G-10 `llms.txt` không tính).
+
+### 9.1 Lỗi còn tồn tại, có thể xử lý khi có quyết định hoặc quyền
+
+| ID | Vấn đề | Cần gì để xử lý | Trạng thái |
+|---|---|---|---|
+| T-20 | HTTPS bắt buộc trên domain production | Gắn domain vào Cloudflare, bật Always Use HTTPS (Readiness mục 4, bước C) | FAIL |
+| P-13 | 9 lỗi tương phản, đều ở các mốc **đang mờ** của timeline “Hành trình”. Ảnh đánh dấu: `docs/production-readiness/color-contrast-*.png` | BKAI chọn: chấp nhận, hoặc tăng độ đậm trạng thái mờ (thay đổi trực quan) | FAIL |
+| R-07 | Chưa có GA4 | Measurement ID chính thức | FAIL |
+| R-08 | Chưa có sự kiện chuyển đổi `generate_lead` | GA4 + endpoint form hoạt động. Phương án ở Readiness mục 3.2 | FAIL |
+
+### 9.2 Giới hạn Performance được chấp nhận (design lock)
+
+| ID | Hiện trạng chốt | Lý do chấp nhận |
+|---|---|---|
+| P-01 | LCP mobile local 3,8–4,4 s, dev 4,6–5,3 s | Video hero tự phát có zoom theo cuộn, tiêu đề tách ký tự, nội dung hiện dần sau hydrate là design đã duyệt |
+| P-06 | Performance mobile 69–80; desktop 87–95 | Như trên |
+| P-07 | Video 602 KB tải ngay vì tự phát | Không nén thêm vì giảm chất lượng; không làm bản mobile vì phải cắt khung |
+
+Ba tiêu chí này vẫn ghi **FAIL** theo tiêu chí nghiệm thu, nhưng được xếp vào nhóm “giới hạn đã chấp nhận”, không phải lỗi chờ sửa.
+
+### 9.3 Tiêu chí chưa thể xác minh
+
+| ID | Hạng mục | Xác minh khi nào |
+|---|---|---|
+| R-03 | www → non-www | Code và test đã có. Xác minh trên production sau cut-over |
+| R-06 | Search Console | Khi BKAI cấp quyền; gửi sitemap sau go-live |
+| R-09 | Form Liên hệ | Khi có endpoint thật; kiểm thử gửi thật. Hiện còn thiếu: chống spam, câu đồng ý dữ liệu (Nghị định 13/2023), số điện thoại quốc tế |
+| R-10 | Bing Webmaster | Sau go-live (có thể nhập từ Search Console) |
+| R-11 | Theo dõi sau go-live | Theo kế hoạch 7/14/28 ngày |
+| P-05 | INP thực tế (CrUX) | Khi có đủ dữ liệu người dùng, khoảng 28 ngày sau go-live |
+| G-09 | Thông tin chuyên gia (E-E-A-T) | BKAI cung cấp thông tin đội ngũ, chuyên gia |
+
+### 9.4 Phát hiện mới trong rà soát Giai đoạn 3
+
+- **DNS** đang ở PA Vietnam, chưa ở Cloudflare. Muốn gắn Custom Domain cho Worker thì cần chuyển nameserver (hoặc dùng phương án partial/SaaS).
+- **Email:**
+  - Đang dùng Google Workspace: MX Google, SPF `include:_spf.google.com`, DKIM `google._domainkey`. Các bản ghi này phải giữ nguyên.
+  - **Không có bản ghi DMARC.** Không ảnh hưởng website; đề xuất bổ sung `p=none` khi BKAI đồng ý.
+- **Worker:**
+  - Worker dev nằm trên tài khoản Cloudflare cá nhân; production nên đặt trên tài khoản BKAI.
+  - Worker dev không có secret, nên Basic Auth đang tắt.
+- **Form:** biến `VITE_CONTACT_ENDPOINT` chưa đặt, nên form trên dev luôn báo lỗi khi gửi.
+- **Ảnh chia sẻ:** og:image của bài viết là WebP (từ GĐ2), có thể không hiển thị trên Zalo. Đề xuất dùng JPG gốc cho og:image bài viết trước go-live (cần BKAI đồng ý).
