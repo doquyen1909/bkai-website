@@ -5,28 +5,28 @@ import { Section, SectionHead } from "@/components/site/Blocks";
 import { Reveal } from "@/components/site/Scrolly";
 import { SplitText } from "@/components/site/SplitText";
 import { useI18n } from "@/lib/i18n";
-import team from "@/assets/team.jpg";
-import training from "@/assets/training.jpg";
-import fdi from "@/assets/milestone-2026-nawa.jpg";
-import restructure from "@/assets/milestone-2025-restructure.jpg";
-import nawa from "@/assets/clients/client-nawa.png";
-import daeha from "@/assets/clients/client-daeha-cable.png";
-import nhatthong from "@/assets/clients/client-nhat-thong.png";
-import luxta from "@/assets/clients/client-nam-do-luxta.png";
-import ttb from "@/assets/clients/client-thien-thanh-binh.png";
-import vsm from "@/assets/clients/client-vsm.png";
-import nguyenphuc from "@/assets/clients/client-nguyen-phuc.png";
-import ontops from "@/assets/clients/client-ontops.png";
+import team from "@/assets/team.webp";
+import training from "@/assets/training.webp";
+import fdi from "@/assets/milestone-2026-nawa.webp";
+import restructure from "@/assets/milestone-2025-restructure.webp";
+import nawa from "@/assets/clients/client-nawa.webp";
+import daeha from "@/assets/clients/client-daeha-cable.webp";
+import nhatthong from "@/assets/clients/client-nhat-thong.webp";
+import luxta from "@/assets/clients/client-nam-do-luxta.webp";
+import ttb from "@/assets/clients/client-thien-thanh-binh.webp";
+import vsm from "@/assets/clients/client-vsm.webp";
+import nguyenphuc from "@/assets/clients/client-nguyen-phuc.webp";
+import ontops from "@/assets/clients/client-ontops.webp";
 import khatra from "@/assets/clients/client-khatra.svg";
 import danggia from "@/assets/clients/client-dang-gia.svg";
-import sunleaf from "@/assets/clients/client-sun-leaf.png";
-import camlam from "@/assets/clients/client-camlamonline.png";
-import huyenvy from "@/assets/clients/client-huyen-vy.png";
-import f20 from "@/assets/clients/client-f20.png";
-import anpur from "@/assets/clients/client-anpur.png";
-import vatec from "@/assets/clients/client-vatec.png";
-import techhomes from "@/assets/clients/client-techhomes.png";
-import changchang from "@/assets/clients/client-changchang-farm.jpg";
+import sunleaf from "@/assets/clients/client-sun-leaf.webp";
+import camlam from "@/assets/clients/client-camlamonline.webp";
+import huyenvy from "@/assets/clients/client-huyen-vy.webp";
+import f20 from "@/assets/clients/client-f20.webp";
+import anpur from "@/assets/clients/client-anpur.webp";
+import vatec from "@/assets/clients/client-vatec.webp";
+import techhomes from "@/assets/clients/client-techhomes.webp";
+import changchang from "@/assets/clients/client-changchang-farm.webp";
 
 const CLIENTS = [
   { src: nawa, alt: "NAWA Precision" },
@@ -177,7 +177,7 @@ export function AboutSections() {
             </Link>
           </Reveal>
           <Reveal variant="clip" className="overflow-hidden rounded-2xl">
-            <img src={training} alt={t.about.trainingAlt} className="aspect-[4/3] w-full object-cover" />
+            <img src={training} alt={t.about.trainingAlt} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
           </Reveal>
         </div>
       </Section>
@@ -314,7 +314,7 @@ export function AboutSections() {
       <Section id="doi-ngu" tone="tint">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-16">
           <Reveal variant="clip" className="relative overflow-hidden rounded-2xl lg:sticky lg:top-36">
-            <img src={team} alt={t.about.teamAlt} className="aspect-[4/5] w-full object-cover object-top" />
+            <img src={team} alt={t.about.teamAlt} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
           </Reveal>
           <div className="lg:py-6">
             <Reveal>

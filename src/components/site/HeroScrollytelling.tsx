@@ -1,3 +1,4 @@
+import { preload } from "react-dom";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import homeVideo from "@/assets/videos/home-video-lastest-final.mp4";
@@ -28,6 +29,8 @@ const bell = (v: number, center: number, halfWidth: number) => {
  */
 export function HeroScrollytelling() {
   const { t, lp } = useI18n();
+  // Ảnh poster là phần tử LCP của trang chủ: báo trình duyệt tải sớm với ưu tiên cao.
+  preload("/video/hero-poster.jpg", { as: "image", fetchPriority: "high" });
   const trackRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);

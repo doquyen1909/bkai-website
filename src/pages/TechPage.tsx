@@ -2,14 +2,14 @@ import { PageHero, SectionTitle } from "@/components/site/Blocks";
 import { IotShowcase, type IotShowcasePoint } from "@/components/site/IotShowcase";
 import { Reveal, useActiveStep } from "@/components/site/Scrolly";
 import { useI18n } from "@/lib/i18n";
-import iot from "@/assets/iot-devices.jpg";
-import iotBoard from "@/assets/iot-board.jpg";
-import platform from "@/assets/automation-platform.jpg";
-import devices from "@/assets/industrial-devices.jpg";
-import aiCore from "@/assets/ai-core.jpg";
-import iotBoxOpen from "@/assets/iot-box-open.jpg";
-import iotBoxDemo from "@/assets/iot-box-demo.jpg";
-import fieldTech from "@/assets/field-technician.jpg";
+import iot from "@/assets/iot-devices.webp";
+import iotBoard from "@/assets/iot-board.webp";
+import platform from "@/assets/automation-platform.webp";
+import devices from "@/assets/industrial-devices.webp";
+import aiCore from "@/assets/ai-core.webp";
+import iotBoxOpen from "@/assets/iot-box-open.webp";
+import iotBoxDemo from "@/assets/iot-box-demo.webp";
+import fieldTech from "@/assets/field-technician.webp";
 
 
 const IOT_IMAGES = [
@@ -91,7 +91,7 @@ export function TechPage() {
       <section id="ung-dung" className="scroll-mt-32 bg-background py-24 md:py-[120px]">
         <div className="container-bk grid items-start gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-20">
           <Reveal variant="curtain" className="lg:sticky lg:top-32">
-            <img src={platform} alt={c.deployImgAlt} className="deploy-img aspect-[4/3] w-full object-cover" />
+            <img src={platform} alt={c.deployImgAlt} loading="lazy" decoding="async" className="deploy-img aspect-[4/3] w-full object-cover" />
           </Reveal>
           <div>
             <Reveal>

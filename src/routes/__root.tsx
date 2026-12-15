@@ -78,6 +78,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+const FONT_CSS =
+  "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&subset=vietnamese&display=swap";
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
@@ -98,7 +101,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&subset=vietnamese&display=swap" },
+      // Font CSS is preloaded and applied without blocking first paint (display=swap already shows fallback text first).
+      { rel: "preload", as: "style", href: FONT_CSS },
     ],
   }),
   shellComponent: RootShell,
@@ -106,6 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });
+
 
 function RootShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -117,10 +122,13 @@ function RootShell({ children }: { children: ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__bkaiHydrated)document.documentElement.classList.remove('js')},4000);",
+              "document.documentElement.classList.add('js');var f=document.createElement('link');f.rel='stylesheet';f.href='"+FONT_CSS+"';document.head.appendChild(f);setTimeout(function(){if(!window.__bkaiHydrated)document.documentElement.classList.remove('js')},4000);",
           }}
         />
         <HeadContent />
+        <noscript>
+          <link rel="stylesheet" href={FONT_CSS} />
+        </noscript>
       </head>
       <body>
         {children}

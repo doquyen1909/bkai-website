@@ -186,7 +186,6 @@ section[id] { scroll-margin-top: 8rem; }
   margin-top: -0.36em;
 }
 .split-char::before { content: attr(data-ch); }
-.split-space::before { content: " "; white-space: pre; }
 .split-char {
   display: inline-block;
   padding-top: 0.28em;

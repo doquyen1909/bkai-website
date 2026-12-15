@@ -81,7 +81,7 @@ export const SplitText = memo(function SplitText({
       <span aria-hidden="true">
         {tokens.map((tok, wi) => {
           if (tok.chars.length === 0) {
-            return <span key={`s-${wi}`} className="split-space" />;
+            return <span key={`s-${wi}`}>{" "}</span>;
           }
           return (
             <span key={`w-${wi}`} className="inline-block whitespace-nowrap">

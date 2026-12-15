@@ -1,4 +1,4 @@
-import logo from "@/assets/bkai-logo.png";
+import logo from "@/assets/bkai-logo.webp";
 import flagVn from "@/assets/i18n-flags/i18n-vn.png";
 import flagEn from "@/assets/i18n-flags/i18n-en.png";
 import { useI18n } from "@/lib/i18n";
@@ -38,7 +38,7 @@ function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
       <a
         href={altHref("vi")}
         hrefLang="vi"
-        aria-label="Tiếng Việt"
+        aria-label="VI – Tiếng Việt"
         lang="vi"
         aria-current={lang === "vi" ? "true" : undefined}
         className={`inline-flex w-[52px] items-center justify-center gap-1.5 rounded-full py-0.5 transition-colors ${
@@ -51,7 +51,7 @@ function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
       <a
         href={altHref("en")}
         hrefLang="en"
-        aria-label="English"
+        aria-label="EN – English"
         lang="en"
         aria-current={lang === "en" ? "true" : undefined}
         className={`inline-flex w-[52px] items-center justify-center gap-1.5 rounded-full py-0.5 transition-colors ${

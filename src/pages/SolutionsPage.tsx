@@ -4,12 +4,12 @@ import { ArrowRight, BarChart3, Database, Network, Workflow, Layers, Sparkles, S
 import { PageHero, Section, SectionTitle } from "@/components/site/Blocks";
 import { useActiveStep, useInViewReplay, Reveal, StickySteps } from "@/components/site/Scrolly";
 import { useI18n } from "@/lib/i18n";
-import aiCore from "@/assets/ai-core.jpg";
-import platform from "@/assets/automation-platform.jpg";
-import ecosystem from "@/assets/ecosystem.jpg";
-import training from "@/assets/training.jpg";
-import team from "@/assets/team.jpg";
-import iot from "@/assets/iot-devices.jpg";
+import aiCore from "@/assets/ai-core.webp";
+import platform from "@/assets/automation-platform.webp";
+import ecosystem from "@/assets/ecosystem.webp";
+import training from "@/assets/training.webp";
+import team from "@/assets/team.webp";
+import iot from "@/assets/iot-devices.webp";
 
 /** Một dòng "Bài toán vận hành": kẻ ngang vẽ ra, số thứ tự và tiêu đề trượt lên khỏi mặt nạ, mô tả hiện sau;
  *  dòng đang ở giữa màn hình được làm nổi (nền nhạt quét ngang, số chuyển màu), các dòng khác mờ đi. */
@@ -204,6 +204,8 @@ function SolutionChapters({
               alt={i === active ? item.t : ""}
               aria-hidden={i !== active}
               data-active={i === active ? "" : undefined}
+              loading="lazy"
+              decoding="async"
               className="chap-img absolute inset-0 h-full w-full object-cover"
             />
           ))}
@@ -271,7 +273,7 @@ export function SolutionsPage() {
           <p className="mt-4 lead !text-on-navy-soft">{s.ecosystemDesc}</p>
         </Reveal>
         <Reveal variant="curtain" className="my-14 rounded-lg">
-          <img src={ecosystem} alt={s.ecosystemImgAlt} className="w-full" />
+          <img src={ecosystem} alt={s.ecosystemImgAlt} loading="lazy" decoding="async" className="w-full" />
         </Reveal>
         <SolutionChapters groups={groups} linkLabel={s.viewIotPlatform} />
       </Section>

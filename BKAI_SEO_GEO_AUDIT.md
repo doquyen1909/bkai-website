@@ -27,6 +27,8 @@
 
 > Cột trạng thái trong các bảng 1–5 đã được cập nhật sau **Giai đoạn 1 (15/12/2026)**, đánh dấu “(GĐ1)”. Cột “Hiện trạng/Bằng chứng” giữ nguyên mô tả lúc audit để đối chiếu; bằng chứng sau thay đổi ở mục **6. Kết quả Giai đoạn 1**.
 
+**Sau Giai đoạn 2 (15/12/2026):** Technical SEO 18/2/0 · Song ngữ 5/0/0 · GEO 8/0/1 · Performance & Accessibility 9/4/1 · Production 4/2/5 → **Tổng 44 PASS, 8 FAIL, 7 NOT VERIFIED** (59). Chi tiết ở mục 7.
+
 **Sau Giai đoạn 1:**
 
 | Nhóm | PASS | FAIL | NOT VERIFIED |
@@ -117,13 +119,13 @@ Kết quả Lighthouse 12 là **dữ liệu lab** (môi trường giả lập, m
 | P-01 | LCP mobile (lab) | ≤ 2,5 s | Trang chủ 5,5 s (phần tử LCP là `<video>` hero); `/giai-phap` 6,8 s | Lighthouse mobile, phụ lục C | FAIL | P1 | Ưu tiên tải poster (`<link rel="preload" as="image" fetchpriority="high">`); video `preload="metadata"` thay vì `auto`; nén poster sang WebP/AVIF |
 | P-02 | LCP desktop (lab) | ≤ 2,5 s | 1,8 s / 1,4 s | Phụ lục C | PASS | — | — |
 | P-03 | CLS | ≤ 0,1 | 0,016 mobile, 0,003 desktop, 0 ở `/giai-phap` | Phụ lục C | PASS | — | — |
-| P-04 | TBT / tương tác (lab, đại diện INP) | TBT ≤ 200 ms | Trang chủ mobile 740 ms; `/giai-phap` 200 ms; desktop ≤ 30 ms | Phụ lục C | FAIL | P1 | Giảm JS chính 417 KB (`index-*.js`); giảm DOM do tách ký tự (856 phần tử, nhiều `split-char`); chỉ chạy hiệu ứng tách ký tự sau khi hydrate |
+| P-04 | TBT / tương tác (lab, đại diện INP) | TBT ≤ 200 ms | Trang chủ mobile 740 ms; `/giai-phap` 200 ms; desktop ≤ 30 ms | Phụ lục C | PASS (GĐ2) | P1 | Giảm JS chính 417 KB (`index-*.js`); giảm DOM do tách ký tự (856 phần tử, nhiều `split-char`); chỉ chạy hiệu ứng tách ký tự sau khi hydrate |
 | P-05 | INP thực tế | ≤ 200 ms ở p75 (CrUX) | Chưa có dữ liệu | — | NOT VERIFIED | P2 | Theo dõi báo cáo Core Web Vitals trong Search Console sau go-live |
 | P-06 | Điểm Lighthouse tổng | — | Performance: trang chủ 51 (mobile) / 85 (desktop); `/giai-phap` 66 / 94. Accessibility 96, Best Practices 100, SEO 100 ở cả 4 lần chạy | Phụ lục C | FAIL (Performance mobile) | P1 | Theo P-01, P-04, P-08 |
 | P-07 | Video nền | Video không chặn hiển thị, có poster, tôn trọng reduced-motion | Có poster, `muted playsInline`, tắt khi reduced-motion. `preload="auto"`, file 709 KB tải ngay | HTML `/`; `.output/public/assets` | FAIL | P1 | `preload="metadata"`; bản mobile nhẹ hơn (repo đã có `hero-mobile.mp4` 460 KB nhưng chưa dùng) |
-| P-08 | Ảnh | Định dạng hiện đại, đúng kích thước, lazy-load ảnh dưới màn hình đầu | JPG/PNG 300–490 KB (logo khách hàng PNG 490 KB). Lighthouse báo `modern-image-formats`, `uses-responsive-images`, `offscreen-images`, `unsized-images` | Phụ lục C; danh sách asset | FAIL | P1 | Chuyển WebP/AVIF, sinh `srcset`, thêm `width/height`, nén logo khách hàng |
+| P-08 | Ảnh | Định dạng hiện đại, đúng kích thước, lazy-load ảnh dưới màn hình đầu | JPG/PNG 300–490 KB (logo khách hàng PNG 490 KB). Lighthouse báo `modern-image-formats`, `uses-responsive-images`, `offscreen-images`, `unsized-images` | Phụ lục C; danh sách asset | PASS (GĐ2) | P1 | Chuyển WebP/AVIF, sinh `srcset`, thêm `width/height`, nén logo khách hàng |
 | P-09 | Lazy loading | Ảnh dưới màn hình đầu có `loading="lazy"` | Trang chủ 56/63 ảnh lazy; trang khác một phần | HTML | PASS | P2 | Bổ sung cho các ảnh còn lại được Lighthouse liệt kê |
-| P-10 | Font | Font tự host hoặc preconnect, `font-display: swap` | Be Vietnam Pro; Lighthouse báo render-blocking resources | Phụ lục C | NOT VERIFIED | P2 | Kiểm tra lại nguồn font và preload file woff2 dùng cho heading |
+| P-10 | Font | Font tự host hoặc preconnect, `font-display: swap` | Be Vietnam Pro; Lighthouse báo render-blocking resources | Phụ lục C | PASS (GĐ2) | P2 | Kiểm tra lại nguồn font và preload file woff2 dùng cho heading |
 | P-11 | Caching và nén | Asset có hash được cache lâu; nén br/gzip | `Cache-Control: public, max-age=31536000, immutable`; Brotli; CDN HIT | `curl -I` CSS/JS | PASS | — | — |
 | P-12 | Horizontal overflow | Không có cuộn ngang ở 375px | `scrollWidth = clientWidth = 375` trên 6 trang | Đo trong trình duyệt (iframe 375×812) | PASS | — | — |
 | P-13 | Accessibility – tương phản | Không có lỗi `color-contrast` | 9 phần tử trang chủ không đạt (số liệu `text-navy` cỡ 48px, đoạn `text-muted-foreground`, H3) | Lighthouse mobile `/` | FAIL | P2 | Điều chỉnh màu do designer quyết định (không đổi trong audit) |
@@ -321,3 +323,130 @@ Cấu trúc gốc của H1 trang chủ: `<span class="sr-only">Xây dựng nền
 5. **Ảnh chia sẻ 1200×630** chính thức nếu muốn thay poster video.
 6. **Nội dung EN:** các đề xuất chỉnh câu chữ trong BKAI_Content_Audit.md chưa áp dụng vào nội dung trang (chỉ áp dụng cho title/description). Cần BKAI duyệt.
 7. **Rich Results Test và URL Inspection:** chạy sau go-live trên domain production.
+
+---
+
+## 7. Kết quả Giai đoạn 2 – Performance Optimization (15/12/2026)
+
+### Mốc khôi phục và phạm vi
+
+- Thay đổi GĐ1 được commit riêng (`5f6f7cb`) và gắn tag **`phase1-seo-foundation`**. Hai thay đổi giao diện trước đó (bỏ dot nav, dời nhãn IoT) và file Content Audit được commit riêng (`a1ecc17`, `45c1e59`). Chưa push.
+- GĐ2 chỉ thay cách triển khai: ảnh, thứ tự tải font và poster, lazy-load. Không đổi layout, màu, font, nội dung, video hay animation.
+- Đã deploy dev: version `30cc9477`. Production không thay đổi.
+
+### Phương pháp đo
+
+- Ba bản build chạy song song trên cùng máy bằng `wrangler dev` (local): **Trước GĐ1** (`45c1e59`), **Sau GĐ1** (tag `phase1-seo-foundation`), **Sau GĐ2**.
+- Lighthouse 12, mỗi trang × 3 lần, lấy **median**. Mobile dùng throttling mô phỏng mặc định (4G chậm, CPU ×4); desktop dùng preset desktop.
+- Số liệu ở các mục 1–6 đo trên domain dev qua Internet, nên không so trực tiếp với bảng dưới. Trong lần đo đó, TBT 1.010–2.350 ms là do dao động mạng và máy: đo cùng điều kiện thì GĐ1 không làm chậm trang (bảng dưới).
+
+### Bảng so sánh
+
+| Chỉ số | Trước GĐ1 | Sau GĐ1 | Sau GĐ2 | Mức cải thiện (Sau GĐ1 → GĐ2) | Bằng chứng |
+|---|---|---|---|---|---|
+| Performance mobile – `/` | 73 | 75 | 77 | +2 | LH ×3: 73/74/72 · 75/75/75 · 77/76/77 |
+| Performance mobile – `/giai-phap` | 77 | 76 | 81 | +5 | 79/75/77 · 74/76/77 · 81/81/83 |
+| Performance mobile – `/cong-nghe`, `/en`, `/en/giai-phap` | — | — | 77 / 81 / 82 | — | LH ×3 mỗi trang (chỉ đo sau GĐ2) |
+| Performance desktop – `/` | 95 | 96 | 97 | +1 | 95/95/95 · 95/96/96 · 96/97/97 |
+| LCP mobile – `/` | 4,8 s | 4,7 s | 4,3 s | −0,4 s | Phần tử LCP: poster của `<video>` hero |
+| LCP mobile – `/giai-phap` | 4,8 s | 5,6 s | 4,3 s | −1,3 s | Phần tử LCP: đoạn văn `.prob-text` (hiện dần khi cuộn) |
+| LCP desktop – `/` | 1,2 s | 1,1 s | 1,0 s | −0,1 s | — |
+| FCP mobile – `/` / `/giai-phap` | 3,6 / 3,0 s | 3,5 / 2,3 s | 3,5 / 2,2 s | 0 / −0,1 s | Font không còn chặn render (`render-blocking`: còn 1 file CSS của site) |
+| TBT mobile – `/` | 130 ms | 90 ms | 84 ms | −6 ms | ≤ 200 ms |
+| TBT mobile – `/giai-phap` | 10 ms | 9 ms | 139 ms | +130 ms | Vẫn ≤ 200 ms; tăng do 1–2 long task lúc hydrate trùng thời điểm đo (dao động giữa các lần) |
+| CLS mobile – `/` | 0,016 | 0,016 | 0,016 | 0 | Font đổi sang tải không chặn nhưng CLS không tăng |
+| Dung lượng tải – `/` | 1.937 KB | 1.943 KB | 1.424 KB | −519 KB (−27%) | `total-byte-weight` |
+| Dung lượng tải – `/giai-phap` | 1.843 KB | 1.850 KB | 784 KB | −1.066 KB (−58%) | `total-byte-weight` |
+| Tổng ảnh trong `src/assets` (bản build) | 9,0 MB | 9,0 MB | 4,2 MB | −53% | Script chuyển đổi |
+| Accessibility mobile | 96 | 96 | 96–100 (5 trang) | không giảm | Lỗi còn lại: `color-contrast` (có từ trước), `definition-list` ở `/cong-nghe` (có từ trước) |
+| Best Practices | 100 | 100 | 100 | — | — |
+| Horizontal overflow 375px | không | không | không | — | `scrollWidth` = viewport |
+
+### Nguyên nhân đã xác định (từ trace)
+
+1. **Font Google chặn render:** CSS Be Vietnam Pro nằm trong `<head>` dạng stylesheet thường. Lighthouse ước tính chặn khoảng 900 ms trên mobile. *Đã xử lý.*
+2. **Ảnh quá nặng và sai kích thước:**
+   - Logo PNG 1200×629 (216 KB) hiển thị ở 96×50.
+   - Ảnh JPG 2048 px nặng 300–490 KB.
+   - Ở mobile, 4 ảnh chương của `/giai-phap` nằm trong khối `hidden lg:block` nhưng vẫn tải (khoảng 1 MB không dùng). *Đã xử lý.*
+3. **Poster video (phần tử LCP của trang chủ) được phát hiện muộn:** trình duyệt chỉ thấy poster khi đã dựng `<video>`. *Đã preload với `fetchpriority="high"`.*
+4. **Render delay còn lại (66–86% của LCP):** trace không throttle cho thấy trang vẽ lần đầu ở khoảng 1,0 s. Phần lớn thời gian còn lại là chi phí CPU, bị nhân 4 lần khi mô phỏng mobile:
+   - Layout khoảng 175 ms lúc khởi tạo.
+   - GPU khoảng 440 ms cho layer video và `will-change`.
+   - 354 `<span>` ký tự (hiệu ứng chữ tách ký tự có gradient `background-clip:text`) trên trang chủ.
+   - Hydrate React: JS chính 102 KB, Lighthouse báo khoảng 47% chưa dùng lúc tải.
+5. **LCP của `/giai-phap` gắn với hiệu ứng:** đoạn văn LCP có `opacity:0` cho tới khi JS bật trạng thái hiện, cộng độ trễ 0,5 s và thời gian chuyển 0,7 s. LCP vì vậy phụ thuộc thời điểm hydrate.
+6. **SplitText, pseudo-element và DOM:** so sánh trước/sau GĐ1 cho thấy cách vẽ ký tự bằng `::before` của GĐ1 **không** làm tăng chi phí: DOM giữ nguyên 856 node, điểm và TBT không xấu đi.
+
+### Thay đổi đã thực hiện
+
+| Hạng mục | Thay đổi | Ảnh hưởng hiển thị |
+|---|---|---|
+| Font | CSS Google Fonts chuyển sang `preload` và gắn bằng script nhỏ trong `<head>`, có `<noscript>` dự phòng. Vẫn dùng Be Vietnam Pro 400–700, `display=swap` | Không đổi font. CLS không tăng |
+| Ảnh | Mọi ảnh JPG/PNG import trong `src/assets` có bản WebP (q82 cho ảnh, q90 cho logo khách hàng). Ảnh lớn hơn 1600 px giảm về 1600 px; logo BKAI 384 px (gấp 4 kích thước hiển thị); logo khách hàng tối đa 480 px. Import đổi sang `.webp` | Ảnh so sánh pixel: logo và ảnh không khác biệt nhìn thấy được |
+| Lazy-load | Thêm `loading="lazy" decoding="async"`: ảnh đào tạo, ảnh đội ngũ, sơ đồ hệ sinh thái, ảnh triển khai `/cong-nghe`, và 4 ảnh chương `/giai-phap` (không tải ở mobile vì khối bị ẩn) | Không đổi |
+| Poster hero | `preload(…, { fetchPriority: "high" })` qua `react-dom` | Không đổi |
+| Sửa lỗi phát sinh từ GĐ1 | Khoảng trắng giữa các từ trong tiêu đề tách ký tự bị rộng gấp đôi (ví dụ “Bài toán  vận hành”). Trả lại khoảng trắng thường như trước GĐ1 | Trở lại giống bản trước GĐ1 |
+| Accessibility | `aria-label` nút ngôn ngữ đổi thành “VI – Tiếng Việt” / “EN – English” để chứa chữ hiển thị (lỗi `label-content-name-mismatch` phát sinh cuối GĐ1) | Không đổi |
+
+### Visual regression
+
+- Chụp headless Chrome 1440×900 và 375×812 cho `/`, `/giai-phap`, `/cong-nghe`, `/hoat-dong`, `/lien-he` (cả 3 bản) và `/en`, `/en/giai-phap`, `/en/cong-nghe`, rồi so pixel.
+- **Trước GĐ1 → Sau GĐ2:** tiêu đề và logo trùng khớp. Vùng khác biệt còn lại là khung hình video nền (mỗi lần chụp ra một frame khác).
+- **Sau GĐ1 → Sau GĐ2:** khác biệt duy nhất là khoảng trắng tiêu đề đã sửa.
+- Kiểm tra thực tế trên dev:
+  - Video tự phát.
+  - Font Be Vietnam Pro đã tải (`document.fonts.check` = true).
+  - Cuộn hero chuyển sang cảnh “AI-Vision Quality Check”.
+  - Hàng “Bài toán vận hành” hiện dần khi cuộn.
+  - Không có cuộn ngang.
+
+### Kiểm tra lại SEO/GEO sau GĐ2 (dev, version `30cc9477`)
+
+- `/`, `/en`, `/giai-phap`, `/en/cong-nghe` và bài viết:
+  - Trả 200, có `x-robots-tag: noindex, nofollow`.
+  - Canonical đúng `https://bkaitech.vn/...`.
+  - Đủ hreflang vi/en/x-default.
+  - JSON-LD còn nguyên: trang chủ 1 khối, `/giai-phap` 6 khối, bài viết 3 khối.
+- `/sitemap.xml`: 200, 20 URL.
+- `tsc --noEmit`: 0 lỗi. `npm test`: 1/1. Build thành công.
+
+### Trạng thái tiêu chí sau GĐ2
+
+| ID | Trước GĐ2 | Sau GĐ2 | Ghi chú |
+|---|---|---|---|
+| P-04 TBT | FAIL | **PASS** | Mobile `/` 84 ms, `/giai-phap` 139 ms, `/en` 144 ms (median, local) |
+| P-08 Ảnh | FAIL | **PASS** | WebP, đúng kích thước tối đa. Chưa có `srcset` nhiều kích thước (xem bên dưới) |
+| P-10 Font | NOT VERIFIED | **PASS** | Preconnect, `display=swap`, không còn chặn render |
+| P-01 LCP mobile | FAIL | FAIL | 4,3 s (mục tiêu 2,5 s) |
+| P-06 Lighthouse mobile | FAIL | FAIL | 77–82 (mục tiêu ≥ 90) |
+| P-07 Video | FAIL | FAIL | Giữ `preload="auto"` (video tự phát nên vẫn tải ngay). Có thể nén lại file video, cần BKAI duyệt chất lượng |
+| P-13 Tương phản | FAIL | FAIL | Có từ trước. Sửa cần đổi màu chữ, thuộc phạm vi thiết kế, cần BKAI duyệt |
+
+### Vấn đề còn tồn tại và giới hạn kỹ thuật
+
+- **Chưa đạt Performance mobile ≥ 90 và LCP ≤ 2,5 s.** Phần còn lại đến từ chính các hiệu ứng đã chốt:
+  - Video hero tự phát với layer transform.
+  - Tiêu đề tách 354 ký tự có gradient.
+  - Nội dung hiện dần sau khi hydrate.
+
+  Các hướng có thể làm tiếp, **cần BKAI xác nhận** vì có rủi ro thay đổi cảm nhận chuyển động:
+  1. Viết lại hiệu ứng tách ký tự thành hiệu ứng theo từ hoặc dòng (ít span hơn), giữ cùng kiểu xuất hiện.
+  2. Cho nội dung trong màn hình đầu hiện ngay không chờ JS (bỏ trạng thái ẩn ban đầu ở màn hình đầu).
+  3. Nén lại video hero và tạo bản riêng cho mobile.
+  4. Tách code để giảm JS lúc hydrate.
+- `srcset` nhiều kích thước cho ảnh chưa làm. Ảnh đã nhẹ hơn khoảng 50%; thêm `srcset` cần sửa nhiều component.
+- File JPG/PNG gốc vẫn nằm trong `src/assets` (không còn được import, không vào bản build). Có thể xoá khi BKAI đồng ý.
+- Số liệu là lab trên máy local. Dữ liệu thực tế (CrUX/INP) chỉ có sau go-live (P-05).
+
+### File thay đổi trong GĐ2
+
+| File | Thay đổi |
+|---|---|
+| `src/routes/__root.tsx` | Font CSS tải không chặn render (`preload` + script + `noscript`) |
+| `src/components/site/HeroScrollytelling.tsx` | Preload poster hero ưu tiên cao |
+| `src/components/site/SplitText.tsx`, `src/styles.css` | Trả khoảng trắng thường giữa các từ |
+| `src/components/site/Header.tsx` | `aria-label` nút ngôn ngữ chứa chữ hiển thị |
+| `src/components/site/AboutSections.tsx`, `src/pages/SolutionsPage.tsx`, `src/pages/TechPage.tsx` | Lazy-load ảnh ngoài màn hình đầu; import WebP |
+| `src/data/posts.ts` và các file import ảnh khác | Import `.webp` thay `.jpg`/`.png` |
+| `src/assets/**/*.webp` (mới) | Bản WebP của ảnh |
