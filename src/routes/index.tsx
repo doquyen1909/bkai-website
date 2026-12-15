@@ -2,8 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { HeroScrollytelling } from "@/components/site/HeroScrollytelling";
 import { AboutSections } from "@/components/site/AboutSections";
-import { SectionIndicator, type NavSectionItem } from "@/components/site/SectionIndicator";
-import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,17 +25,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { t } = useI18n();
 
-  const homeSections: NavSectionItem[] = [
-    { id: "tong-quan", label: t.homeSections.overview, dark: true },
-    { id: "gioi-thieu", label: t.homeSections.about },
-    { id: "hanh-trinh", label: t.homeSections.journey },
-    { id: "gia-tri", label: t.homeSections.values },
-    { id: "tieu-chuan", label: t.homeSections.standards },
-    { id: "doi-ngu", label: t.homeSections.team },
-    { id: "khach-hang", label: t.homeSections.clients },
-  ];
 
   // Vào thẳng /#anchor (hoặc redirect từ /ve-bkai): cuộn tới section sau khi trang đã dựng xong
   useEffect(() => {
@@ -60,7 +48,6 @@ function Index() {
     <>
       <HeroScrollytelling />
       <AboutSections />
-      <SectionIndicator sections={homeSections} ariaLabel={t.homeSections.ariaLabel} />
     </>
   );
 }

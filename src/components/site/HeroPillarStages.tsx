@@ -89,12 +89,12 @@ export const IotCircuitStage = memo(function IotCircuitStage({ opacity, progress
   const scale = 0.96 + progress * 0.06 + exit * 0.22;
 
   const traces = [
-    { d: "M 0 210 H 210 L 270 270 H 410", len: 520, node: { x: 410, y: 270, label: "SENSOR" } },
-    { d: "M 0 360 H 330", len: 330, node: { x: 330, y: 360, label: "PLC BUS" } },
-    { d: "M 0 510 H 210 L 270 450 H 410", len: 520, node: { x: 410, y: 450, label: "EDGE IO" } },
-    { d: "M 1440 210 H 1230 L 1170 270 H 1030", len: 520, node: { x: 1030, y: 270, label: "ACTUATOR" } },
-    { d: "M 1440 360 H 1110", len: 330, node: { x: 1110, y: 360, label: "IOT GW" } },
-    { d: "M 1440 510 H 1230 L 1170 450 H 1030", len: 520, node: { x: 1030, y: 450, label: "SCADA" } },
+    { d: "M 0 210 H 120 L 180 270 H 260", len: 290, node: { x: 260, y: 270, label: "SENSOR" } },
+    { d: "M 0 360 H 200", len: 200, node: { x: 200, y: 360, label: "PLC BUS" } },
+    { d: "M 0 510 H 120 L 180 450 H 260", len: 290, node: { x: 260, y: 450, label: "EDGE IO" } },
+    { d: "M 1440 210 H 1320 L 1260 270 H 1180", len: 290, node: { x: 1180, y: 270, label: "ACTUATOR" } },
+    { d: "M 1440 360 H 1240", len: 200, node: { x: 1240, y: 360, label: "IOT GW" } },
+    { d: "M 1440 510 H 1320 L 1260 450 H 1180", len: 290, node: { x: 1180, y: 450, label: "SCADA" } },
   ];
 
   return (
