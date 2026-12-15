@@ -73,9 +73,13 @@ export function TechPage() {
             </Reveal>
             <Reveal delay={80} className="mt-12">
               <h3 className="h-sub">{c.devicesSubTitle}</h3>
-              <p className="text-body mt-3 text-muted-foreground">{c.devicesSubDesc}</p>
+              {c.devicesSubDesc && <p className="text-body mt-3 text-muted-foreground">{c.devicesSubDesc}</p>}
             </Reveal>
             <Rows rows={c.deviceRows} />
+            <Reveal delay={80} className="mt-10">
+              <h4 className="h-item">{c.devicesPrincipleLabel}</h4>
+              <p className="text-body mt-2.5 text-muted-foreground">{c.devicesPrinciple}</p>
+            </Reveal>
           </div>
           <Reveal variant="curtain" className="lg:-mr-[calc((100vw-min(100vw,1440px))/2+clamp(20px,8.33vw,120px))]">
             <img
