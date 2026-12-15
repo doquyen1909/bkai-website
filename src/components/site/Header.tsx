@@ -67,6 +67,7 @@ function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [sub, setSub] = useState<string | null>(null);
   const { t, lp } = useI18n();
 
   const navItems: NavItem[] = [
@@ -183,22 +184,59 @@ export function Header() {
       {open && (
         <div id="mobile-menu" className="border-t lg:hidden">
           <div className="container-bk flex flex-col py-3">
-            {navItems.map((item) => (
-              <Link
-                key={item.to + (item.hash ?? "")}
-                to={item.to}
-                {...(item.hash ? { hash: item.hash } : {})}
-                onClick={() => {
-                  setOpen(false);
-                  if (item.hash) scrollToHash(item.hash);
-                }}
-                className="py-3 text-[15px]"
-                activeOptions={item.to === "/" ? { exact: true, includeHash: true } : {}}
-                activeProps={{ className: "text-primary" }}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {navItems.map((item) => {
+              const expanded = sub === item.label;
+              const subId = `mobile-sub-${item.to.replace(/\W+/g, "") || "home"}`;
+              return (
+                <div key={item.to + (item.hash ?? "")}>
+                  <div className="flex items-center justify-between">
+                    <Link
+                      to={item.to}
+                      {...(item.hash ? { hash: item.hash } : {})}
+                      onClick={() => {
+                        setOpen(false);
+                        if (item.hash) scrollToHash(item.hash);
+                      }}
+                      className="flex-1 py-3 text-[15px]"
+                      activeOptions={item.to === "/" ? { exact: true, includeHash: true } : {}}
+                      activeProps={{ className: "text-primary" }}
+                    >
+                      {item.label}
+                    </Link>
+                    {item.children && (
+                      <button
+                        type="button"
+                        onClick={() => setSub(expanded ? null : item.label)}
+                        aria-expanded={expanded}
+                        aria-controls={subId}
+                        aria-label={item.label}
+                        className="grid size-11 place-items-center"
+                      >
+                        <ChevronDown size={16} className={`transition-transform ${expanded ? "rotate-180" : ""}`} />
+                      </button>
+                    )}
+                  </div>
+                  {item.children && expanded && (
+                    <div id={subId} className="mb-2 flex flex-col border-l pl-4">
+                      {item.children.map((c) => (
+                        <Link
+                          key={c.to + (c.hash ?? c.label)}
+                          to={c.to}
+                          {...(c.hash ? { hash: c.hash } : {})}
+                          onClick={() => {
+                            setOpen(false);
+                            if (c.to === "/" || c.to === "/en") scrollToHash(c.hash);
+                          }}
+                          className="py-2.5 text-[14px] text-muted-foreground hover:text-primary"
+                        >
+                          {c.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
             <Link
               to={lp("/lien-he")}
               onClick={() => setOpen(false)}
