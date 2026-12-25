@@ -21,7 +21,6 @@ import { Route as EnGiaiPhapRouteImport } from './routes/en/giai-phap'
 import { Route as EnHoatDongRouteImport } from './routes/en/hoat-dong'
 import { Route as EnLienHeRouteImport } from './routes/en/lien-he'
 import { Route as HoatDongSlugRouteImport } from './routes/hoat-dong_.$slug'
-import { Route as PreviewHeSinhThaiRouteImport } from './routes/preview.he-sinh-thai'
 import { Route as EnHoatDongSlugRouteImport } from './routes/en/hoat-dong_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -84,11 +83,6 @@ const HoatDongSlugRoute = HoatDongSlugRouteImport.update({
   path: '/hoat-dong/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PreviewHeSinhThaiRoute = PreviewHeSinhThaiRouteImport.update({
-  id: '/preview/he-sinh-thai',
-  path: '/preview/he-sinh-thai',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const EnHoatDongSlugRoute = EnHoatDongSlugRouteImport.update({
   id: '/en/hoat-dong_/$slug',
   path: '/en/hoat-dong/$slug',
@@ -107,7 +101,6 @@ export interface FileRoutesByFullPath {
   '/en/hoat-dong': typeof EnHoatDongRoute
   '/en/lien-he': typeof EnLienHeRoute
   '/hoat-dong/$slug': typeof HoatDongSlugRoute
-  '/preview/he-sinh-thai': typeof PreviewHeSinhThaiRoute
   '/en/': typeof EnIndexRoute
   '/en/hoat-dong/$slug': typeof EnHoatDongSlugRoute
 }
@@ -123,7 +116,6 @@ export interface FileRoutesByTo {
   '/en/hoat-dong': typeof EnHoatDongRoute
   '/en/lien-he': typeof EnLienHeRoute
   '/hoat-dong/$slug': typeof HoatDongSlugRoute
-  '/preview/he-sinh-thai': typeof PreviewHeSinhThaiRoute
   '/en': typeof EnIndexRoute
   '/en/hoat-dong/$slug': typeof EnHoatDongSlugRoute
 }
@@ -140,7 +132,6 @@ export interface FileRoutesById {
   '/en/hoat-dong': typeof EnHoatDongRoute
   '/en/lien-he': typeof EnLienHeRoute
   '/hoat-dong_/$slug': typeof HoatDongSlugRoute
-  '/preview/he-sinh-thai': typeof PreviewHeSinhThaiRoute
   '/en/': typeof EnIndexRoute
   '/en/hoat-dong_/$slug': typeof EnHoatDongSlugRoute
 }
@@ -158,7 +149,6 @@ export interface FileRouteTypes {
     | '/en/hoat-dong'
     | '/en/lien-he'
     | '/hoat-dong/$slug'
-    | '/preview/he-sinh-thai'
     | '/en/'
     | '/en/hoat-dong/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -174,7 +164,6 @@ export interface FileRouteTypes {
     | '/en/hoat-dong'
     | '/en/lien-he'
     | '/hoat-dong/$slug'
-    | '/preview/he-sinh-thai'
     | '/en'
     | '/en/hoat-dong/$slug'
   id:
@@ -190,7 +179,6 @@ export interface FileRouteTypes {
     | '/en/hoat-dong'
     | '/en/lien-he'
     | '/hoat-dong_/$slug'
-    | '/preview/he-sinh-thai'
     | '/en/'
     | '/en/hoat-dong_/$slug'
   fileRoutesById: FileRoutesById
@@ -207,7 +195,6 @@ export interface RootRouteChildren {
   EnHoatDongRoute: typeof EnHoatDongRoute
   EnLienHeRoute: typeof EnLienHeRoute
   HoatDongSlugRoute: typeof HoatDongSlugRoute
-  PreviewHeSinhThaiRoute: typeof PreviewHeSinhThaiRoute
   EnIndexRoute: typeof EnIndexRoute
   EnHoatDongSlugRoute: typeof EnHoatDongSlugRoute
 }
@@ -298,13 +285,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HoatDongSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/preview/he-sinh-thai': {
-      id: '/preview/he-sinh-thai'
-      path: '/preview/he-sinh-thai'
-      fullPath: '/preview/he-sinh-thai'
-      preLoaderRoute: typeof PreviewHeSinhThaiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/en/hoat-dong_/$slug': {
       id: '/en/hoat-dong_/$slug'
       path: '/en/hoat-dong/$slug'
@@ -327,7 +307,6 @@ const rootRouteChildren: RootRouteChildren = {
   EnHoatDongRoute: EnHoatDongRoute,
   EnLienHeRoute: EnLienHeRoute,
   HoatDongSlugRoute: HoatDongSlugRoute,
-  PreviewHeSinhThaiRoute: PreviewHeSinhThaiRoute,
   EnIndexRoute: EnIndexRoute,
   EnHoatDongSlugRoute: EnHoatDongSlugRoute,
 }

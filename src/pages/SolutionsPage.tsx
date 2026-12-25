@@ -7,7 +7,7 @@ import { useActiveStep, useInViewReplay, Reveal, StickySteps } from "@/component
 import { useI18n } from "@/lib/i18n";
 import aiCore from "@/assets/ai-core.webp";
 import platform from "@/assets/automation-platform.webp";
-import ecosystem from "@/assets/ecosystem.webp";
+import { EcosystemInfographic } from "@/components/site/EcosystemInfographic";
 import training from "@/assets/training.webp";
 import team from "@/assets/team.webp";
 import iot from "@/assets/iot-devices.webp";
@@ -223,7 +223,7 @@ const STEP_ICONS = [Search, Settings2, Repeat];
 const VALUE_ICONS = [Layers, Database, Sparkles];
 
 export function SolutionsPage() {
-  const { t, lp } = useI18n();
+  const { t, lp, lang } = useI18n();
   const s = t.solutions;
 
   const problems = s.problems.map((item, i) => ({ ...item, icon: PROBLEM_ICONS[i] ?? BarChart3 }));
@@ -273,9 +273,9 @@ export function SolutionsPage() {
         <Reveal variant="rise" delay={120}>
           <p className="mt-4 lead !text-on-navy-soft">{s.ecosystemDesc}</p>
         </Reveal>
-        <Reveal variant="curtain" className="my-14 rounded-lg">
-          <img {...responsiveImg(ecosystem, "(min-width: 1440px) 1280px, 100vw")} alt={s.ecosystemImgAlt} loading="lazy" decoding="async" className="w-full" />
-        </Reveal>
+        <div className="my-14">
+          <EcosystemInfographic lang={lang} />
+        </div>
         <SolutionChapters groups={groups} linkLabel={s.viewIotPlatform} />
       </Section>
 
