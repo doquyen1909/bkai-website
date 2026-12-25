@@ -394,7 +394,7 @@ section[id] { scroll-margin-top: 8rem; }
   to { transform: scaleX(1); }
 }
 
-/* Triển khai dự án: dòng đang ở giữa màn hình nổi lên, có vạch xanh chạy trên đầu; ảnh thu chậm khi hiện */
+/* Thiết kế hệ thống theo yêu cầu: dòng đang ở giữa màn hình nổi lên, có vạch xanh chạy trên đầu; ảnh đổi theo dòng đang đọc */
 .deploy-bar { transform: scaleX(0); }
 @media (prefers-reduced-motion: no-preference) {
   .deploy-bar { transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
@@ -403,8 +403,26 @@ section[id] { scroll-margin-top: 8rem; }
   .deploy-row[data-active] .deploy-num { transform: translateX(4px); }
   @media (min-width: 1024px) {
     .deploy-row { transition: opacity 0.5s ease; }
-    .deploy-rows .deploy-row:not([data-active]) { opacity: 0.45; }
+    .deploy-rows .deploy-row:not([data-active]) { opacity: 0.72; }
   }
   [data-reveal] .deploy-img { transform: scale(1.1); transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
   [data-shown] .deploy-img { transform: none; }
+}
+/* Ảnh của section này: các ảnh chồng nhau, ảnh ứng với dòng đang đọc hiện rõ */
+.deploy-shot { opacity: 0; }
+.deploy-shot[data-active] { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .deploy-shot { transform: scale(1.04); transition: opacity 0.7s ease, transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .deploy-shot[data-active] { transform: none; }
+}
+
+
+/* ===== Infographic hệ sinh thái: vệt dữ liệu chạy theo chiều luồng (chỉ stroke-dashoffset) ===== */
+.eco-dash { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .eco-dash { opacity: 0.9; stroke-dasharray: 5 22; animation: eco-dash 1.6s linear infinite; }
+}
+@keyframes eco-dash {
+  from { stroke-dashoffset: 27; }
+  to { stroke-dashoffset: 0; }
 }

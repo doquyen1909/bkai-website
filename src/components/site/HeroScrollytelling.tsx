@@ -527,7 +527,15 @@ export function HeroScrollytelling() {
               <span>{t.hero.act2Eyebrow}</span>
               <span className="h-px w-6 bg-[#38bdf8]/60" />
             </p>
-            <h2 className="max-w-[780px] text-[30px] font-semibold leading-[1.22] tracking-[-0.025em] sm:text-[40px] lg:text-[44px] xl:text-[52px]">
+            {/* Dòng 2 dài (EN "TRANSFORMATION" ≈ 9.4em) phải nằm gọn trong vòng quỹ đạo:
+                đường kính vòng = min(39.6vw, 71.25svh), nên cỡ chữ co theo cả chiều rộng lẫn chiều cao. */}
+            <h2
+              className={`max-w-[780px] text-[30px] font-semibold leading-[1.22] tracking-[-0.025em] sm:text-[40px] ${
+                t.hero.act2Line2.length > 13
+                  ? "lg:text-[length:min(52px,3.4vw,6.2svh)]"
+                  : "lg:text-[44px] xl:text-[52px]"
+              }`}
+            >
               <span className="block sm:whitespace-nowrap">
                 <SplitText text={t.hero.act2Line1} state={actLastState} staggerMs={14} />
               </span>{" "}

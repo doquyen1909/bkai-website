@@ -9,7 +9,6 @@ import { useI18n } from "@/lib/i18n";
 import team from "@/assets/team.webp";
 import training from "@/assets/training.webp";
 import fdi from "@/assets/milestone-2026-nawa.webp";
-import restructure from "@/assets/milestone-2025-restructure.webp";
 import nawa from "@/assets/clients/client-nawa.webp";
 import daeha from "@/assets/clients/client-daeha-cable.webp";
 import nhatthong from "@/assets/clients/client-nhat-thong.webp";
@@ -54,7 +53,6 @@ const STANDARD_ICONS = [ShieldCheck, Lock, Gauge];
 const TEAM_ICONS = [Briefcase, Cpu];
 /** Ảnh minh họa theo thứ tự mốc trong Hành trình (0 = 2019, 1 = 2025, 2 = 2026) */
 const MILESTONE_IMAGES: Record<number, { src: string; aspect: string }> = {
-  1: { src: restructure, aspect: "aspect-[16/9]" },
   2: { src: fdi, aspect: "aspect-[16/10]" },
 };
 

@@ -17,6 +17,10 @@ import hdt1 from "@/assets/posts/hdt-1.webp";
 import hdt2 from "@/assets/posts/hdt-2.webp";
 import hdt3 from "@/assets/posts/hdt-3.webp";
 import hdt4 from "@/assets/posts/hdt-4.webp";
+import nn2 from "@/assets/posts/nn-2.webp";
+import nn3 from "@/assets/posts/nn-3.webp";
+import nn4 from "@/assets/posts/nn-4.webp";
+import nn6 from "@/assets/posts/nn-6.webp";
 import type { Locale } from "@/lib/translations";
 import { keepViPhrasesDeep } from "@/lib/vi-wrap";
 
@@ -50,6 +54,41 @@ export type LocalizedPost = PostCopy & {
 
 export const POSTS: Post[] = [
   {
+    slug: "mo-rong-iot-ai-nong-nghiep-cong-nghe-cao",
+    title: "Mở rộng giải pháp IoT và AI từ nhà máy đến nông nghiệp công nghệ cao",
+    date: "12/12/2026",
+    excerpt:
+      "BKAI khảo sát thực tế hai doanh nghiệp trồng rau thủy canh và nuôi trồng tảo xoắn, đưa nền tảng IoT và AI từ nhà máy sang nông nghiệp công nghệ cao.",
+    cover: nn2,
+    intro:
+      "Đội ngũ kỹ thuật BKAI đã khảo sát thực tế tại hai doanh nghiệp hoạt động trong lĩnh vực trồng rau thủy canh, sản xuất nông sản và nuôi trồng, sản xuất tảo xoắn.",
+    body: ["Chuyến khảo sát hướng đến xây dựng lộ trình chuyển đổi số toàn diện cho doanh nghiệp thông qua:"],
+    list: [
+      "Chuẩn hóa quy trình vận hành và xây dựng hệ thống thông tin quản lý.",
+      "Ứng dụng nền tảng IoT để thu thập dữ liệu quan trắc môi trường, giám sát và điều khiển hệ thống nuôi trồng.",
+      "Tích hợp AI để phân tích dữ liệu, xác định điều kiện nuôi trồng tối ưu, hướng đến nâng cao năng suất và chất lượng sản phẩm.",
+    ],
+    outro:
+      "Chuyến khảo sát mở rộng phạm vi ứng dụng hệ sinh thái công nghệ do BKAI phát triển, từ thiết bị phần cứng IoT đến phần mềm tích hợp AI, từ sản xuất công nghiệp sang nông nghiệp và nuôi trồng thủy sinh công nghệ cao. Dù là nhà máy hay trang trại, BKAI giữ triết lý “Process First, Tools Follow”: quy trình vận hành bài bản, hệ thống thông tin quản lý khoa học và số hóa dữ liệu có chọn lọc là nền tảng để công nghệ và AI phát huy giá trị.",
+    images: [nn3, nn4, nn6],
+    facebook: "https://www.facebook.com/share/p/19vCQGWiXA/",
+    en: {
+      title: "Extending IoT and AI Solutions from Factories to High-Tech Agriculture",
+      excerpt:
+        "BKAI conducted on-site assessments at two businesses engaged in hydroponic vegetable farming and spirulina cultivation, extending its IoT and AI platform from manufacturing to high-tech agriculture.",
+      intro:
+        "BKAI's engineering team conducted on-site assessments at two businesses engaged in hydroponic vegetable farming, agricultural production, and spirulina cultivation and production.",
+      body: ["The assessments aim to build a comprehensive digital transformation roadmap for each business through:"],
+      list: [
+        "Standardizing operational processes and building a management information system.",
+        "Applying the IoT platform to collect environmental monitoring data and to monitor and control cultivation systems.",
+        "Integrating AI to analyze data and identify optimal growing conditions, with the aim of improving productivity and product quality.",
+      ],
+      outro:
+        "The assessments extend the application of BKAI's in-house technology ecosystem, from IoT hardware to AI-integrated software, and from industrial manufacturing to high-tech agriculture and aquaculture. Whether on a factory floor or a farm, BKAI follows the principle “Process First, Tools Follow”: well-structured operational processes, a sound management information system and selective data digitalization form the foundation that allows technology and AI to deliver value.",
+    },
+  },
+  {
     slug: "dong-hanh-chuan-hoa-so-hoa-ai-hoa",
     title: "Đồng hành cùng doanh nghiệp: chuẩn hóa, số hóa và AI hóa",
     date: "17/09/2026",
@@ -67,17 +106,17 @@ export const POSTS: Post[] = [
     images: [ch2, ch3, ch4],
     facebook: "https://www.facebook.com/share/p/19mBUXT2Qw/",
     en: {
-      title: "BKAI Launches an Operational Improvement Project in the Textile and Garment Industry",
+      title: "Supporting Businesses through Standardization, Digitalization and AI Integration",
       excerpt:
-        "BKAI kicked off an operational improvement project for a Textile & Garment manufacturer, progressing from process standardization to digitization, automation, and AI.",
+        "BKAI launched an operational improvement project for a textile and garment manufacturer, progressing from process improvement to digitalization, automation and AI integration.",
       intro:
-        "BKAI officially kicked off an operational improvement engagement for a textile and garment company, launching an end-to-end journey: process analysis and standardization, digitization, automation, and AI integration.",
+        "BKAI officially launched an operational improvement project for a textile and garment manufacturer, beginning a comprehensive partnership that covers process analysis and improvement, digitalization, automation and AI integration.",
       body: [
-        "At BKAI, transformation never starts by buying another tool—it starts with processes and data. Standardized workflows form the foundation, digital infrastructure makes data ready, automation frees up resources, and AI gradually becomes a long-term growth capability.",
-        "A highlight of this project is BKAI's in-house digitization and IoT platform—engineered from hardware to software for real factory-floor problems—helping enterprises build data collection and governance capabilities at an accessible investment level.",
+        "For BKAI, transformation does not begin with purchasing more tools; it begins with processes and data. Standardized processes form the foundation, digital infrastructure makes data ready for use, automation frees up resources, and AI gradually becomes a capability that supports long-term growth.",
+        "A distinctive feature of the project is the digitalization and IoT platform developed in-house by BKAI, from hardware to software, to address practical challenges in the factory. This allows the business to build data collection and data management capabilities step by step with a more suitable level of investment, lowering the initial barriers to digital transformation infrastructure.",
       ],
       outro:
-        "BKAI acts as a long-term partner: pinpointing bottlenecks together, standardizing operations, building the data foundation, and placing technology where it delivers measurable impact.",
+        "BKAI takes the role of a long-term partner: working with each business to identify bottlenecks, standardize operations, build a data foundation and apply technology where it creates value. Standardization improves operations. Digitalization enhances visibility and control. AI integration builds new operational capabilities.",
     },
   },
   {
@@ -102,21 +141,19 @@ export const POSTS: Post[] = [
     images: [mt2, mt3, mt4],
     facebook: "https://www.facebook.com/share/p/1BtJczdcBG/",
     en: {
-      title: "BKAI Weekly Highlights: Partnerships, Consulting and Training",
+      title: "A Week of Collaboration and Value Creation",
       excerpt:
-        "A dynamic week of partner exchanges alongside digitization and AI consulting and training programs for manufacturing and trading enterprises.",
+        "A week of partner engagement, consulting and training on digitalization and AI integration for manufacturing and trading enterprises.",
       intro:
-        "An energetic week at BKAI: connecting with partners on new collaboration opportunities while delivering hands-on consulting, training, and digitization & AI roadmaps for manufacturing and trading businesses.",
-      body: [
-        "BKAI does more than drop software, devices, or AI tools into an organization. Following our “Process first, tools next” philosophy, we start by understanding and standardizing real operations before building a tailored data, automation, and AI foundation. In every engagement, we help enterprises:",
-      ],
+        "An eventful week at BKAI: engaging with partners to discuss collaboration opportunities, while delivering consulting, training and guidance on digitalization and AI integration for manufacturing and trading enterprises.",
+      body: ["BKAI does more than introduce another software system, device or AI tool into a business. Guided by the philosophy “Process First, Tools Follow”, BKAI begins by understanding and standardizing actual processes, then progressively builds data foundations, automation and AI suited to each organization's operational capabilities. In each engagement, BKAI aims to help businesses:"],
       list: [
-        "Master operational processes and systematically eliminate waste.",
-        "Own their data, technology, automation, and AI instead of relying on fragmented tools.",
-        "Build internal team capability to operate, improve, and scale independently after handover.",
+        "Take ownership of operational processes and progressively eliminate waste.",
+        "Take ownership of data, technology, automation and AI rather than relying on fragmented solutions.",
+        "Develop internal teams' capabilities to operate, improve and grow independently after the project.",
       ],
       outro:
-        "For BKAI, digital and AI transformation is a long-term partnership—from diagnosis and standardization to deployment and continuous improvement. The most lasting value is not the technology handed over, but the capability your team owns afterward.",
+        "For BKAI, digital transformation and AI integration are a long-term partnership, from diagnosis and standardization to implementation, maintenance and improvement. The most lasting value is not the technology handed over, but the capabilities each business masters after every engagement.",
     },
   },
   {
@@ -144,23 +181,21 @@ export const POSTS: Post[] = [
     images: [fdi2, fdi3, fdi4],
     facebook: "https://www.facebook.com/share/p/1XkCdzqgPk/",
     en: {
-      title: "AI Transformation Project with a Japanese Manufacturer",
+      title: "First Project Milestone with a Japanese FDI Enterprise",
       excerpt:
-        "Deploying the first module of BKAI's AI-oriented digital transformation program for a Japanese precision machining company.",
+        "BKAI implemented the first module of a digital transformation program focused on AI integration for a Japanese precision machining company.",
       intro:
-        "BKAI representatives alongside our specialist team (Dr. Nguyen Thi Minh Chau) launched the first module of our “AI-Oriented Digital Transformation” program for a Japanese precision machining manufacturer.",
-      body: [
-        "Rather than teaching isolated AI tools, BKAI focuses on embedding AI directly into day-to-day operational workflows:",
-      ],
+        "BKAI representatives and the expert team (Dr. Nguyen Thi Minh Chau) implemented the first module of the program “AI-Oriented Digital Transformation for Businesses” for a Japanese precision machining company.",
+      body: ["Beyond guidance on using AI tools, BKAI focuses on making AI an integral part of operational processes:"],
       list: [
-        "Build a role-by-role AI Capability Map across the factory.",
-        "Japan has Kaizen for processes; BKAI brings Kaizen for AI—continuously refining how factory personnel collaborate with AI.",
-        "Deliver dual value: standardized processes alongside measurable AI productivity.",
-        "Equip department key personnel with tailored AI foundations, KPIs, and evaluation criteria.",
-        "Establish a practical AI adoption roadmap aligned with manufacturing realities.",
+        "Building an AI Map for each job position.",
+        "The Japanese have Kaizen for processes. BKAI brings Kaizen to AI: continuously improving how factory personnel work alongside AI.",
+        "Creating dual value: standardizing processes and improving the effectiveness of AI applications.",
+        "Developing AI foundations for Key Persons in each department through dedicated KPIs and evaluation criteria.",
+        "Establishing an AI application roadmap suited to the specific characteristics of manufacturing businesses.",
       ],
       outro:
-        "Standardize so AI understands the process; apply AI so the process keeps getting better. This marks the first step in turning AI from a side tool into a core operational capability.",
+        "Standardize so AI understands the process. Apply AI so the process keeps improving. This is the first step in turning AI from a supporting tool into a new operational capability for the business.",
     },
   },
   {
@@ -184,20 +219,20 @@ export const POSTS: Post[] = [
     images: [vuca2, vuca3],
     facebook: "https://www.facebook.com/share/p/1bbaXsd5BY/",
     en: {
-      title: "BKAI Visits Vietnam Smart Factory Pavilion 2026",
+      title: "Learning from Practice, Preparing for the VUCA Era",
       excerpt:
-        "The BKAI team visited the Vietnam Smart Factory Pavilion 2026 (VSE) to track industry trends, connect with manufacturers, and sharpen adaptability in the VUCA era.",
+        "The BKAI team visited the Vietnam Smart Factory Pavilion 2026 (VSE) to explore industry trends, connect with businesses and strengthen adaptability in the VUCA era.",
       intro:
-        "The BKAI team visited the Vietnam International Hardware & Hand Tools Expo 2026, focusing on the Vietnam Smart Factory Pavilion 2026 (VSE).",
-      body: ["More than a technology showcase, the visit gave our team an opportunity to:"],
+        "The BKAI team visited the Vietnam International Hardware and Hand Tools Expo 2026, with a particular focus on the Vietnam Smart Factory Pavilion 2026 (VSE).",
+      body: ["The visit was more than a technology tour; it was also an opportunity for the team to:"],
       list: [
-        "Stay current on smart factory, industrial automation, and manufacturing trends.",
-        "Observe live demonstrations and exchange insights directly with industry peers.",
-        "Gather practical field experience to enrich our consulting and engineering solutions.",
-        "Strengthen adaptability, creativity, and agility in a VUCA business landscape.",
+        "Keep up with trends in smart factories, automation and manufacturing technology.",
+        "Observe, exchange views and connect directly with businesses in the industry.",
+        "Broaden perspectives and gain practical experience for consulting and solution implementation.",
+        "Strengthen adaptability, creativity and operational flexibility in the VUCA context.",
       ],
       outro:
-        "BKAI believes enterprise growth starts with growing people. Investing in field learning builds a team that continuously evolves and brings fresh insight to every factory consulting, automation, and AI project.",
+        "BKAI believes that business development begins with people development. Dedicating time to learning and hands-on experience is how the company builds a team that keeps improving and is ready to apply new knowledge to process consulting, automation and AI solutions for factories.",
     },
   },
   {
@@ -223,18 +258,16 @@ export const POSTS: Post[] = [
     en: {
       title: "BKAI Weekly Highlights: On-site Consulting and Digitalization",
       excerpt:
-        "On-site audits, machine data digitization, and process standardization consulting across textile, printing & packaging, and smokeless charcoal manufacturers.",
+        "BKAI conducted on-site assessments, machine data digitalization and process standardization consulting for textile, printing and packaging, and smokeless charcoal manufacturers.",
       intro:
-        "This past week, BKAI advanced multiple manufacturing digital transformation projects—conducting shop-floor audits, digitizing machine data, and advising on process standardization for textile, printing & packaging, and smokeless charcoal producers.",
-      body: [
-        "In parallel, AI-integrated automation solutions were engineered and proposed to boost throughput, optimize costs, and reduce manual dependency, following our proven roadmap:",
-      ],
+        "Over the past week, BKAI continued to advance digital transformation projects for manufacturers, conducting on-site assessments, digitalizing machine and equipment data, and providing operational process standardization consulting for textile and garment, printing and packaging, and smokeless charcoal manufacturers.",
+      body: ["In parallel, AI-integrated automation solutions were researched and proposed to improve operational efficiency, optimize costs and reduce dependence on personnel. Implementation activities follow the roadmap:"],
       list: [
-        "Diagnose – Train & Consult – Optimize.",
-        "Build a sustainable operating foundation ready for digital transformation.",
+        "Diagnosis – Training and Consulting – Optimization.",
+        "Building a sustainable operational foundation ready for digital transformation.",
       ],
       outro:
-        "BKAI remains committed to accompanying Vietnamese manufacturers on their journey toward operational excellence.",
+        "BKAI continues to support Vietnamese manufacturers in strengthening capabilities and optimizing operations.",
     },
   },
 ];

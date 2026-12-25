@@ -91,6 +91,17 @@ const PHRASES = [
   "vận hành",
   "doanh nghiệp",
   "ưu tiên",
+  "sẵn sàng",
+  "thực tiễn",
+  "nông nghiệp",
+  "nông sản",
+  "thủy canh",
+  "tảo xoắn",
+  "phần cứng",
+  "ngoại quan",
+  "hư hỏng",
+  "cán bộ",
+  "AI hóa",
 ].sort((a, b) => b.split(" ").length - a.split(" ").length);
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

@@ -2,11 +2,33 @@ import { responsiveImg } from "@/lib/responsive-image";
 import { Link } from "@tanstack/react-router";
 import { Reveal } from "@/components/site/Scrolly";
 import { SectionTitle } from "@/components/site/Blocks";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Clock } from "lucide-react";
+import type { ReactNode } from "react";
 import { POSTS, localizePost, type Post } from "@/data/posts";
 import { PostCard } from "@/components/site/PostCard";
 import { useI18n } from "@/lib/i18n";
 
+
+/** Khoảng 220 từ mỗi phút, tối thiểu 1 phút. */
+function readingMinutes(parts: string[]): number {
+  const words = parts.join(" ").split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 220));
+}
+
+/** Ảnh trong bài: rộng bằng cột chữ, ảnh dọc được cắt giữa để không quá cao. */
+function Figure({ src, alt }: { src: string; alt: string }) {
+  return (
+    <Reveal variant="curtain">
+      <img
+        {...responsiveImg(src, "(min-width: 768px) 720px, 100vw")}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        className="aspect-[4/3] w-full object-cover md:aspect-[3/2]"
+      />
+    </Reveal>
+  );
+}
 
 export function ArticlePage({ raw }: { raw: Post }) {
   const { lang, t, lp } = useI18n();
@@ -14,12 +36,44 @@ export function ArticlePage({ raw }: { raw: Post }) {
   const related = POSTS.filter((x) => x.slug !== p.slug)
     .slice(0, 3)
     .map((x) => localizePost(x, lang));
+  const minutes = readingMinutes([p.intro, ...p.body, ...(p.list ?? []), p.outro]);
+
+  // Nội dung chia thành khối; ảnh xen giữa các khối như bài báo, ảnh dư xếp cuối bài.
+  const parts: ReactNode[] = [
+    ...p.body.map((text) => (
+      <p key={text} className="text-[17px] leading-[1.75] text-pretty">
+        {text}
+      </p>
+    )),
+    ...(p.list
+      ? [
+          <ul key="list" className="flex flex-col gap-3 bg-secondary px-6 py-6 text-[16px] leading-[1.65] md:px-8 md:py-7">
+            {p.list.map((x) => (
+              <li key={x} className="relative pl-5 text-pretty">
+                <span className="absolute left-0 top-[0.68em] size-[6px] rounded-full bg-primary" aria-hidden="true" />
+                {x}
+              </li>
+            ))}
+          </ul>,
+        ]
+      : []),
+    <p key="outro" className="text-[17px] leading-[1.75] text-pretty">
+      {p.outro}
+    </p>,
+  ];
+  const inline = Math.min(p.images.length, parts.length);
+  const blocks = parts.flatMap((node, i) =>
+    i < inline
+      ? [node, <Figure key={p.images[i]} src={p.images[i]!} alt={`${p.title} – ${t.activities.photoLabel} ${i + 2}`} />]
+      : [node],
+  );
+  const rest = p.images.slice(inline);
 
   return (
     <>
-      <article className="bg-background py-[72px] pb-24">
-        <div className="mx-auto flex max-w-[840px] flex-col gap-6 px-5">
-          <nav aria-label="Breadcrumb" className="text-[15px] text-muted-foreground">
+      <article className="bg-background pt-10 pb-24 md:pt-14">
+        <div className="mx-auto max-w-[1040px] md:px-5 lg:px-0">
+          <nav aria-label="Breadcrumb" className="px-5 text-[15px] text-muted-foreground md:px-0">
             <Link to={lp("/")} className="hover:text-foreground">
               {t.common.home}
             </Link>
@@ -30,42 +84,42 @@ export function ArticlePage({ raw }: { raw: Post }) {
             <span className="mx-2.5">/</span>
             <span className="text-foreground">{p.title}</span>
           </nav>
-          <p className="text-[13px] text-muted-foreground">
-            {t.activities.publishedDate} {p.date}
-          </p>
-          <h1 className="text-[34px] font-medium leading-[1.14] tracking-[-0.03em] text-balance md:text-[44px]">
-            {p.title}
-          </h1>
-          <Reveal variant="curtain">
-            <img {...responsiveImg(p.cover, "(min-width: 1024px) 900px, 100vw")} alt={p.title} className="aspect-[16/10] w-full object-cover" />
+          <Reveal variant="curtain" className="mt-6 md:mt-8">
+            <img
+              {...responsiveImg(p.cover, "(min-width: 1080px) 1040px, 100vw")}
+              alt={p.title}
+              className="aspect-[4/3] w-full object-cover md:aspect-[16/8]"
+            />
           </Reveal>
-          <p className="text-[19px] font-medium leading-[1.5]">{p.intro}</p>
-          {p.body.map((text) => (
-            <p key={text} className="text-[16px] leading-[1.7]">
-              {text}
+          {/* Dải tiêu đề: tiêu đề, ngày đăng, thời gian đọc và đoạn mở đầu trên nền navy */}
+          <header className="bg-navy px-5 py-9 text-on-navy md:px-12 md:py-12">
+            <h1 className="max-w-[820px] text-[30px] font-medium leading-[1.16] tracking-[-0.025em] text-balance md:text-[40px]">
+              {p.title}
+            </h1>
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-on-navy-soft">
+              <span>
+                {t.activities.publishedDate} {p.date}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock size={15} aria-hidden="true" />
+                {t.activities.readingTime.replace("{n}", String(minutes))}
+              </span>
+            </div>
+            <p className="mt-7 max-w-[760px] border-t border-white/15 pt-7 text-[18px] leading-[1.6] text-pretty md:text-[19px]">
+              {p.intro}
             </p>
-          ))}
-          {p.list && (
-            <ul className="flex list-disc flex-col gap-2 pl-6 text-[16px] leading-[1.7]">
-              {p.list.map((x) => (
-                <li key={x}>{x}</li>
+          </header>
+        </div>
+        <div className="mx-auto mt-12 flex max-w-[720px] flex-col gap-7 px-5 md:mt-16 md:px-0">
+          {blocks}
+          {rest.length > 0 && (
+            <div className={`grid gap-4 ${rest.length > 1 ? "sm:grid-cols-2" : ""}`}>
+              {rest.map((src, i) => (
+                <Figure key={src} src={src} alt={`${p.title} – ${t.activities.photoLabel} ${inline + i + 2}`} />
               ))}
-            </ul>
+            </div>
           )}
-          <div className={`grid gap-6 ${p.images.length === 2 ? "grid-cols-2" : "grid-cols-2 md:grid-cols-3"}`}>
-            {p.images.map((src, i) => (
-              <Reveal key={src} variant="curtain" delay={i * 120}>
-                <img
-                  {...responsiveImg(src, "(min-width: 768px) 50vw, 100vw")}
-                  alt={`${p.title} – ${t.activities.photoLabel} ${i + 2}`}
-                  loading="lazy"
-                  className="aspect-[4/3] w-full object-cover"
-                />
-              </Reveal>
-            ))}
-          </div>
-          <p className="text-[16px] leading-[1.7]">{p.outro}</p>
-          <div className="flex flex-wrap gap-x-8 gap-y-3 pt-4 text-[15px]">
+          <div className="flex flex-wrap gap-x-8 gap-y-3 border-t border-border pt-7 text-[15px]">
             <a
               href={p.facebook}
               target="_blank"

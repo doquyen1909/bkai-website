@@ -131,24 +131,24 @@ export function Header() {
           </a>
         </div>
       </div>
-      <div className="container-bk flex items-center justify-between py-4 lg:grid lg:grid-cols-[120px_1fr_auto] xl:grid-cols-[140px_1fr_auto] lg:items-center lg:gap-4">
+      <div className="container-bk flex items-center justify-between py-4 lg:grid lg:grid-cols-[100px_1fr_auto] xl:grid-cols-[140px_1fr_auto] lg:items-center lg:gap-2 xl:gap-4">
         <Logo />
-        <nav className="hidden items-center justify-center gap-4 lg:flex xl:gap-7">
+        <nav className="hidden items-center justify-center gap-2 lg:flex xl:gap-[18px] min-[1400px]:gap-6">
           {navItems.map((item) => (
             <div key={item.to + (item.hash ?? "")} className="group relative">
               <Link
                 to={item.to}
                 {...(item.hash ? { hash: item.hash } : {})}
                 onClick={() => item.hash && scrollToHash(item.hash)}
-                className="flex items-center gap-1.5 whitespace-nowrap py-2.5 text-[14px] transition-colors hover:text-primary xl:text-[15px]"
-                activeOptions={item.to === "/" ? { exact: true, includeHash: true } : {}}
+                className="flex items-center gap-1.5 whitespace-nowrap py-2.5 text-[13px] transition-colors hover:text-primary xl:text-[14px] min-[1400px]:text-[15px]"
+                activeOptions={item.to === lp("/") ? { exact: true, includeHash: true } : {}}
                 activeProps={{ className: "text-primary underline underline-offset-4" }}
               >
                 {item.label}
-                {item.children && <ChevronDown size={12} className="transition-transform group-hover:rotate-180" />}
+                {item.children && <ChevronDown size={12} className="transition-transform group-hover:rotate-180 max-[1099px]:hidden" />}
               </Link>
               {item.children && (
-                <div className="invisible absolute left-0 top-full w-[260px] translate-y-1 opacity-0 shadow-lg transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="invisible absolute left-0 top-full w-[284px] translate-y-1 opacity-0 shadow-lg transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                   {item.children.map((c) => (
                     <Link
                       key={c.to + (c.hash ?? c.label)}
@@ -165,11 +165,11 @@ export function Header() {
             </div>
           ))}
         </nav>
-        <div className="hidden items-center justify-end gap-3 lg:flex">
+        <div className="hidden items-center justify-end gap-2 lg:flex xl:gap-3">
           <LanguageSwitcher />
           <Link
             to={lp("/lien-he")}
-            className="inline-flex items-center xl:min-w-[168px] justify-center whitespace-nowrap rounded-full bg-primary px-5 py-1.5 text-[15px] text-primary-foreground transition-opacity hover:opacity-90"
+            className="inline-flex items-center min-[1400px]:min-w-[168px] justify-center whitespace-nowrap rounded-full bg-primary px-3.5 py-1.5 text-[13px] text-primary-foreground xl:px-4 xl:text-[14px] min-[1400px]:px-5 min-[1400px]:text-[15px] transition-opacity hover:opacity-90"
           >
             {t.common.bookSurvey}
           </Link>
@@ -198,7 +198,7 @@ export function Header() {
                         if (item.hash) scrollToHash(item.hash);
                       }}
                       className="flex-1 py-3 text-[15px]"
-                      activeOptions={item.to === "/" ? { exact: true, includeHash: true } : {}}
+                      activeOptions={item.to === lp("/") ? { exact: true, includeHash: true } : {}}
                       activeProps={{ className: "text-primary" }}
                     >
                       {item.label}

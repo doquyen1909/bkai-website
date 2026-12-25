@@ -35,10 +35,10 @@ export const TRANSLATIONS = {
       solutionsProblems: "Bài toán vận hành",
       solutionsEcosystem: "Hệ sinh thái giải pháp",
       solutionsRoadmap: "Lộ trình triển khai",
-      tech: "Công nghệ",
+      tech: "Sản phẩm công nghệ",
       techDevices: "Thiết bị công nghiệp",
       techIot: "Nền tảng BKAI-IoT",
-      techDeploy: "Triển khai dự án",
+      techDeploy: "Thiết kế hệ thống theo yêu cầu",
       activities: "Hoạt động",
       contact: "Liên hệ",
       contactSurvey: "Đăng ký khảo sát",
@@ -51,7 +51,7 @@ export const TRANSLATIONS = {
       faq: "Câu hỏi thường gặp",
       solutionsTitle: "Giải pháp",
       ecosystem: "Hệ sinh thái giải pháp",
-      tech: "Công nghệ",
+      tech: "Sản phẩm công nghệ",
       contact: "Liên hệ",
     },
     homeSections: {
@@ -133,7 +133,7 @@ export const TRANSLATIONS = {
         {
           year: "2019",
           title: "Thành lập",
-          desc: "Thành lập Công ty Cổ phần Đào tạo và Tư vấn SSB, tập trung nâng cao năng lực quản trị và sản xuất cho doanh nghiệp vừa và nhỏ tại Việt Nam.",
+          desc: "Công ty Cổ phần Đào tạo và Tư vấn SSB, tiền thân của BKAI, được thành lập với sứ mệnh nâng cao năng lực quản trị và sản xuất cho các doanh nghiệp vừa và nhỏ tại Việt Nam.",
         },
         {
           year: "2025",
@@ -226,6 +226,43 @@ export const TRANSLATIONS = {
       ecosystemImgAlt:
         "Hệ sinh thái giải pháp BKAI: nhóm đánh giá – chuẩn hóa quy trình vận hành; nhóm tự động hóa – số hóa – AI hóa; nhóm thương mại và tư vấn trang thiết bị công nghiệp",
       viewIotPlatform: "Xem nền tảng BKAI-IoT",
+      ecosystemGraphic: {
+        title: "Hệ sinh thái giải pháp BKAI",
+        groups: [
+          {
+            t: "Đánh giá & chuẩn hóa",
+            alt: "Chuyên gia BKAI khảo sát quy trình cùng đội ngũ doanh nghiệp tại nhà máy",
+            items: [
+              "Chẩn đoán hiện trạng",
+              "Đào tạo đội ngũ",
+              "Cải tiến quy trình & đáp ứng audit",
+            ],
+          },
+          {
+            t: "Tự động hóa – Số hóa – AI hóa",
+            alt: "Kỹ thuật viên BKAI vận hành hệ thống tự động hóa tại xưởng",
+            items: [
+              "Số hóa dữ liệu sản xuất và thiết bị",
+              "Thiết kế máy, mạch điều khiển & IoT",
+              "AI kiểm tra ngoại quan & chẩn đoán hư hỏng",
+            ],
+          },
+          {
+            t: "Thiết bị công nghiệp",
+            alt: "Tủ thiết bị BKAI với bộ điều khiển, gateway IoT và khối nguồn",
+            items: [
+              "Máy tính công nghiệp & phần cứng AI",
+              "Cảm biến & thiết bị mạng",
+              "Thiết bị IoT",
+            ],
+          },
+        ],
+        coreTitle: "Hệ thống AI trung tâm",
+        inputsLabel: "Đầu vào",
+        outputsLabel: "Đầu ra",
+        inputs: ["Dữ liệu SCADA", "Dữ liệu MES", "Dữ liệu IoT"],
+        outputs: ["Trợ lý sản xuất", "Trợ lý nhân sự", "Trợ lý báo cáo"],
+      },
       groups: [
         {
           n: "01",
@@ -315,9 +352,9 @@ export const TRANSLATIONS = {
       ],
     },
     tech: {
-      heroCrumb: "Công nghệ",
-      heroEyebrow: "CÔNG NGHỆ",
-      heroTitle: "Công nghệ và thiết bị",
+      heroCrumb: "Sản phẩm công nghệ",
+      heroEyebrow: "SẢN PHẨM CÔNG NGHỆ",
+      heroTitle: "Sản phẩm công nghệ",
       heroDesc: "Thiết bị, nền tảng IoT và dữ liệu cho quá trình chuẩn hóa, số hóa và AI hóa.",
       devicesTitle: "Thiết bị công nghiệp",
       devicesLead:
@@ -335,7 +372,7 @@ export const TRANSLATIONS = {
         ],
         [
           "Thiết bị số hóa BKAI-IoT",
-          "Gateway và bo mạch IoT chuyên dụng phục vụ thu thập và kết nối dữ liệu tại hiện trường.",
+          "Phần cứng của nền tảng BKAI-IoT, lắp đặt tại hiện trường để thu thập và kết nối dữ liệu.",
         ],
       ] as [string, string][],
       iotTitle: "BKAI-IoT",
@@ -355,22 +392,33 @@ export const TRANSLATIONS = {
           alt: "Dữ liệu SCADA, MES quy về hệ thống AI Core",
         },
       ],
-      deployTitle: "Triển khai dự án",
-      deployLead: "Kết hợp tư vấn cải tiến với triển khai công nghệ trên nền tảng quy trình đã chuẩn hóa.",
-      deploySubTitle: "",
-      deploySubDesc: "",
-      deployImgAlt: "Nền tảng tự động hóa và AI của BKAI",
+      deployTitle: "Thiết kế hệ thống theo yêu cầu",
+      deployLead:
+        "BKAI thiết kế và tích hợp hệ thống tự động hóa, máy móc và thiết bị phù hợp với nhu cầu vận hành thực tế của từng doanh nghiệp.",
+      deployImgAlts: [
+        "Nhân sự BKAI trao đổi với doanh nghiệp bên màn hình hiển thị tại nhà máy",
+        "Bên trong tủ thiết bị của BKAI: bộ thu thập dữ liệu, nguồn, cầu dao và cầu đấu dây",
+        "Nhân sự BKAI thao tác trên tủ điều khiển gắn tại máy trong xưởng",
+      ],
       deployRows: [
-        ["Thiết kế giải pháp", "Xây dựng giải pháp phù hợp với hiện trạng và mục tiêu vận hành của từng doanh nghiệp."],
+        [
+          "Phương án kỹ thuật",
+          "Xây dựng giải pháp phù hợp với hiện trạng và mục tiêu vận hành của từng doanh nghiệp.",
+        ],
         [
           "Hạng mục triển khai",
-          "Đánh giá hiện trạng, đào tạo, tư vấn chuẩn hóa quy trình, lắp đặt thiết bị đo, xây dựng dashboard và phát triển giải pháp tự động hóa khi cần.",
+          [
+            "Thiết kế hệ thống tự động hóa",
+            "Thiết kế máy móc và thiết bị theo yêu cầu",
+            "Tích hợp thiết bị đo lường, điều khiển và giám sát dữ liệu",
+            "Xây dựng dashboard vận hành",
+          ],
         ],
         [
           "Chuyển giao hệ thống",
           "Bàn giao theo từng giai đoạn, bao gồm quy trình, dữ liệu, hướng dẫn sử dụng và phương án duy trì hệ thống.",
         ],
-      ] as [string, string][],
+      ] as [string, string | string[]][],
     },
     activities: {
       heroCrumb: "Hoạt động",
@@ -382,6 +430,7 @@ export const TRANSLATIONS = {
       featuredTitle: "Hoạt động nổi bật",
       listTitle: "Tin tức & Hoạt động",
       publishedDate: "Ngày đăng:",
+      readingTime: "Thời gian đọc: {n} phút",
       photoLabel: "ảnh",
       viewOnFacebook: "Xem bài gốc trên Facebook",
       backToActivities: "Quay lại Hoạt động",
@@ -459,7 +508,7 @@ export const TRANSLATIONS = {
     common: {
       home: "Home",
       bookSurvey: "Request an Assessment",
-      viewSolutions: "Explore Our Solutions",
+      viewSolutions: "Explore Solutions",
       readMore: "Read Article",
       backToTop: "Back to top",
       openMenu: "Open menu",
@@ -469,7 +518,7 @@ export const TRANSLATIONS = {
       playVideo: "Play background video",
       pauseVideo: "Pause background video",
       addressShort: "Tran Thanh Tong, Tan Son Ward, HCMC",
-      addressFull: "38/8 Tran Thanh Tong, Tan Son Ward, Ho Chi Minh City",
+      addressFull: "38/8 Tran Thanh Tong Street, Tan Son Ward, Ho Chi Minh City, Vietnam",
       companyFull: "BKAI Technology Solutions Joint Stock Company",
       notFoundTitle: "Page not found",
       notFoundDesc: "The page you're looking for doesn't exist or has been moved.",
@@ -482,17 +531,17 @@ export const TRANSLATIONS = {
     nav: {
       about: "About BKAI",
       aboutOverview: "Overview",
-      aboutJourney: "Our Milestones",
+      aboutJourney: "Development Milestones",
       aboutValues: "Vision, Mission & Philosophy",
-      aboutTeam: "Our Team",
+      aboutTeam: "Expert Team",
       solutions: "Solutions",
       solutionsProblems: "Operational Challenges",
       solutionsEcosystem: "Solution Ecosystem",
       solutionsRoadmap: "Our Approach",
-      tech: "Technology",
+      tech: "Technology Products",
       techDevices: "Industrial Equipment",
       techIot: "BKAI-IoT Platform",
-      techDeploy: "Project Implementation",
+      techDeploy: "Custom System Design",
       activities: "Activities",
       contact: "Contact",
       contactSurvey: "Request an Assessment",
@@ -505,7 +554,7 @@ export const TRANSLATIONS = {
       faq: "FAQ",
       solutionsTitle: "Solutions",
       ecosystem: "Solution Ecosystem",
-      tech: "Technology",
+      tech: "Technology Products",
       contact: "Contact",
     },
     homeSections: {
@@ -572,8 +621,8 @@ export const TRANSLATIONS = {
       title1: "Standardize First.",
       title2: "Digitalize Next.",
       lead: "Combining process improvement consulting with technology solutions.",
-      desc: "BKAI provides operational assessments, training and process improvement consulting, alongside technology solutions that support digital transformation and improve operational efficiency.",
-      cta: "Explore Our Activities",
+      desc: "BKAI provides comprehensive solutions ranging from operational assessment and diagnosis to training and continuous improvement consulting. In addition, BKAI develops technology and digital transformation solutions to optimize operational efficiency.",
+      cta: "Explore Activities",
       trainingAlt: "On-site factory training and consulting session",
       stats: [
         { n: "2019", l: "Founded, formerly SSB", count: false },
@@ -581,23 +630,23 @@ export const TRANSLATIONS = {
         { n: "12h", l: "Post-handover incident response SLA", count: true },
       ],
       journeyEyebrow: "MILESTONES",
-      journeyTitle1: "Our ",
+      journeyTitle1: "Development ",
       journeyTitle2: "Milestones",
       milestones: [
         {
           year: "2019",
           title: "Founded",
-          desc: "Established as SSB Training and Consulting JSC, specializing in operational assessment, training and process improvement consulting.",
+          desc: "SSB Training and Consulting JSC, the predecessor of BKAI, was established with a mission to enhance the management and manufacturing capabilities of small and medium-sized enterprises (SMEs) in Vietnam.",
         },
         {
           year: "2025",
           title: "Restructuring",
-          desc: "Expanded its portfolio of AI-integrated automation products and services.",
+          desc: "BKAI expanded its ecosystem of AI-integrated automation products and services, aiming to provide businesses with a comprehensive foundation for digital transformation.",
         },
         {
           year: "2026",
-          title: "First Project Milestone with a Japanese Manufacturer",
-          desc: "Implemented the first module of an AI-driven digital transformation program for a Japanese precision machining company.",
+          title: "Japanese FDI Enterprise",
+          desc: "BKAI implemented the first module of a digital transformation program focused on AI integration for a Japanese precision machining company.",
         },
       ],
       valuesEyebrow: "ABOUT BKAI",
@@ -608,9 +657,9 @@ export const TRANSLATIONS = {
         "To develop a comprehensive digital transformation platform with specialized technology solutions for businesses.",
       missionLabel: "Mission",
       missionDesc:
-        "To strengthen the management and manufacturing capabilities of small and medium-sized enterprises (SMEs) in Vietnam.",
-      coreLabel: "Our Philosophy",
-      core1: "Lean – Intelligence – ",
+        "To enhance the management and manufacturing capabilities of small and medium-sized enterprises (SMEs) in Vietnam.",
+      coreLabel: "Philosophy",
+      core1: "Lean – Intelligent – ",
       core2: "Breakthrough",
       standardsEyebrow: "COMMITMENT",
       standardsTitle: "Standards & Compliance",
@@ -618,30 +667,30 @@ export const TRANSLATIONS = {
       standards: [
         {
           t: "Electrical & Equipment Safety",
-          d: "Electrical and industrial equipment safety throughout installation and operation.",
+          d: "Electrical and equipment safety throughout installation and operation.",
         },
         {
           t: "Data Security",
-          d: "Data protection and secure transmission based on each company's security requirements.",
+          d: "Data protection and secure data communication in accordance with each business's security requirements.",
         },
         {
           t: "Performance Measurement",
           d: "Measurement and evaluation of productivity, quality and operational performance.",
         },
       ],
-      teamEyebrow: "OUR TEAM",
-      teamTitle1: "Our ",
+      teamEyebrow: "TEAM",
+      teamTitle1: "Expert ",
       teamTitle2: "Team",
       teamLead: "Combining management expertise with engineering capabilities.",
       teamAlt: "BKAI Team",
       teamGroups: [
         {
           t: "Consultants",
-          d: "Experienced professionals with management backgrounds in domestic and foreign-invested enterprises. Our consultants provide operational assessments, training and process improvement consulting, helping businesses sustain improvements after implementation.",
+          d: "Extensive management experience in domestic and foreign-invested enterprises. Operational assessments, training and process standardization consulting follow a common roadmap to ensure project quality and help businesses sustain improvements.",
         },
         {
           t: "Engineers",
-          d: "Our engineers work alongside consultants to develop tailored solutions in machine design, automation, data connectivity and AI integration, built on standardized processes, infrastructure and data.",
+          d: "Engineers collaborate with consulting experts to develop specialized technology solutions for each customer, covering machine design, automation, data connectivity and AI integration, built on standardized processes, infrastructure and data.",
         },
       ],
       clientsTitle1: "Our ",
@@ -654,23 +703,23 @@ export const TRANSLATIONS = {
       heroDesc:
         "Assessment, training, digitization, and automation aligned with each enterprise's real readiness.",
       problemsTitle: "Operational Challenges",
-      problemsDesc: "Assess operational performance and digital readiness before investing in technology.",
+      problemsDesc: "Assess current operations and digital readiness before investing in technology.",
       problems: [
         {
           t: "Unclear Return on Investment",
-          d: "Disconnected technology investments and limited performance measurement make it difficult to demonstrate returns.",
+          d: "Software, equipment and AI tools are used in isolation, with limited before-and-after performance measurements. Costs continue to rise while investment effectiveness remains unproven.",
         },
         {
-          t: "Inconsistent Operating Processes",
-          d: "Reliance on manual tasks and individual experience increases the risks of digitalization.",
+          t: "Processes Not Ready for Digitalization",
+          d: "Processes rely on individual experience and manual tasks and lack consistency across departments, increasing the risks of digitalization.",
         },
         {
           t: "Data and Infrastructure Limitations",
-          d: "Fragmented data, disconnected equipment and non-standardized processes hinder technology and AI integration.",
+          d: "Data remains fragmented across paper records and Excel files, equipment remains disconnected, and processes lack standardization, hindering technology and AI integration.",
         },
         {
           t: "Disconnected AI Applications",
-          d: "Isolated AI tools create duplicate data and costs, leaving businesses without a single source of truth for decision-making.",
+          d: "Isolated AI tools lead to duplicated data and increased operating costs. Reporting remains manual, while businesses lack a single source of truth for decision-making.",
         },
       ],
       ecosystemEyebrow: "ECOSYSTEM",
@@ -680,26 +729,63 @@ export const TRANSLATIONS = {
       ecosystemImgAlt:
         "BKAI solution ecosystem: operational assessment & process standardization, automation – digitization – AI integration, and industrial equipment consulting",
       viewIotPlatform: "Explore BKAI-IoT Platform",
+      ecosystemGraphic: {
+        title: "BKAI Solution Ecosystem",
+        groups: [
+          {
+            t: "Assessment & Standardization",
+            alt: "BKAI consultant reviewing processes with a client team on the factory floor",
+            items: [
+              "Operational Diagnosis",
+              "Workforce Training",
+              "Process Improvement & Audit Readiness",
+            ],
+          },
+          {
+            t: "Automation, Digitalization & AI Integration",
+            alt: "BKAI technician operating an automation system on the shop floor",
+            items: [
+              "Production & Equipment Data Digitalization",
+              "Machine Design, Control Circuits & IoT",
+              "AI-powered Visual Inspection & Fault Diagnosis",
+            ],
+          },
+          {
+            t: "Industrial Equipment",
+            alt: "BKAI equipment cabinet with controller, IoT gateway and power supply",
+            items: [
+              "Industrial Computers & AI Hardware",
+              "Sensors & Networking Devices",
+              "IoT Devices",
+            ],
+          },
+        ],
+        coreTitle: "AI Core System",
+        inputsLabel: "Inputs",
+        outputsLabel: "Outputs",
+        inputs: ["SCADA Data", "MES Data", "IoT Data"],
+        outputs: ["Production Agent", "Personnel Agent", "Report Agent"],
+      },
       groups: [
         {
           n: "01",
           t: "Process Standardization & Improvement",
-          d: "We assess existing workflows, identify bottlenecks and standardize processes based on actual operating conditions. Improvements follow PDCA and SDCA cycles aligned with Quality, Cost and Delivery (QCD) objectives.",
+          d: "BKAI conducts on-site assessments to map existing workflows, identify bottlenecks and standardize processes based on each business's actual capabilities. PDCA and SDCA cycles are applied in line with Quality, Cost and Delivery (QCD) objectives to ensure practical implementation and sustained improvement.",
         },
         {
           n: "02",
           t: "Workforce Training",
-          d: "We prioritize process standardization and skills development before digitalization. Training and knowledge transfer enable businesses to manage their systems independently.",
+          d: "Process standardization and employee skills training are prioritized before digitalization, guided by the principle of “Standardize First. Let Technology Follow.” Training and knowledge transfer enable businesses to manage their systems independently.",
         },
         {
           n: "03",
           t: "Data Digitalization",
-          d: "We deploy data platforms and cost-effective IoT hardware to collect and consolidate operational data, enabling near-real-time monitoring, reducing duplicate data entry and supporting informed decisions.",
+          d: "BKAI deploys data platforms and cost-effective IoT hardware to collect on-site data and enable centralized data management and near-real-time operational monitoring. This reduces duplicate data entry, supports early detection of operational losses and facilitates informed decision-making.",
         },
         {
           n: "04",
           t: "AI Integration",
-          d: "We integrate AI into enterprise information systems built on standardized processes, infrastructure and data to support forecasting, early warnings and operational optimization.",
+          d: "BKAI applies AI to forecasting, early warnings and operational optimization, building on standardized processes, infrastructure and data. Connected applications form a unified operational ecosystem, helping businesses maintain their competitive advantage.",
         },
       ],
       roadmapTitle: "Our Approach",
@@ -764,24 +850,24 @@ export const TRANSLATIONS = {
         {
           layer: "Improved operational efficiency",
           t: "Improved Operational Efficiency",
-          d: "Automation and AI support early fault detection, production planning, machine vision quality inspection and waste reduction. Results are measured against operational performance indicators.",
+          d: "Automation and AI support early fault detection, production planning optimization, machine vision quality inspection and waste reduction. Results are measured against operational performance indicators.",
         },
       ],
     },
     tech: {
-      heroCrumb: "Technology",
-      heroEyebrow: "TECHNOLOGY",
-      heroTitle: "Technology & Equipment",
+      heroCrumb: "Technology Products",
+      heroEyebrow: "TECHNOLOGY PRODUCTS",
+      heroTitle: "Technology Products",
       heroDesc:
         "Industrial hardware, IoT platform, and unified data powering standardization, digitization, and AI.",
       devicesTitle: "Industrial Equipment",
       devicesLead:
-        "We supply and integrate equipment for control, measurement, monitoring and on-site data connectivity.",
-      devicesSubTitle: "Equipment Portfolio",
+        "BKAI supplies and integrates equipment for control, measurement, monitoring and on-site data connectivity.",
+      devicesSubTitle: "Equipment Categories",
       devicesSubDesc: "",
-      devicesPrincipleLabel: "Equipment Selection Criteria",
+      devicesPrincipleLabel: "Implementation Principles",
       devicesPrinciple:
-        "Equipment is selected based on measurement points, data management objectives and operational requirements after handover.",
+        "Equipment recommendations are based on measurement points, data management objectives and post-handover operational plans.",
       devicesImgAlt: "IoT circuit board developed by BKAI",
       deviceRows: [
         [
@@ -790,7 +876,7 @@ export const TRANSLATIONS = {
         ],
         [
           "BKAI-IoT Devices",
-          "Dedicated gateways and IoT circuit boards for on-site data collection and connectivity.",
+          "BKAI-IoT platform hardware installed on-site for data collection and connectivity.",
         ],
       ] as [string, string][],
       iotTitle: "BKAI-IoT",
@@ -810,46 +896,58 @@ export const TRANSLATIONS = {
           alt: "SCADA and MES data unified into AI Core",
         },
       ],
-      deployTitle: "Project Implementation",
-      deployLead: "We combine process improvement consulting with technology implementation, built on standardized processes.",
-      deploySubTitle: "",
-      deploySubDesc: "",
-      deployImgAlt: "BKAI automation and AI platform",
+      deployTitle: "Custom System Design",
+      deployLead:
+        "BKAI designs and integrates automation systems, machinery and equipment tailored to each business's operational needs.",
+      deployImgAlts: [
+        "BKAI staff and a client team at a display panel in the factory",
+        "Inside a BKAI equipment cabinet: data acquisition unit, power supply, breakers and terminal blocks",
+        "BKAI staff working on a control cabinet mounted at a machine on the shop floor",
+      ],
       deployRows: [
-        ["Solution Design", "Solutions tailored to each company's operating conditions and objectives."],
+        [
+          "Technical Approach",
+          "Development of technical solutions based on each business's current conditions and operational objectives.",
+        ],
         [
           "Scope of Work",
-          "Operational assessment, training, process standardization consulting, equipment installation, dashboard development and tailored automation solutions where required.",
+          [
+            "Automation system design",
+            "Custom machinery and equipment design",
+            "Integration of measurement, control and data monitoring devices",
+            "Operational dashboard development",
+          ],
         ],
         [
           "System Handover",
-          "Phased handover of processes, data, user documentation and plans for ongoing system maintenance.",
+          "Phased handover covering processes, data, user guides and plans for maintaining the system after implementation.",
         ],
-      ] as [string, string][],
+      ] as [string, string | string[]][],
     },
     activities: {
       heroCrumb: "Activities",
       heroEyebrow: "ACTIVITIES",
-      heroTitle: "News & Activities",
+      heroTitle: "Project Highlights",
       heroDesc:
         "Projects, consulting engagements, training workshops, and news from BKAI's work with manufacturers.",
       featuredEyebrow: "FEATURED",
       featuredTitle: "Featured Story",
       listTitle: "News & Activities",
       publishedDate: "Published:",
+      readingTime: "{n} min read",
       photoLabel: "photo",
       viewOnFacebook: "View original post on Facebook",
-      backToActivities: "Back to News",
+      backToActivities: "Back to Activities",
       relatedTitle: "Related Articles",
     },
     contact: {
       crumb: "Contact",
       title: "Request an Assessment",
-      desc: "Our team will contact you to discuss your requirements and arrange an on-site assessment.",
-      support247: "24/7 SUPPORT",
+      desc: "BKAI will contact each business to discuss requirements and arrange an on-site assessment.",
+      support247: "24/7 CONSULTATION",
       formTitle: "Contact Information",
       formDesc:
-        "Please provide your contact details and tell us how we can help.",
+        "Please provide contact details and support requirements.",
       submit: "Submit Request",
       sending: "Sending…",
       success:
@@ -885,27 +983,27 @@ export const TRANSLATIONS = {
       },
       faqEyebrow: "FAQ",
       faqTitle: "Frequently Asked Questions",
-      faqDesc: "Didn't find your answer? Send us a message using the form above.",
+      faqDesc: "For other inquiries, submit a request using the form above.",
       faq: [
         [
           "Which industries does BKAI serve?",
-          "Precision machining, printing & packaging, textiles & footwear, food processing, and other manufacturing sectors.",
+          "Mechanical processing, printing and packaging, textiles, garments and footwear, food processing, and other manufacturing sectors.",
         ],
         [
           "How long does a project typically take?",
-          "On-site assessment and diagnosis typically take 3–5 days. Training, consulting, and full deployment span 3–12 months depending on audit findings and scope.",
+          "Operational assessments and diagnosis typically take 3–5 days. Training and consulting activities are implemented over 3–12 months, depending on the initial assessment findings and each business's specific requirements.",
         ],
         [
-          "How does BKAI protect business data?",
-          "BKAI enforces information security through role-based access control, data-flow governance, and transmission configurations tailored to each enterprise's security policy.",
+          "How does BKAI ensure data security?",
+          "BKAI manages information security through access control, data flow management and data communication configurations tailored to each business's security requirements.",
         ],
         [
-          "Can the system scale as our business grows?",
-          "Absolutely. Industrial-grade hardware and BKAI's in-house platform scale flexibly with additional machines, production lines, and management needs.",
+          "Can the system be expanded?",
+          "Yes. Industrial-grade equipment and platforms developed in-house by BKAI enable flexible system expansion in line with the scale of machinery, production lines and management requirements.",
         ],
         [
-          "What support does BKAI provide after implementation?",
-          "Direct technical support via hotline (+84) 777 68 58 79 with a committed 12-hour incident response and resolution SLA, backed by long-term system warranty.",
+          "What support does BKAI provide after handover?",
+          "BKAI provides direct technical support through its hotline at (+84) 777 68 58 79, with a commitment to respond to and resolve technical issues within 12 hours. Long-term system warranty support is also provided.",
         ],
       ] as [string, string][],
     },

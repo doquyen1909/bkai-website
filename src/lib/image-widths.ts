@@ -2,6 +2,7 @@
 export const IMAGE_WIDTHS: Record<string, number> = {
   "/src/assets/ai-core.webp": 1600,
   "/src/assets/automation-platform.webp": 1600,
+  "/src/assets/bkai-control-box.webp": 1370,
   "/src/assets/ecosystem.webp": 1600,
   "/src/assets/fdi-cover.webp": 1600,
   "/src/assets/hero-bkai.webp": 1280,
@@ -11,6 +12,10 @@ export const IMAGE_WIDTHS: Record<string, number> = {
   "/src/assets/iot-devices.webp": 1600,
   "/src/assets/milestone-2025-restructure.webp": 1376,
   "/src/assets/milestone-2026-nawa.webp": 1600,
+  "/src/assets/posts/ch-1.webp": 1600,
+  "/src/assets/posts/ch-2.webp": 1200,
+  "/src/assets/posts/ch-3.webp": 1200,
+  "/src/assets/posts/ch-4.webp": 1600,
   "/src/assets/posts/fdi-1.webp": 1600,
   "/src/assets/posts/fdi-2.webp": 1600,
   "/src/assets/posts/fdi-3.webp": 1600,
@@ -22,5 +27,12 @@ export const IMAGE_WIDTHS: Record<string, number> = {
   "/src/assets/posts/mt-2.webp": 1280,
   "/src/assets/posts/mt-3.webp": 1200,
   "/src/assets/posts/mt-4.webp": 901,
+  "/src/assets/posts/nn-2.webp": 1600,
+  "/src/assets/posts/nn-3.webp": 1200,
+  "/src/assets/posts/nn-4.webp": 1600,
+  "/src/assets/posts/nn-6.webp": 1200,
+  "/src/assets/posts/vuca-1.webp": 1600,
+  "/src/assets/posts/vuca-2.webp": 1600,
+  "/src/assets/posts/vuca-3.webp": 1600,
   "/src/assets/training.webp": 1600
 };

@@ -64,14 +64,14 @@ export const PAGE_META: Record<PageKey, Record<Locale, { title: string; descript
   },
   tech: {
     vi: {
-      title: "Công nghệ và thiết bị – BKAI",
+      title: "Sản phẩm công nghệ – BKAI",
       description:
-        "Thiết bị công nghiệp, nền tảng BKAI-IoT và triển khai dự án cho quá trình chuẩn hóa, số hóa và AI hóa.",
+        "Thiết bị công nghiệp, nền tảng BKAI-IoT và hệ thống công nghệ chuyên biệt: thiết kế, tích hợp hệ thống tự động hóa, máy móc và thiết bị cho doanh nghiệp.",
     },
     en: {
-      title: "Technology & Equipment – BKAI",
+      title: "Technology Products – BKAI",
       description:
-        "Industrial equipment, the BKAI-IoT platform and project implementation for standardization, digitalization and AI integration.",
+        "Industrial equipment, the BKAI-IoT platform and custom system design: design and integration of automation systems, machinery and equipment for businesses.",
     },
   },
   activities: {
@@ -93,7 +93,7 @@ export const PAGE_META: Record<PageKey, Record<Locale, { title: string; descript
     en: {
       title: "Contact – Request an Assessment | BKAI",
       description:
-        "Our team will contact you to discuss your requirements and arrange an on-site assessment. Hotline +84 777 68 58 79.",
+        "BKAI will contact each business to discuss requirements and arrange an on-site assessment. Hotline (+84) 777 68 58 79.",
     },
   },
 };
@@ -173,7 +173,7 @@ export function organizationLd(lang: Locale) {
     foundingDate: "2019",
     address: {
       "@type": "PostalAddress",
-      streetAddress: lang === "vi" ? "38/8 Trần Thánh Tông, P. Tân Sơn" : "38/8 Tran Thanh Tong, Tan Son Ward",
+      streetAddress: lang === "vi" ? "38/8 Trần Thánh Tông, P. Tân Sơn" : "38/8 Tran Thanh Tong Street, Tan Son Ward",
       addressLocality: lang === "vi" ? "TP. Hồ Chí Minh" : "Ho Chi Minh City",
       addressCountry: "VN",
     },
