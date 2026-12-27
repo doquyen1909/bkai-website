@@ -17,39 +17,39 @@ export const TRANSLATIONS = {
       addressShort: "Trần Thánh Tông, P. Tân Sơn, TP.HCM",
       addressFull: "38/8 Trần Thánh Tông, P. Tân Sơn, TP.HCM",
       companyFull: "Công ty Cổ phần Giải pháp Công nghệ BKAI",
-      notFoundTitle: "Không tìm thấy trang",
+      notFoundTitle: "Không Tìm Thấy Trang",
       notFoundDesc: "Trang bạn đang tìm không tồn tại hoặc đã được di chuyển.",
       goHome: "Về trang chủ",
-      errorTitle: "Không thể tải trang",
+      errorTitle: "Không Thể Tải Trang",
       errorDesc: "Đã có lỗi xảy ra. Bạn có thể thử lại hoặc quay về trang chủ.",
       tryAgain: "Thử lại",
       switchLangLabel: "Chuyển ngôn ngữ sang tiếng Anh",
     },
     nav: {
       about: "Về BKAI",
-      aboutOverview: "Tổng quan",
-      aboutJourney: "Hành trình phát triển",
-      aboutValues: "Định hướng phát triển",
-      aboutTeam: "Đội ngũ",
-      solutions: "Giải pháp",
-      solutionsProblems: "Bài toán vận hành",
-      solutionsEcosystem: "Hệ sinh thái giải pháp",
-      solutionsRoadmap: "Lộ trình triển khai",
-      tech: "Sản phẩm công nghệ",
-      techDevices: "Thiết bị công nghiệp",
-      techIot: "Nền tảng BKAI-IoT",
-      techDeploy: "Thiết kế hệ thống theo yêu cầu",
-      activities: "Hoạt động",
-      contact: "Liên hệ",
-      contactSurvey: "Đăng ký khảo sát",
-      contactFaq: "Câu hỏi thường gặp",
+      aboutOverview: "Tổng Quan",
+      aboutJourney: "Hành Trình Phát Triển",
+      aboutValues: "Định Hướng Phát Triển",
+      aboutTeam: "Đội Ngũ",
+      solutions: "Giải Pháp",
+      solutionsProblems: "Bài Toán Vận Hành",
+      solutionsEcosystem: "Hệ Sinh Thái Giải Pháp",
+      solutionsRoadmap: "Lộ Trình Triển Khai",
+      tech: "Sản Phẩm Công Nghệ",
+      techDevices: "Thiết Bị Công Nghiệp",
+      techIot: "Nền Tảng BKAI-IoT",
+      techDeploy: "Thiết Kế Hệ Thống Theo Yêu Cầu",
+      activities: "Hoạt Động",
+      contact: "Liên Hệ",
+      contactSurvey: "Đăng Ký Khảo Sát",
+      contactFaq: "Câu Hỏi Thường Gặp",
     },
     footer: {
       aboutTitle: "Về BKAI",
       intro: "Giới thiệu",
       activities: "Hoạt động",
       faq: "Câu hỏi thường gặp",
-      solutionsTitle: "Giải pháp",
+      solutionsTitle: "Giải Pháp",
       ecosystem: "Hệ sinh thái giải pháp",
       tech: "Sản phẩm công nghệ",
       contact: "Liên hệ",
@@ -115,8 +115,8 @@ export const TRANSLATIONS = {
     },
     about: {
       eyebrow: "VỀ BKAI",
-      title1: "Chuẩn hóa trước,",
-      title2: "số hóa sau",
+      title1: "Chuẩn Hóa Trước,",
+      title2: "Số Hóa Sau",
       lead: "Kết hợp tư vấn cải tiến và giải pháp công nghệ.",
       desc: "BKAI cung cấp các giải pháp toàn diện từ đánh giá, chẩn đoán hoạt động đến đào tạo và tư vấn cải tiến, đồng thời phát triển các giải pháp công nghệ và chuyển đổi số nhằm tối ưu hiệu quả vận hành của doanh nghiệp.",
       cta: "Xem hoạt động",
@@ -127,28 +127,28 @@ export const TRANSLATIONS = {
         { n: "12h", l: "Phản hồi sự cố sau chuyển giao", count: true },
       ],
       journeyEyebrow: "CỘT MỐC",
-      journeyTitle1: "Hành trình ",
-      journeyTitle2: "phát triển",
+      journeyTitle1: "Hành Trình ",
+      journeyTitle2: "Phát Triển",
       milestones: [
         {
           year: "2019",
-          title: "Thành lập",
+          title: "Thành Lập",
           desc: "Công ty Cổ phần Đào tạo và Tư vấn SSB, tiền thân của BKAI, được thành lập với sứ mệnh nâng cao năng lực quản trị và sản xuất cho các doanh nghiệp vừa và nhỏ tại Việt Nam.",
         },
         {
           year: "2025",
-          title: "Tái cấu trúc",
+          title: "Tái Cấu Trúc",
           desc: "Mở rộng hệ sinh thái sản phẩm và dịch vụ tự động hóa tích hợp AI, hướng đến nền tảng chuyển đổi số toàn diện cho doanh nghiệp.",
         },
         {
           year: "2026",
-          title: "Doanh nghiệp FDI Nhật Bản",
+          title: "Doanh Nghiệp FDI Nhật Bản",
           desc: "Triển khai module đầu tiên của chương trình chuyển đổi số định hướng ứng dụng AI cho một đơn vị gia công cơ khí chính xác Nhật Bản.",
         },
       ],
       valuesEyebrow: "VỀ BKAI",
-      valuesTitle1: "Định hướng ",
-      valuesTitle2: "phát triển",
+      valuesTitle1: "Định Hướng ",
+      valuesTitle2: "Phát Triển",
       visionLabel: "Tầm nhìn",
       visionDesc:
         "Phát triển nền tảng chuyển đổi số toàn diện với các giải pháp công nghệ chuyên biệt cho doanh nghiệp.",
@@ -159,7 +159,7 @@ export const TRANSLATIONS = {
       core1: "Tinh gọn – Trí tuệ – ",
       core2: "Bứt phá",
       standardsEyebrow: "CAM KẾT",
-      standardsTitle: "Tiêu chuẩn tuân thủ",
+      standardsTitle: "Tiêu Chuẩn Tuân Thủ",
       standardsAside: "Ba nhóm tiêu chuẩn chung BKAI áp dụng trong mọi dự án.",
       standards: [
         {
@@ -176,8 +176,8 @@ export const TRANSLATIONS = {
         },
       ],
       teamEyebrow: "ĐỘI NGŨ",
-      teamTitle1: "Đội ngũ ",
-      teamTitle2: "chuyên gia",
+      teamTitle1: "Đội Ngũ ",
+      teamTitle2: "Chuyên Gia",
       teamLead: "Kết hợp kinh nghiệm quản trị và năng lực công nghệ.",
       teamAlt: "Đội ngũ BKAI",
       teamGroups: [
@@ -190,16 +190,16 @@ export const TRANSLATIONS = {
           d: "Phối hợp cùng chuyên gia tư vấn phát triển giải pháp chuyên biệt cho từng khách hàng, từ thiết kế máy, tự động hóa đến kết nối dữ liệu và tích hợp AI trên nền tảng quy trình, hạ tầng và dữ liệu đã được chuẩn hóa.",
         },
       ],
-      clientsTitle1: "Đồng hành cùng ",
-      clientsTitle2: "doanh nghiệp",
+      clientsTitle1: "Đồng Hành Cùng ",
+      clientsTitle2: "Doanh Nghiệp",
     },
     solutions: {
       heroCrumb: "Giải pháp",
       heroEyebrow: "GIẢI PHÁP",
-      heroTitle: "Giải pháp cho nhà máy",
+      heroTitle: "Giải Pháp Cho Nhà Máy",
       heroDesc:
         "Đánh giá, đào tạo, số hóa và tự động hóa theo đúng năng lực thực tế của từng doanh nghiệp.",
-      problemsTitle: "Bài toán vận hành",
+      problemsTitle: "Bài Toán Vận Hành",
       problemsDesc: "Đánh giá hiện trạng vận hành và mức độ sẵn sàng trước khi đầu tư công nghệ.",
       problems: [
         {
@@ -212,7 +212,7 @@ export const TRANSLATIONS = {
         },
         {
           t: "Hạn chế về dữ liệu và hạ tầng",
-          d: "Dữ liệu còn phân tán trên giấy tờ và Excel, thiết bị chưa được kết nối, quy trình chưa chuẩn hóa để tích hợp công nghệ và AI.",
+          d: "Dữ liệu còn phân tán, thiết bị thiếu kết nối và quy trình chưa được chuẩn hóa, gây khó khăn cho việc tích hợp công nghệ và AI.",
         },
         {
           t: "Ứng dụng AI thiếu liên kết",
@@ -220,14 +220,14 @@ export const TRANSLATIONS = {
         },
       ],
       ecosystemEyebrow: "HỆ SINH THÁI",
-      ecosystemTitle: "Giải pháp và dịch vụ",
+      ecosystemTitle: "Giải Pháp Và Dịch Vụ",
       ecosystemDesc:
         "Từ tư vấn cải tiến và chuẩn hóa quy trình đến số hóa, tự động hóa, tích hợp AI và cung cấp trang thiết bị công nghiệp.",
       ecosystemImgAlt:
         "Hệ sinh thái giải pháp BKAI: nhóm đánh giá – chuẩn hóa quy trình vận hành; nhóm tự động hóa – số hóa – AI hóa; nhóm thương mại và tư vấn trang thiết bị công nghiệp",
       viewIotPlatform: "Xem nền tảng BKAI-IoT",
       ecosystemGraphic: {
-        title: "Hệ sinh thái giải pháp BKAI",
+        title: "Hệ Sinh Thái Giải Pháp BKAI",
         groups: [
           {
             t: "Đánh giá & chuẩn hóa",
@@ -257,11 +257,12 @@ export const TRANSLATIONS = {
             ],
           },
         ],
-        coreTitle: "Hệ thống AI trung tâm",
+        coreTitle: "Hệ Thống AI Trung Tâm",
         inputsLabel: "Đầu vào",
         outputsLabel: "Đầu ra",
         inputs: ["Dữ liệu SCADA", "Dữ liệu MES", "Dữ liệu IoT"],
         outputs: ["Trợ lý sản xuất", "Trợ lý nhân sự", "Trợ lý báo cáo"],
+        outputsMore: "Các trợ lý AI khác theo nhu cầu",
       },
       groups: [
         {
@@ -285,7 +286,7 @@ export const TRANSLATIONS = {
           d: "Ứng dụng AI vào dự báo, cảnh báo và tối ưu vận hành trên nền tảng quy trình, hạ tầng và dữ liệu đã chuẩn hóa. Kết nối các ứng dụng thành hệ sinh thái vận hành thống nhất, giúp doanh nghiệp duy trì lợi thế cạnh tranh.",
         },
       ],
-      roadmapTitle: "Lộ trình triển khai",
+      roadmapTitle: "Lộ Trình Triển Khai",
       roadmapDesc:
         "Triển khai theo từng giai đoạn, phù hợp với hiện trạng và nhu cầu của doanh nghiệp.",
       steps: [
@@ -330,7 +331,7 @@ export const TRANSLATIONS = {
           note: "",
         },
       ],
-      valuesTitle: "Giá trị mang lại",
+      valuesTitle: "Giá Trị Mang Lại",
       valuesDesc:
         "Tháo gỡ điểm nghẽn, kiểm soát tài nguyên và nâng cao hiệu quả vận hành.",
       values: [
@@ -354,16 +355,16 @@ export const TRANSLATIONS = {
     tech: {
       heroCrumb: "Sản phẩm công nghệ",
       heroEyebrow: "SẢN PHẨM CÔNG NGHỆ",
-      heroTitle: "Sản phẩm công nghệ",
-      heroDesc: "Thiết bị, nền tảng IoT và dữ liệu cho quá trình chuẩn hóa, số hóa và AI hóa.",
-      devicesTitle: "Thiết bị công nghiệp",
+      heroTitle: "Sản Phẩm Công Nghệ",
+      heroDesc: "Thiết bị, nền tảng IoT và dữ liệu cho quá trình chuẩn hóa, số hóa và AI hóa",
+      devicesTitle: "Thiết Bị Công Nghiệp",
       devicesLead:
-        "Cung cấp và tích hợp thiết bị điều khiển, đo lường, giám sát và kết nối dữ liệu tại hiện trường.",
-      devicesSubTitle: "Danh mục thiết bị",
+        "Cung cấp và tích hợp thiết bị điều khiển, đo lường, giám sát và kết nối dữ liệu tại hiện trường",
+      devicesSubTitle: "Danh Mục Thiết Bị",
       devicesSubDesc: "",
       devicesPrincipleLabel: "Nguyên tắc triển khai",
       devicesPrinciple:
-        "Thiết bị được đề xuất dựa trên điểm đo, mục tiêu quản lý dữ liệu và phương án vận hành sau chuyển giao.",
+        "Gói giải pháp được đề xuất dựa trên điểm đo, mục tiêu quản lý dữ liệu và phương án vận hành sau chuyển giao.",
       devicesImgAlt: "Bo mạch IoT do BKAI phát triển",
       deviceRows: [
         [
@@ -377,7 +378,7 @@ export const TRANSLATIONS = {
       ] as [string, string][],
       iotTitle: "BKAI-IoT",
       iotDesc:
-        "Nền tảng số hóa dữ liệu tại hiện trường với chi phí hợp lý.",
+        "Nền tảng số hóa dữ liệu tại hiện trường với chi phí hợp lý",
       iotPoints: [
         {
           text: "Gateway và bo mạch IoT chuyên dụng",
@@ -392,14 +393,17 @@ export const TRANSLATIONS = {
           alt: "Dữ liệu SCADA, MES quy về hệ thống AI Core",
         },
       ],
-      deployTitle: "Thiết kế hệ thống theo yêu cầu",
+      deployTitle: "Thiết Kế Hệ Thống Theo Yêu Cầu",
       deployLead:
-        "BKAI thiết kế và tích hợp hệ thống tự động hóa, máy móc và thiết bị phù hợp với nhu cầu vận hành thực tế của từng doanh nghiệp.",
+        "BKAI thiết kế và tích hợp hệ thống tự động hóa, máy móc và thiết bị phù hợp với nhu cầu vận hành thực tế của từng doanh nghiệp",
       deployImgAlts: [
         "Nhân sự BKAI trao đổi với doanh nghiệp bên màn hình hiển thị tại nhà máy",
         "Bên trong tủ thiết bị của BKAI: bộ thu thập dữ liệu, nguồn, cầu dao và cầu đấu dây",
         "Nhân sự BKAI thao tác trên tủ điều khiển gắn tại máy trong xưởng",
       ],
+      deployVideoCaption: "Máy cắt sợi cà rốt gợn sóng",
+      deployVideoPlay: "Phát video",
+      deployVideoPause: "Tạm dừng",
       deployRows: [
         [
           "Phương án kỹ thuật",
@@ -423,25 +427,25 @@ export const TRANSLATIONS = {
     activities: {
       heroCrumb: "Hoạt động",
       heroEyebrow: "HOẠT ĐỘNG",
-      heroTitle: "Dấu ấn triển khai",
+      heroTitle: "Dấu Ấn Triển Khai",
       heroDesc:
         "Dự án, tư vấn, đào tạo và tin tức từ các hoạt động của BKAI cùng doanh nghiệp sản xuất.",
       featuredEyebrow: "NỔI BẬT",
-      featuredTitle: "Hoạt động nổi bật",
-      listTitle: "Tin tức & Hoạt động",
+      featuredTitle: "Hoạt Động Nổi Bật",
+      listTitle: "Tin Tức & Hoạt Động",
       publishedDate: "Ngày đăng:",
       readingTime: "Thời gian đọc: {n} phút",
       photoLabel: "ảnh",
       viewOnFacebook: "Xem bài gốc trên Facebook",
       backToActivities: "Quay lại Hoạt động",
-      relatedTitle: "Bài viết liên quan",
+      relatedTitle: "Bài Viết Liên Quan",
     },
     contact: {
       crumb: "Liên hệ",
-      title: "Đăng ký khảo sát",
-      desc: "Đội ngũ BKAI sẽ liên hệ tư vấn và thống nhất lịch khảo sát với Quý doanh nghiệp.",
+      title: "Đăng Ký Khảo Sát",
+      desc: "Đăng ký khảo sát và nhận tư vấn miễn phí về giải pháp phù hợp với nhu cầu vận hành.",
       support247: "TƯ VẤN 24/7",
-      formTitle: "Thông tin đăng ký",
+      formTitle: "Thông Tin Đăng Ký",
       formDesc:
         "Vui lòng cung cấp thông tin liên hệ và nhu cầu hỗ trợ.",
       submit: "Gửi yêu cầu",
@@ -478,7 +482,7 @@ export const TRANSLATIONS = {
         },
       },
       faqEyebrow: "HỎI ĐÁP",
-      faqTitle: "Câu hỏi thường gặp",
+      faqTitle: "Câu Hỏi Thường Gặp",
       faqDesc: "Chưa thấy câu trả lời? Gửi yêu cầu qua biểu mẫu phía trên.",
       faq: [
         [
@@ -715,7 +719,7 @@ export const TRANSLATIONS = {
         },
         {
           t: "Data and Infrastructure Limitations",
-          d: "Data remains fragmented across paper records and Excel files, equipment remains disconnected, and processes lack standardization, hindering technology and AI integration.",
+          d: "Fragmented data, disconnected equipment and non-standardized processes hinder technology and AI integration.",
         },
         {
           t: "Disconnected AI Applications",
@@ -765,6 +769,7 @@ export const TRANSLATIONS = {
         outputsLabel: "Outputs",
         inputs: ["SCADA Data", "MES Data", "IoT Data"],
         outputs: ["Production Agent", "Personnel Agent", "Report Agent"],
+        outputsMore: "Additional AI Agents on Demand",
       },
       groups: [
         {
@@ -859,15 +864,15 @@ export const TRANSLATIONS = {
       heroEyebrow: "TECHNOLOGY PRODUCTS",
       heroTitle: "Technology Products",
       heroDesc:
-        "Industrial hardware, IoT platform, and unified data powering standardization, digitization, and AI.",
+        "Industrial hardware, IoT platform, and unified data powering standardization, digitization, and AI",
       devicesTitle: "Industrial Equipment",
       devicesLead:
-        "BKAI supplies and integrates equipment for control, measurement, monitoring and on-site data connectivity.",
+        "BKAI supplies and integrates equipment for control, measurement, monitoring and on-site data connectivity",
       devicesSubTitle: "Equipment Categories",
       devicesSubDesc: "",
       devicesPrincipleLabel: "Implementation Principles",
       devicesPrinciple:
-        "Equipment recommendations are based on measurement points, data management objectives and post-handover operational plans.",
+        "Solution packages are recommended based on measurement points, data management objectives and post-handover operational plans.",
       devicesImgAlt: "IoT circuit board developed by BKAI",
       deviceRows: [
         [
@@ -881,7 +886,7 @@ export const TRANSLATIONS = {
       ] as [string, string][],
       iotTitle: "BKAI-IoT",
       iotDesc:
-        "A cost-effective platform for on-site data collection and digitalization.",
+        "A cost-effective platform for on-site data collection and digitalization",
       iotPoints: [
         {
           text: "Dedicated IoT Gateways and Circuit Boards",
@@ -898,12 +903,15 @@ export const TRANSLATIONS = {
       ],
       deployTitle: "Custom System Design",
       deployLead:
-        "BKAI designs and integrates automation systems, machinery and equipment tailored to each business's operational needs.",
+        "BKAI designs and integrates automation systems, machinery and equipment tailored to each business's operational needs",
       deployImgAlts: [
         "BKAI staff and a client team at a display panel in the factory",
         "Inside a BKAI equipment cabinet: data acquisition unit, power supply, breakers and terminal blocks",
         "BKAI staff working on a control cabinet mounted at a machine on the shop floor",
       ],
+      deployVideoCaption: "Wavy-Cut Carrot Shredding Machine",
+      deployVideoPlay: "Play video",
+      deployVideoPause: "Pause",
       deployRows: [
         [
           "Technical Approach",
@@ -943,7 +951,7 @@ export const TRANSLATIONS = {
     contact: {
       crumb: "Contact",
       title: "Request an Assessment",
-      desc: "BKAI will contact each business to discuss requirements and arrange an on-site assessment.",
+      desc: "Request an assessment and receive a complimentary consultation on suitable technology solutions.",
       support247: "24/7 CONSULTATION",
       formTitle: "Contact Information",
       formDesc:

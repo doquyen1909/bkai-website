@@ -102,6 +102,12 @@ const PHRASES = [
   "hư hỏng",
   "cán bộ",
   "AI hóa",
+  "phương án",
+  "nhu cầu",
+  "biểu mẫu",
+  "yêu cầu",
+  "câu trả lời",
+  "phía trên",
 ].sort((a, b) => b.split(" ").length - a.split(" ").length);
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

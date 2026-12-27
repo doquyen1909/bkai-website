@@ -142,10 +142,10 @@ export function Header() {
                 onClick={() => item.hash && scrollToHash(item.hash)}
                 className="flex items-center gap-1.5 whitespace-nowrap py-2.5 text-[13px] transition-colors hover:text-primary xl:text-[14px] min-[1400px]:text-[15px]"
                 activeOptions={item.to === lp("/") ? { exact: true, includeHash: true } : {}}
-                activeProps={{ className: "text-primary underline underline-offset-4" }}
+                activeProps={{ className: "text-primary" }}
               >
                 {item.label}
-                {item.children && <ChevronDown size={12} className="transition-transform group-hover:rotate-180 max-[1099px]:hidden" />}
+                {item.children && <ChevronDown size={12} className="transition-transform group-hover:rotate-180 max-[1279px]:hidden" />}
               </Link>
               {item.children && (
                 <div className="invisible absolute left-0 top-full w-[284px] translate-y-1 opacity-0 shadow-lg transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">

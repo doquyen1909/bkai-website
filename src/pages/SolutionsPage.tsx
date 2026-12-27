@@ -1,13 +1,13 @@
-import { responsiveImg } from "@/lib/responsive-image";
 import { useEffect, useRef, useState } from "react";
+import { responsiveImg } from "@/lib/responsive-image";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BarChart3, Database, Network, Workflow, Layers, Sparkles, Search, Settings2, Repeat } from "lucide-react";
 import { PageHero, Section, SectionTitle } from "@/components/site/Blocks";
 import { useActiveStep, useInViewReplay, Reveal, StickySteps } from "@/components/site/Scrolly";
 import { useI18n } from "@/lib/i18n";
-import aiCore from "@/assets/ai-core.webp";
-import platform from "@/assets/automation-platform.webp";
-import { EcosystemInfographic } from "@/components/site/EcosystemInfographic";
+import iotBox from "@/assets/bkai-control-box.webp";
+import aiVision from "@/assets/ai-vision-qc.webp";
+import { EcosystemV2, RoadmapStepV2 } from "@/components/site/SolutionsMotion";
 import training from "@/assets/training.webp";
 import team from "@/assets/team.webp";
 import iot from "@/assets/iot-devices.webp";
@@ -218,7 +218,7 @@ function SolutionChapters({
 
 
 const PROBLEM_ICONS = [BarChart3, Workflow, Database, Network];
-const SOLUTION_IMAGES = [training, team, aiCore, platform];
+const SOLUTION_IMAGES = [training, team, iotBox, aiVision];
 const STEP_ICONS = [Search, Settings2, Repeat];
 const VALUE_ICONS = [Layers, Database, Sparkles];
 
@@ -274,7 +274,7 @@ export function SolutionsPage() {
           <p className="mt-4 lead !text-on-navy-soft">{s.ecosystemDesc}</p>
         </Reveal>
         <div className="my-14">
-          <EcosystemInfographic lang={lang} />
+          <EcosystemV2 lang={lang} />
         </div>
         <SolutionChapters groups={groups} linkLabel={s.viewIotPlatform} />
       </Section>
@@ -311,7 +311,8 @@ export function SolutionsPage() {
               </div>
             </div>
           )}
-          renderStep={({ nLabel, t: title, d, items, note }) => (
+          renderStep={({ nLabel, t: title, d, items, note }) => {
+            const step = (
             <div className="road-step border-t border-border py-12 lg:min-h-[60vh]">
               <p className="text-[14px] text-primary">{nLabel}</p>
               <h3 className="mt-3 h-sub">
@@ -338,7 +339,9 @@ export function SolutionsPage() {
                 </Link>
               )}
             </div>
-          )}
+            );
+            return <RoadmapStepV2>{step}</RoadmapStepV2>;
+          }}
         />
       </Section>
 

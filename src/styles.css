@@ -416,13 +416,70 @@ section[id] { scroll-margin-top: 8rem; }
   .deploy-shot[data-active] { transform: none; }
 }
 
-
-/* ===== Infographic hệ sinh thái: vệt dữ liệu chạy theo chiều luồng (chỉ stroke-dashoffset) ===== */
-.eco-dash { opacity: 0; }
+/* Hệ sinh thái giải pháp – sơ đồ kiến trúc: luồng dữ liệu vẽ lần lượt khi cuộn tới.
+   Chỉ transform/opacity. Mặc định (và khi giảm chuyển động) mọi thứ hiện đầy đủ. */
+[data-arc] .arc-h,
+[data-arc] .arc-hc,
+[data-arc] .arc-v { background: rgba(147, 197, 253, 0.38); }
+[data-arc] .arc-pulse { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .eco-dash { opacity: 0.9; stroke-dasharray: 5 22; animation: eco-dash 1.6s linear infinite; }
+  [data-arc] .arc-fade,
+  [data-arc] .arc-core,
+  [data-arc] .arc-h,
+  [data-arc] .arc-hc,
+  [data-arc] .arc-v {
+    transition:
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  [data-arc]:not([data-on]) .arc-fade { opacity: 0; transform: translateY(12px); }
+  [data-arc]:not([data-on]) .arc-core { opacity: 0; transform: scale(0.96); }
+  [data-arc] .arc-h { transform-origin: left center; }
+  [data-arc] .arc-hc { transform-origin: center; }
+  [data-arc] .arc-v { transform-origin: top center; }
+  [data-arc]:not([data-on]) .arc-h,
+  [data-arc]:not([data-on]) .arc-hc { transform: scaleX(0); }
+  [data-arc]:not([data-on]) .arc-v { transform: scaleY(0); }
+  /* nhịp dữ liệu: một vạch sáng ngắn chạy dọc đường, lặp chậm sau khi đường đã vẽ xong */
+  [data-arc][data-on] .arc-pulse {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 18px;
+    height: 1px;
+    background: #bfdbfe;
+    opacity: 0;
+    animation: arc-pulse 2.6s cubic-bezier(0.45, 0, 0.55, 1) var(--d, 0ms) infinite;
+  }
 }
-@keyframes eco-dash {
-  from { stroke-dashoffset: 27; }
-  to { stroke-dashoffset: 0; }
+@keyframes arc-pulse {
+  0% { transform: translateX(-18px); opacity: 0; }
+  15% { opacity: 1; }
+  45% { transform: translateX(72px); opacity: 1; }
+  46%, 100% { transform: translateX(72px); opacity: 0; }
 }
+
+/* ===== Giải pháp v2 (SolutionsMotion): tiến độ cuộn ở --p (0→1) trên [data-sv].
+   .ph tính --t = tiến độ pha riêng của phần tử từ --a (bắt đầu) và --b (độ dài).
+   Không có JS / giảm chuyển động: --p mặc định 1 → mọi thứ hiện đầy đủ. ===== */
+[data-sv] { --p: 1; }
+.ph { --t: clamp(0, (var(--p) - var(--a, 0)) / var(--b, 0.1), 1); }
+.sv-op { opacity: var(--t); }
+.sv-fill-y { transform-origin: center top; transform: scaleY(var(--t)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ba nhóm giải pháp: ảnh mở bằng mặt nạ từ dưới lên, tiêu đề và từng ý hiện theo trình tự */
+  .sv-clip { clip-path: inset(100% 0 0 0); transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0ms); }
+  [data-on] .sv-clip { clip-path: inset(0 0 0 0); }
+  .sv-par { transform: translate3d(0, calc((var(--p) - 0.5) * -7%), 0) scale(1.12); will-change: transform; }
+  .sv-seq { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity 0.7s ease var(--d, 0ms), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms); }
+  [data-on] .sv-seq { opacity: 1; transform: none; }
+}
+
+/* Video máy (Sản phẩm công nghệ): khi đang phát, nút Phát/Tạm dừng ẩn đi và hiện lại khi rê chuột hoặc focus bàn phím */
+.mv-pill[data-playing] { opacity: 0; }
+.group:hover .mv-pill[data-playing],
+.mv-pill[data-playing]:focus-visible { opacity: 1; }
+@media (hover: none) { .mv-pill[data-playing] { opacity: 0.9; } }
