@@ -167,7 +167,7 @@ export function organizationLd(lang: Locale) {
     legalName: TRANSLATIONS.vi.common.companyFull,
     alternateName: TRANSLATIONS.en.common.companyFull,
     url: SITE_URL,
-    logo: `${SITE_URL}/favicon.png`,
+    logo: `${SITE_URL}/icons/favicon-512.png`,
     email: "contact@bkaitech.vn",
     telephone: "+84777685879",
     foundingDate: "2019",
