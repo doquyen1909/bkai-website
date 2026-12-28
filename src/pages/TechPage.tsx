@@ -251,7 +251,7 @@ export function TechPage() {
           </Reveal>
           <div className="mt-10 grid items-start gap-12 md:mt-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-20">
             {/* Reveal đặt position riêng nên lớp sticky nằm ở thẻ bọc ngoài */}
-            <div className="lg:sticky lg:top-32">
+            <div className="lg:sticky lg:top-32 xl:top-40">
               <Reveal variant="curtain">
                 <div className="deploy-img relative aspect-[4/3] w-full overflow-hidden">
                   {DEPLOY_IMAGES.map((m, i) => (
